@@ -1,0 +1,25 @@
+{
+  "annual_change_target_preserved": true,
+  "canonical_wells": 32032,
+  "change_target_sign_check": {
+    "n_negative_change": 1123769,
+    "n_positive_change": 1405565,
+    "n_zero_change": 72516,
+    "note": "positive change = increasing depth = groundwater level decline"
+  },
+  "duplicate_cells_deduplicated": 1,
+  "index_missing_seasons": 481622,
+  "index_observed_seasons": 1124540,
+  "index_rows": 1606162,
+  "observations": 1124540,
+  "period_range": {
+    "first": 0,
+    "last": 99
+  },
+  "targets_by_horizon": {
+    "1": 855082,
+    "2": 861610,
+    "4": 885158
+  },
+  "targets_rows": 2601850
+}

@@ -1,0 +1,167 @@
+{
+  "checks": {
+    "fold_fold1": {
+      "T1_train_labels_before_val_origins": true,
+      "duplicate_example_ids": 0,
+      "max_train_label_period": 51,
+      "max_val_label_period": 63,
+      "min_test_origin_period": null,
+      "min_val_origin_period": 52,
+      "n_examples": 1472820,
+      "n_examples_by_split": {
+        "train": 1185767,
+        "val": 287053
+      },
+      "n_wells_by_split": {
+        "train": 15413,
+        "val": 15361
+      },
+      "test_embargo": "T1 only"
+    },
+    "fold_fold2": {
+      "T1_train_labels_before_val_origins": true,
+      "duplicate_example_ids": 0,
+      "max_train_label_period": 63,
+      "max_val_label_period": 75,
+      "min_test_origin_period": null,
+      "min_val_origin_period": 64,
+      "n_examples": 1937632,
+      "n_examples_by_split": {
+        "train": 1603569,
+        "val": 334063
+      },
+      "n_wells_by_split": {
+        "train": 23816,
+        "val": 19534
+      },
+      "test_embargo": "T1 only"
+    },
+    "fold_fold3": {
+      "T1_train_labels_before_val_origins": true,
+      "duplicate_example_ids": 0,
+      "max_train_label_period": 75,
+      "max_val_label_period": 87,
+      "min_test_origin_period": null,
+      "min_val_origin_period": 76,
+      "n_examples": 2257814,
+      "n_examples_by_split": {
+        "train": 2029316,
+        "val": 228498
+      },
+      "n_wells_by_split": {
+        "train": 25971,
+        "val": 19258
+      },
+      "test_embargo": "T1 only"
+    },
+    "spatial": {
+      "T1_train_labels_before_val_origins": true,
+      "duplicate_example_ids": 0,
+      "groups_disjoint": true,
+      "max_train_label_period": 75,
+      "max_val_label_period": 87,
+      "min_test_origin_period": 84,
+      "min_val_origin_period": 76,
+      "n_examples": 1490274,
+      "n_examples_by_split": {
+        "test": 36929,
+        "train": 1417930,
+        "val": 35415
+      },
+      "n_groups": {
+        "test": 2451,
+        "train": 12670,
+        "val": 2256
+      },
+      "n_wells_by_split": {
+        "test": 3343,
+        "train": 18145,
+        "val": 2998
+      },
+      "test_embargo": "T1 only"
+    },
+    "spatial_block": {
+      "T1_train_labels_before_val_origins": true,
+      "duplicate_example_ids": 0,
+      "groups_disjoint": true,
+      "max_train_label_period": 75,
+      "max_val_label_period": 87,
+      "min_test_origin_period": 84,
+      "min_val_origin_period": 76,
+      "n_examples": 1662193,
+      "n_examples_by_split": {
+        "test": 27841,
+        "train": 1611468,
+        "val": 22884
+      },
+      "n_groups": {
+        "test": 2046,
+        "train": 14058,
+        "val": 1552
+      },
+      "n_wells_by_split": {
+        "test": 2765,
+        "train": 20366,
+        "val": 1911
+      },
+      "test_embargo": "T1 only"
+    },
+    "spatiotemporal": {
+      "T1_train_labels_before_val_origins": true,
+      "T2_train_val_labels_before_test_origins": true,
+      "duplicate_example_ids": 0,
+      "groups_disjoint": true,
+      "max_train_label_period": 75,
+      "max_val_label_period": 87,
+      "min_test_origin_period": 88,
+      "min_val_origin_period": 76,
+      "n_examples": 1478181,
+      "n_examples_by_split": {
+        "test": 24836,
+        "train": 1417930,
+        "val": 35415
+      },
+      "n_groups": {
+        "test": 2403,
+        "train": 12670,
+        "val": 2256
+      },
+      "n_wells_by_split": {
+        "test": 3243,
+        "train": 18145,
+        "val": 2998
+      },
+      "test_embargo": "T1+T2"
+    },
+    "temporal": {
+      "T1_train_labels_before_val_origins": true,
+      "T2_train_val_labels_before_test_origins": true,
+      "duplicate_example_ids": 0,
+      "max_train_label_period": 75,
+      "max_val_label_period": 87,
+      "min_test_origin_period": 88,
+      "min_val_origin_period": 76,
+      "n_examples": 2413922,
+      "n_examples_by_split": {
+        "test": 156108,
+        "train": 2029316,
+        "val": 228498
+      },
+      "n_wells_by_split": {
+        "test": 18404,
+        "train": 25971,
+        "val": 19258
+      },
+      "test_embargo": "T1+T2"
+    }
+  },
+  "errors": [],
+  "ok": true,
+  "rules": {
+    "T1": "training label periods strictly < validation origin periods (all protocols)",
+    "T2": "train+validation label periods strictly < test origin periods for ['spatiotemporal', 'temporal']",
+    "group_disjointness": "no leakage group shared across spatial splits",
+    "label_windows": "train<=2018, val=2019-2021, test=2022-2024 (targets)",
+    "uniqueness": "example_id unique within each protocol manifest"
+  }
+}

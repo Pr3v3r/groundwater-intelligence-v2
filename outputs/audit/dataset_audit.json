@@ -1,0 +1,493 @@
+{
+  "coordinate_collisions": {
+    "max_rows_at_one_coordinate": 10,
+    "n_coordinates_shared_by_multiple_codes": 179,
+    "n_coordinates_shared_by_multiple_names": 1620,
+    "n_coordinates_with_multiple_rows": 1697,
+    "n_unique_coordinates_4dp": 30286
+  },
+  "coordinates": {
+    "bbox_definition": "lat [6,38], lon [68,98] (India incl. offshore margin)",
+    "latitude_max": 34.6503,
+    "latitude_min": 8.0833,
+    "longitude_max": 96.1774,
+    "longitude_min": 68.675,
+    "n_missing_latitude": 0,
+    "n_missing_longitude": 0,
+    "n_outside_india_bbox": 0,
+    "n_zero_coords": 0
+  },
+  "dataset": {
+    "doi": "10.6084/m9.figshare.29293877.v3",
+    "license": "CC BY 4.0",
+    "measurement_convention": "Groundwater depth below ground surface in metres; increasing positive depth indicates groundwater level decline.",
+    "measurement_unit": "m",
+    "name": "Quality controlled groundwater levels over India (raw research extract)",
+    "notes": "The primary development dataset is the raw research CSV (Input/1_India_GWLs_2000_2024_wells_within_India.csv), NOT the retrospectively quality-controlled subset in Output/.",
+    "primary_development_dataset": "raw_research_csv",
+    "publisher": "Figshare research dataset (authors' research data release)",
+    "seasonal_cadence": "January, May, August, November",
+    "url": "https://doi.org/10.6084/m9.figshare.29293877.v3"
+  },
+  "distributions": {
+    "agency": {
+      "Andhra pradesh gw": 106,
+      "Cgwb": 29376,
+      "Chhattisgarh gw": 298,
+      "Gujarat sw gw": 86,
+      "Nagaland": 4,
+      "Punjab gw": 1,
+      "Rajasthan gw": 1980,
+      "Telangana gw": 448
+    },
+    "state": {
+      "Andhra pradesh": 2099,
+      "Arunachal pradesh": 22,
+      "Assam": 483,
+      "Bihar": 985,
+      "Chhattisgarh": 1903,
+      "Delhi": 180,
+      "Goa": 141,
+      "Gujarat": 1392,
+      "Haryana": 1535,
+      "Himachal pradesh": 146,
+      "Jammu & kashmir": 337,
+      "Jharkhand": 505,
+      "Karnataka": 2138,
+      "Kerala": 1957,
+      "Madhya pradesh": 1665,
+      "Maharashtra": 2037,
+      "Manipur": 1,
+      "Meghalaya": 62,
+      "Nagaland": 35,
+      "Odisha": 2178,
+      "Punjab": 1276,
+      "Rajasthan": 3576,
+      "Tamil nadu": 1769,
+      "Telangana": 1935,
+      "Tripura": 79,
+      "Uttar pradesh": 1426,
+      "Uttarakhand": 183,
+      "West bengal": 2254
+    },
+    "units": {
+      "m": 32299
+    }
+  },
+  "duplicates": {
+    "exact_duplicate_rows": 4
+  },
+  "fingerprints": {
+    "kaggle_csv_bytes": 35955450,
+    "kaggle_csv_path": "data/raw/kaggle/Groundwater India Data.csv",
+    "kaggle_csv_sha256": "b7194d5038cf6dfd32a9a0cff9e4d802ce66f6b3dd4c9663188a79c3ec1c9c0e",
+    "research_archive_bytes": 26748854,
+    "research_archive_path": "data/raw/research/Quality_controlled_groundwater_levels_over_India.zip",
+    "research_archive_sha256": "cb0209ac9c200a18912e1b86f34b1ecfd742cd300c20e943b2ae277886cd2b21",
+    "research_csv_bytes": 19805100,
+    "research_csv_path": "data/raw/research/extracted/1_India_GWLs_2000_2024_wells_within_India.csv",
+    "research_csv_sha256": "23ffe6e803849f9cb6287348310b1078f42b39428ec37741f009e6b1c2de7af2"
+  },
+  "kaggle_reference_audit": {
+    "cleaned_rows_after_dropping_missing_target": 416952,
+    "max_date": "2025-09-27",
+    "merged_with_research_dataset": false,
+    "min_date": "1994-01-05",
+    "n_negative_targets": 154039,
+    "n_station_ids": 6440,
+    "non_missing_target_rows": 416952,
+    "note": "Legacy Kaggle data retained for historical reference only; never merged.",
+    "path": "data/raw/kaggle/Groundwater India Data.csv",
+    "raw_rows": 416952,
+    "sha256": "b7194d5038cf6dfd32a9a0cff9e4d802ce66f6b3dd4c9663188a79c3ec1c9c0e"
+  },
+  "measurements": {
+    "missingness_by_season": {
+      "Aug": {
+        "cells": 807475,
+        "missing": 527996,
+        "missing_rate": 0.653885,
+        "observations": 279479
+      },
+      "Jan": {
+        "cells": 807475,
+        "missing": 504450,
+        "missing_rate": 0.624725,
+        "observations": 303025
+      },
+      "May": {
+        "cells": 807475,
+        "missing": 575285,
+        "missing_rate": 0.712449,
+        "observations": 232190
+      },
+      "Nov": {
+        "cells": 807475,
+        "missing": 496800,
+        "missing_rate": 0.615251,
+        "observations": 310675
+      }
+    },
+    "missingness_by_year": {
+      "2000": {
+        "cells": 129196,
+        "missing": 94436,
+        "missing_rate": 0.730951,
+        "observations": 34760
+      },
+      "2001": {
+        "cells": 129196,
+        "missing": 95066,
+        "missing_rate": 0.735828,
+        "observations": 34130
+      },
+      "2002": {
+        "cells": 129196,
+        "missing": 94967,
+        "missing_rate": 0.735061,
+        "observations": 34229
+      },
+      "2003": {
+        "cells": 129196,
+        "missing": 96264,
+        "missing_rate": 0.7451,
+        "observations": 32932
+      },
+      "2004": {
+        "cells": 129196,
+        "missing": 97657,
+        "missing_rate": 0.755883,
+        "observations": 31539
+      },
+      "2005": {
+        "cells": 129196,
+        "missing": 90133,
+        "missing_rate": 0.697645,
+        "observations": 39063
+      },
+      "2006": {
+        "cells": 129196,
+        "missing": 89691,
+        "missing_rate": 0.694224,
+        "observations": 39505
+      },
+      "2007": {
+        "cells": 129196,
+        "missing": 88176,
+        "missing_rate": 0.682498,
+        "observations": 41020
+      },
+      "2008": {
+        "cells": 129196,
+        "missing": 87373,
+        "missing_rate": 0.676283,
+        "observations": 41823
+      },
+      "2009": {
+        "cells": 129196,
+        "missing": 88282,
+        "missing_rate": 0.683318,
+        "observations": 40914
+      },
+      "2010": {
+        "cells": 129196,
+        "missing": 88959,
+        "missing_rate": 0.688558,
+        "observations": 40237
+      },
+      "2011": {
+        "cells": 129196,
+        "missing": 85889,
+        "missing_rate": 0.664796,
+        "observations": 43307
+      },
+      "2012": {
+        "cells": 129196,
+        "missing": 93275,
+        "missing_rate": 0.721965,
+        "observations": 35921
+      },
+      "2013": {
+        "cells": 129196,
+        "missing": 72573,
+        "missing_rate": 0.561728,
+        "observations": 56623
+      },
+      "2014": {
+        "cells": 129196,
+        "missing": 67385,
+        "missing_rate": 0.521572,
+        "observations": 61811
+      },
+      "2015": {
+        "cells": 129196,
+        "missing": 62677,
+        "missing_rate": 0.485131,
+        "observations": 66519
+      },
+      "2016": {
+        "cells": 129196,
+        "missing": 73687,
+        "missing_rate": 0.57035,
+        "observations": 55509
+      },
+      "2017": {
+        "cells": 129196,
+        "missing": 63923,
+        "missing_rate": 0.494775,
+        "observations": 65273
+      },
+      "2018": {
+        "cells": 129196,
+        "missing": 70409,
+        "missing_rate": 0.544978,
+        "observations": 58787
+      },
+      "2019": {
+        "cells": 129196,
+        "missing": 64333,
+        "missing_rate": 0.497949,
+        "observations": 64863
+      },
+      "2020": {
+        "cells": 129196,
+        "missing": 87371,
+        "missing_rate": 0.676267,
+        "observations": 41825
+      },
+      "2021": {
+        "cells": 129196,
+        "missing": 79797,
+        "missing_rate": 0.617643,
+        "observations": 49399
+      },
+      "2022": {
+        "cells": 129196,
+        "missing": 67196,
+        "missing_rate": 0.520109,
+        "observations": 62000
+      },
+      "2023": {
+        "cells": 129196,
+        "missing": 89176,
+        "missing_rate": 0.690238,
+        "observations": 40020
+      },
+      "2024": {
+        "cells": 129196,
+        "missing": 115836,
+        "missing_rate": 0.896591,
+        "observations": 13360
+      }
+    },
+    "non_missing_measurements": 1125369,
+    "overall_missing_rate": 0.651578,
+    "total_measurement_cells": 3229900,
+    "value_distribution": {
+      "max": 1374.0,
+      "min": -97.0,
+      "n_above_documented_max": 1,
+      "n_below_documented_min": 1,
+      "n_negative": 1429,
+      "n_zero": 15062,
+      "note": "Negative and extreme values are investigated (see QC audit), never silently removed at ingestion.",
+      "quantiles": {
+        "p0.1": -0.09000000357627869,
+        "p1": 0.0,
+        "p50": 5.119999885559082,
+        "p99": 57.2631990051276,
+        "p99.9": 113.4000015258789
+      }
+    }
+  },
+  "missingness_by_state": {
+    "Andhra pradesh": {
+      "missing_rate": 0.685331,
+      "observations": 66049,
+      "rows": 2099
+    },
+    "Arunachal pradesh": {
+      "missing_rate": 0.709091,
+      "observations": 640,
+      "rows": 22
+    },
+    "Assam": {
+      "missing_rate": 0.736563,
+      "observations": 12724,
+      "rows": 483
+    },
+    "Bihar": {
+      "missing_rate": 0.666193,
+      "observations": 32880,
+      "rows": 985
+    },
+    "Chhattisgarh": {
+      "missing_rate": 0.669643,
+      "observations": 62867,
+      "rows": 1903
+    },
+    "Delhi": {
+      "missing_rate": 0.561056,
+      "observations": 7901,
+      "rows": 180
+    },
+    "Goa": {
+      "missing_rate": 0.708511,
+      "observations": 4110,
+      "rows": 141
+    },
+    "Gujarat": {
+      "missing_rate": 0.51592,
+      "observations": 67384,
+      "rows": 1392
+    },
+    "Haryana": {
+      "missing_rate": 0.815218,
+      "observations": 28364,
+      "rows": 1535
+    },
+    "Himachal pradesh": {
+      "missing_rate": 0.516301,
+      "observations": 7062,
+      "rows": 146
+    },
+    "Jammu & kashmir": {
+      "missing_rate": 0.601869,
+      "observations": 13417,
+      "rows": 337
+    },
+    "Jharkhand": {
+      "missing_rate": 0.623723,
+      "observations": 19002,
+      "rows": 505
+    },
+    "Karnataka": {
+      "missing_rate": 0.518312,
+      "observations": 102985,
+      "rows": 2138
+    },
+    "Kerala": {
+      "missing_rate": 0.672994,
+      "observations": 63995,
+      "rows": 1957
+    },
+    "Madhya pradesh": {
+      "missing_rate": 0.400781,
+      "observations": 99770,
+      "rows": 1665
+    },
+    "Maharashtra": {
+      "missing_rate": 0.515582,
+      "observations": 98676,
+      "rows": 2037
+    },
+    "Manipur": {
+      "missing_rate": 0.99,
+      "observations": 1,
+      "rows": 1
+    },
+    "Meghalaya": {
+      "missing_rate": 0.777258,
+      "observations": 1381,
+      "rows": 62
+    },
+    "Nagaland": {
+      "missing_rate": 0.905429,
+      "observations": 331,
+      "rows": 35
+    },
+    "Odisha": {
+      "missing_rate": 0.67579,
+      "observations": 70613,
+      "rows": 2178
+    },
+    "Punjab": {
+      "missing_rate": 0.795509,
+      "observations": 26093,
+      "rows": 1276
+    },
+    "Rajasthan": {
+      "missing_rate": 0.743182,
+      "observations": 91838,
+      "rows": 3576
+    },
+    "Tamil nadu": {
+      "missing_rate": 0.644358,
+      "observations": 62913,
+      "rows": 1769
+    },
+    "Telangana": {
+      "missing_rate": 0.665969,
+      "observations": 64635,
+      "rows": 1935
+    },
+    "Tripura": {
+      "missing_rate": 0.853038,
+      "observations": 1161,
+      "rows": 79
+    },
+    "Uttar pradesh": {
+      "missing_rate": 0.534095,
+      "observations": 66438,
+      "rows": 1426
+    },
+    "Uttarakhand": {
+      "missing_rate": 0.773443,
+      "observations": 4146,
+      "rows": 183
+    },
+    "West bengal": {
+      "missing_rate": 0.787076,
+      "observations": 47993,
+      "rows": 2254
+    }
+  },
+  "period_range": {
+    "first_period": "Jan-00",
+    "first_year": 2000,
+    "last_period": "Nov-24",
+    "last_year": 2024,
+    "n_periods": 100
+  },
+  "schema": {
+    "bad_season_columns": [],
+    "errors": [],
+    "missing_meta": [],
+    "missing_season_columns": [],
+    "n_meta_columns": 20,
+    "n_season_columns": 100,
+    "ok": true,
+    "season_columns_first": [
+      "Jan-00",
+      "May-00",
+      "Aug-00",
+      "Nov-00"
+    ],
+    "season_columns_last": [
+      "Jan-24",
+      "May-24",
+      "Aug-24",
+      "Nov-24"
+    ],
+    "unexpected_columns": [],
+    "units": {
+      "m": 32299
+    }
+  },
+  "shape": {
+    "metadata_columns": 20,
+    "raw_columns": 122,
+    "raw_rows": 32299,
+    "seasonal_measurement_columns": 100
+  },
+  "station_code_collisions": {
+    "max_rows_per_code": 16,
+    "n_codes_spanning_multiple_states": 3223,
+    "n_codes_used_by_multiple_rows": 5510,
+    "n_rows_sharing_a_code_with_another_row": 15410,
+    "n_shared_codes_with_divergent_coordinates": 4770,
+    "n_shared_codes_with_divergent_names": 5442,
+    "n_unique_station_codes": 22399,
+    "scientific_notation_codes_rows": 29376
+  }
+}

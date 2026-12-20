@@ -1,0 +1,11 @@
+{
+  "machine": "arm64",
+  "matplotlib": "3.9.2",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "pytest": "7.4.4",
+  "python": "3.12.7",
+  "python_implementation": "CPython",
+  "scipy": "1.13.1"
+}

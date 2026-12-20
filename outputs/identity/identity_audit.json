@@ -1,0 +1,619 @@
+{
+  "caveat": "Canonical well identifiers are deterministic hashes of source metadata. They are NOT verified physical wells: no external registry was consulted, and scientific-notation precision loss in the source station codes cannot be undone.",
+  "coordinate_collisions": {
+    "n_colocation_pairs_within_tolerance": 3041,
+    "n_coordinates_holding_multiple_canonical_wells": 1657,
+    "n_coordinates_holding_multiple_station_codes": 179,
+    "n_unique_coordinates_4dp": 30270
+  },
+  "counts": {
+    "canonical_well_identifiers": 32237,
+    "conflicting_seasonal_cells": 101,
+    "conflicting_well_periods": 101,
+    "deduplicated_records": 4,
+    "duplicate_seasonal_cells_identical": 8,
+    "leakage_prevention_groups": 21823,
+    "quarantined_records": 37,
+    "raw_well_records": 32299,
+    "records_used_for_observations": 32258
+  },
+  "deduplicated_source_rows": [
+    1442,
+    1706,
+    20873,
+    28025
+  ],
+  "leakage_groups": {
+    "largest_groups": [
+      {
+        "leakage_group": "LGf8d0e97e32",
+        "n_wells": 15
+      },
+      {
+        "leakage_group": "LG28a15984b9",
+        "n_wells": 13
+      },
+      {
+        "leakage_group": "LGb3d9f3d908",
+        "n_wells": 13
+      },
+      {
+        "leakage_group": "LG50a898c43e",
+        "n_wells": 13
+      },
+      {
+        "leakage_group": "LG1c80d42edc",
+        "n_wells": 12
+      },
+      {
+        "leakage_group": "LG839e9d6d83",
+        "n_wells": 12
+      },
+      {
+        "leakage_group": "LG6e53eac751",
+        "n_wells": 12
+      },
+      {
+        "leakage_group": "LG0af8cc2a74",
+        "n_wells": 12
+      },
+      {
+        "leakage_group": "LG9649aaca03",
+        "n_wells": 11
+      },
+      {
+        "leakage_group": "LGa52c7269e1",
+        "n_wells": 11
+      }
+    ],
+    "n_groups": 21823,
+    "n_groups_with_multiple_wells": 5703,
+    "size_max": 15,
+    "size_mean": 1.4772,
+    "size_min": 1,
+    "size_quantiles": {
+      "0.5": 1.0,
+      "0.9": 3.0,
+      "0.99": 6.0
+    }
+  },
+  "metadata_conflicts": {
+    "by_field": {
+      "aquifer_type": 13,
+      "well_depth": 16,
+      "well_type": 4
+    },
+    "handling": "flagged on the well record; observations retained (R4)",
+    "n_wells_with_metadata_conflict": 20
+  },
+  "quarantined_source_rows": [
+    {
+      "conflicting_periods": [
+        93
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 7371,
+      "station_code": "1.80543E+14",
+      "station_name": "Nizampet_1"
+    },
+    {
+      "conflicting_periods": [
+        93
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 7372,
+      "station_code": "1.80543E+14",
+      "station_name": "Nizampet_1"
+    },
+    {
+      "conflicting_periods": [
+        95,
+        96
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 8676,
+      "station_code": "2.9472E+14",
+      "station_name": "Talwara_1"
+    },
+    {
+      "conflicting_periods": [
+        95,
+        96
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 8677,
+      "station_code": "2.9472E+14",
+      "station_name": "Talwara_1"
+    },
+    {
+      "conflicting_periods": [
+        54,
+        55,
+        56,
+        58,
+        61,
+        62,
+        63,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 11623,
+      "station_code": "2.735E+14",
+      "station_name": "Ramgarh1"
+    },
+    {
+      "conflicting_periods": [
+        54,
+        55,
+        56,
+        58,
+        61,
+        62,
+        63,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 11624,
+      "station_code": "2.735E+14",
+      "station_name": "Ramgarh1"
+    },
+    {
+      "conflicting_periods": [
+        53
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 11838,
+      "station_code": "2.4493E+14",
+      "station_name": "Sata1"
+    },
+    {
+      "conflicting_periods": [
+        53
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 11839,
+      "station_code": "2.4493E+14",
+      "station_name": "Sata1"
+    },
+    {
+      "conflicting_periods": [
+        66,
+        67,
+        71,
+        72,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        87
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 12825,
+      "station_code": "2.938E+14",
+      "station_name": "Goluwala"
+    },
+    {
+      "conflicting_periods": [
+        66,
+        67,
+        71,
+        72,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        87
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 12826,
+      "station_code": "2.938E+14",
+      "station_name": "Goluwala"
+    },
+    {
+      "conflicting_periods": [
+        51,
+        53,
+        54,
+        72,
+        73,
+        74,
+        76,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        94,
+        95
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 14083,
+      "station_code": "2.72045E+14",
+      "station_name": "Kolia"
+    },
+    {
+      "conflicting_periods": [
+        51,
+        53,
+        54,
+        72,
+        73,
+        74,
+        76,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        94,
+        95
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 14084,
+      "station_code": "2.72045E+14",
+      "station_name": "Kolia"
+    },
+    {
+      "conflicting_periods": [
+        54
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 14093,
+      "station_code": "2.639E+14",
+      "station_name": "Merta city"
+    },
+    {
+      "conflicting_periods": [
+        54
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 14094,
+      "station_code": "2.639E+14",
+      "station_name": "Merta city"
+    },
+    {
+      "conflicting_periods": [
+        52
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 17379,
+      "station_code": "2.25732E+14",
+      "station_name": "Raidih"
+    },
+    {
+      "conflicting_periods": [
+        52
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 17380,
+      "station_code": "2.25732E+14",
+      "station_name": "Raidih"
+    },
+    {
+      "conflicting_periods": [
+        61,
+        83
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19288,
+      "station_code": "1.13345E+14",
+      "station_name": "Kurinjipadi"
+    },
+    {
+      "conflicting_periods": [
+        61,
+        83
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19289,
+      "station_code": "1.13345E+14",
+      "station_name": "Kurinjipadi"
+    },
+    {
+      "conflicting_periods": [
+        55,
+        57,
+        60,
+        61,
+        64,
+        69,
+        71,
+        73,
+        76,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19298,
+      "station_code": "1.12932E+14",
+      "station_name": "Maruthur2"
+    },
+    {
+      "conflicting_periods": [
+        55,
+        57,
+        60,
+        61,
+        64,
+        69,
+        71,
+        73,
+        76,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19299,
+      "station_code": "1.12932E+14",
+      "station_name": "Maruthur2"
+    },
+    {
+      "conflicting_periods": [
+        55,
+        57,
+        60,
+        61,
+        64,
+        69,
+        71,
+        73,
+        76,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19300,
+      "station_code": "1.12932E+14",
+      "station_name": "Maruthur2"
+    },
+    {
+      "conflicting_periods": [
+        55
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19335,
+      "station_code": "1.128E+14",
+      "station_name": "Sethiatope2"
+    },
+    {
+      "conflicting_periods": [
+        55
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19336,
+      "station_code": "1.128E+14",
+      "station_name": "Sethiatope2"
+    },
+    {
+      "conflicting_periods": [
+        80,
+        82,
+        83,
+        84
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19524,
+      "station_code": "1.0442E+14",
+      "station_name": "Dharapuram2"
+    },
+    {
+      "conflicting_periods": [
+        80,
+        82,
+        83,
+        84
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 19525,
+      "station_code": "1.0442E+14",
+      "station_name": "Dharapuram2"
+    },
+    {
+      "conflicting_periods": [
+        61
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 20120,
+      "station_code": "9.22001E+13",
+      "station_name": "Ramanathapuram2"
+    },
+    {
+      "conflicting_periods": [
+        61
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 20121,
+      "station_code": "9.22001E+13",
+      "station_name": "Ramanathapuram2"
+    },
+    {
+      "conflicting_periods": [
+        92,
+        93,
+        94
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 26111,
+      "station_code": "3.02618E+14",
+      "station_name": "Jhajra_1"
+    },
+    {
+      "conflicting_periods": [
+        92,
+        93,
+        94
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 26112,
+      "station_code": "3.02618E+14",
+      "station_name": "Jhajra_1"
+    },
+    {
+      "conflicting_periods": [
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 26144,
+      "station_code": "3.02235E+14",
+      "station_name": "Tarla nagal"
+    },
+    {
+      "conflicting_periods": [
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 26145,
+      "station_code": "3.02235E+14",
+      "station_name": "Tarla nagal"
+    },
+    {
+      "conflicting_periods": [
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 30829,
+      "station_code": "2.2532E+14",
+      "station_name": "Mirzapur2"
+    },
+    {
+      "conflicting_periods": [
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        64
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 30830,
+      "station_code": "2.2532E+14",
+      "station_name": "Mirzapur2"
+    },
+    {
+      "conflicting_periods": [
+        55,
+        56,
+        60,
+        62,
+        63,
+        64
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 31252,
+      "station_code": "2.34634E+14",
+      "station_name": "Salar2"
+    },
+    {
+      "conflicting_periods": [
+        55,
+        56,
+        60,
+        62,
+        63,
+        64
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 31253,
+      "station_code": "2.34634E+14",
+      "station_name": "Salar2"
+    },
+    {
+      "conflicting_periods": [
+        92
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 31508,
+      "station_code": "2.24024E+14",
+      "station_name": "Jafarpur_1"
+    },
+    {
+      "conflicting_periods": [
+        92
+      ],
+      "reason": "conflicting_duplicate_measurement",
+      "source_row": 31509,
+      "station_code": "2.24024E+14",
+      "station_name": "Jafarpur_1"
+    }
+  ],
+  "rules": {
+    "R1": "exact duplicate rows deduplicated (all columns identical, lowest source_row kept)",
+    "R2": "canonical well = identical identity key (code|name|district|tehsil|lat(4dp)|lon(4dp)); station codes never merge alone",
+    "R3": "repeated seasonal cells: identical values deduplicated at transform; differing values quarantine every raw record holding that well-period",
+    "R4": "metadata disagreements inside a well are flagged, never quarantined alone",
+    "R5": "leakage groups = union-find over shared station code or coordinates within \u00b10.001\u00b0 in both axes"
+  },
+  "station_code_collisions": {
+    "interpretation": "codes collide (scientific-notation precision loss); codes are therefore never sufficient to merge wells",
+    "max_canonical_wells_per_code": 15,
+    "n_codes_mapping_to_multiple_canonical_wells": 5492,
+    "n_codes_spanning_multiple_states": 3218,
+    "n_unique_codes": 22390
+  }
+}

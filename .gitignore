@@ -1,0 +1,36 @@
+# --- Raw datasets (never committed) ---
+data/raw/
+legacy/mlproj.zip
+legacy/extracted/
+
+# --- Large generated files / processed data ---
+outputs/processed/*
+!outputs/processed/transform_summary.json
+!outputs/processed/features_summary.json
+outputs/baselines/predictions_*
+outputs/baselines/raw_predictions_*
+outputs/baselines/all_predictions.csv.gz
+outputs/baselines/per_well_mae_*
+outputs/splits/manifest_*.csv.gz
+outputs/identity/identity_mapping.csv.gz
+outputs/run/*
+!outputs/run/env_versions.json
+!outputs/run/resolved_config.json
+!outputs/run/run_metrics.json
+*.parquet
+
+# --- Python ---
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# --- OS junk ---
+.DS_Store
+**/.DS_Store
+
+# --- Secrets / local env ---
+.env
+*.secret

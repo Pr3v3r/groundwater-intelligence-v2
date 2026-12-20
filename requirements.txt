@@ -1,0 +1,4 @@
+# GW2 runtime dependencies (free, local tools only; tested on 8GB Mac)
+pandas>=2.2
+numpy>=1.26
+pytest>=7.4

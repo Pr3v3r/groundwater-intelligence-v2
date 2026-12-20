@@ -1,0 +1,272 @@
+{
+  "flag_counts": {
+    "flag_above_documented_max": 1,
+    "flag_below_documented_min": 1,
+    "flag_extreme_train_range": 2729,
+    "flag_negative": 1429,
+    "flag_well_robust_outlier": 26012,
+    "flag_zero": 15060
+  },
+  "layers": {
+    "1_structural": {
+      "checks": [
+        "seasonal period bounds [0,99]",
+        "finite depths",
+        "coordinates within India bbox",
+        "schema/units (ingest stage)"
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    "2_documented_physical": {
+      "documented_convention": "Groundwater depth below ground surface in metres; increasing positive depth indicates groundwater level decline.",
+      "extreme_examples_top20": [
+        {
+          "canonical_well_id": "W74df5c5076",
+          "depth_m": 1374.0,
+          "season": "May",
+          "state": "Karnataka",
+          "year": 2023
+        },
+        {
+          "canonical_well_id": "Wce635b1722",
+          "depth_m": 461.5400085449219,
+          "season": "Nov",
+          "state": "Uttarakhand",
+          "year": 2023
+        },
+        {
+          "canonical_well_id": "Wce635b1722",
+          "depth_m": 380.5,
+          "season": "Jan",
+          "state": "Uttarakhand",
+          "year": 2024
+        },
+        {
+          "canonical_well_id": "Wfb02c2e6bf",
+          "depth_m": 375.0,
+          "season": "Jan",
+          "state": "Uttarakhand",
+          "year": 2023
+        },
+        {
+          "canonical_well_id": "Wd992f4aa4b",
+          "depth_m": 302.0,
+          "season": "Jan",
+          "state": "Jharkhand",
+          "year": 2023
+        },
+        {
+          "canonical_well_id": "W9ca4743510",
+          "depth_m": 300.0,
+          "season": "Jan",
+          "state": "Haryana",
+          "year": 2019
+        },
+        {
+          "canonical_well_id": "W3f810b73fb",
+          "depth_m": 299.29998779296875,
+          "season": "May",
+          "state": "Gujarat",
+          "year": 2019
+        },
+        {
+          "canonical_well_id": "W21e8fb57e1",
+          "depth_m": 298.5199890136719,
+          "season": "Nov",
+          "state": "Tamil nadu",
+          "year": 2005
+        },
+        {
+          "canonical_well_id": "Wce635b1722",
+          "depth_m": 270.0,
+          "season": "Jan",
+          "state": "Uttarakhand",
+          "year": 2023
+        },
+        {
+          "canonical_well_id": "Wa6c4874701",
+          "depth_m": 250.6999969482422,
+          "season": "Jan",
+          "state": "Uttarakhand",
+          "year": 2024
+        },
+        {
+          "canonical_well_id": "W2ca6ac8d75",
+          "depth_m": 240.9499969482422,
+          "season": "May",
+          "state": "Gujarat",
+          "year": 2014
+        },
+        {
+          "canonical_well_id": "W2ca6ac8d75",
+          "depth_m": 240.9499969482422,
+          "season": "Jan",
+          "state": "Gujarat",
+          "year": 2014
+        },
+        {
+          "canonical_well_id": "W2ca6ac8d75",
+          "depth_m": 240.9499969482422,
+          "season": "Aug",
+          "state": "Gujarat",
+          "year": 2014
+        },
+        {
+          "canonical_well_id": "Wbd05290856",
+          "depth_m": 210.0,
+          "season": "Aug",
+          "state": "Gujarat",
+          "year": 2014
+        },
+        {
+          "canonical_well_id": "W04a021f492",
+          "depth_m": 204.5,
+          "season": "Jan",
+          "state": "Haryana",
+          "year": 2019
+        },
+        {
+          "canonical_well_id": "W000e3c9e67",
+          "depth_m": 203.0,
+          "season": "Jan",
+          "state": "Haryana",
+          "year": 2019
+        },
+        {
+          "canonical_well_id": "Wc52f3dbe9f",
+          "depth_m": 201.0500030517578,
+          "season": "May",
+          "state": "Gujarat",
+          "year": 2019
+        },
+        {
+          "canonical_well_id": "W35ef454c83",
+          "depth_m": 201.0,
+          "season": "Jan",
+          "state": "Haryana",
+          "year": 2019
+        },
+        {
+          "canonical_well_id": "W6422e582dc",
+          "depth_m": 199.4499969482422,
+          "season": "May",
+          "state": "Gujarat",
+          "year": 2018
+        },
+        {
+          "canonical_well_id": "W6422e582dc",
+          "depth_m": 199.4499969482422,
+          "season": "Aug",
+          "state": "Gujarat",
+          "year": 2014
+        }
+      ],
+      "investigation": "Negatives occur in a minority of wells across the whole record and may reflect local datums, artefacts or genuine above-datum levels; zeros cluster in specific years (protocol/instrument changes). Neither class is automatically invalid under the documented convention, so both remain in the primary population and are only flagged.",
+      "n_beyond_documented_max": 1,
+      "n_beyond_documented_min": 1,
+      "n_negative": 1429,
+      "n_zero": 15060,
+      "negative_by_year": {
+        "2000": 26,
+        "2001": 43,
+        "2002": 38,
+        "2003": 74,
+        "2004": 34,
+        "2005": 76,
+        "2006": 65,
+        "2007": 40,
+        "2008": 45,
+        "2009": 49,
+        "2010": 57,
+        "2011": 61,
+        "2012": 9,
+        "2013": 90,
+        "2014": 53,
+        "2017": 1,
+        "2018": 70,
+        "2019": 155,
+        "2020": 107,
+        "2021": 126,
+        "2022": 140,
+        "2023": 43,
+        "2024": 27
+      },
+      "negative_top_states": {
+        "Andhra pradesh": 171,
+        "Chhattisgarh": 58,
+        "Gujarat": 99,
+        "Karnataka": 50,
+        "Kerala": 50,
+        "Madhya pradesh": 203,
+        "Odisha": 240,
+        "Tamil nadu": 221,
+        "Telangana": 150,
+        "Uttar pradesh": 41
+      },
+      "negative_wells": 925,
+      "policy": "flag-only; no automatic removal of negative/zero/extreme values",
+      "zero_by_year": {
+        "2006": 2,
+        "2007": 942,
+        "2008": 1247,
+        "2009": 1227,
+        "2010": 1226,
+        "2011": 1259,
+        "2012": 1294,
+        "2013": 1291,
+        "2014": 1261,
+        "2015": 852,
+        "2016": 691,
+        "2017": 238,
+        "2018": 478,
+        "2019": 468,
+        "2020": 339,
+        "2021": 494,
+        "2022": 424,
+        "2023": 1150,
+        "2024": 177
+      },
+      "zero_top_states": {
+        "Assam": 74,
+        "Bihar": 106,
+        "Chhattisgarh": 70,
+        "Gujarat": 47,
+        "Jharkhand": 127,
+        "Karnataka": 169,
+        "Madhya pradesh": 165,
+        "Rajasthan": 3104,
+        "Tamil nadu": 67,
+        "Telangana": 10932
+      },
+      "zero_wells": 1829
+    },
+    "3_training_fitted_statistical": {
+      "documented_bounds_flag_only": {
+        "max_depth_m": 1000.0,
+        "min_depth_m": -5.0
+      },
+      "fitted_on": "observations with period_index <= 75 (target periods through 2018)",
+      "global_quantile_high": 110.21383990478594,
+      "global_quantile_low": 0.0,
+      "global_quantile_probs": [
+        0.001,
+        0.999
+      ],
+      "min_train_obs_for_well_z": 5,
+      "n_train_observations": 853309,
+      "n_wells_with_robust_rule": 24080,
+      "note": "Rules are fitted on training periods only; validation/test periods never influence thresholds.",
+      "robust_z_threshold": 6.0
+    },
+    "4_feature_eligibility": {
+      "n_observations_that_are_a_wells_first": 32032,
+      "note": "first observations simply carry NaN history features at that origin",
+      "policy": "wells are never excluded for future or sparse history"
+    }
+  },
+  "n_observations": 1124540,
+  "n_qc_clean_observations": 1082490,
+  "removal_policy": "No observation is removed by QC. Identity quarantines are handled separately in the identity stage. A quality-filtered sensitivity population (qc_clean at origin AND target) must be reported separately from the complete eligible evaluation population.",
+  "researchers_filtering_not_applied": "The archive's retrospective Output/ filtered subsets were not used; primary data = raw research CSV."
+}

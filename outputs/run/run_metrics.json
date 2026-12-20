@@ -1,0 +1,75 @@
+{
+  "config": "defaults",
+  "finished_utc": "2026-12-20T07:40:47Z",
+  "peak_rss_bytes": 1583333376,
+  "peak_rss_mb": 1510.0,
+  "stage_metrics": {
+    "evaluate": {
+      "peak_rss_bytes": 1583333376,
+      "peak_rss_mb": 1510.0,
+      "seconds": 78.306,
+      "stage": "evaluate"
+    },
+    "features": {
+      "peak_rss_bytes": 1211629568,
+      "peak_rss_mb": 1155.5,
+      "seconds": 68.972,
+      "stage": "features"
+    },
+    "identity": {
+      "peak_rss_bytes": 367575040,
+      "peak_rss_mb": 350.5,
+      "seconds": 6.71,
+      "stage": "identity"
+    },
+    "ingest": {
+      "peak_rss_bytes": 327008256,
+      "peak_rss_mb": 311.9,
+      "seconds": 0.852,
+      "stage": "ingest"
+    },
+    "predict": {
+      "peak_rss_bytes": 1583333376,
+      "peak_rss_mb": 1510.0,
+      "seconds": 278.947,
+      "stage": "predict"
+    },
+    "preprocess": {
+      "peak_rss_bytes": 1583333376,
+      "peak_rss_mb": 1510.0,
+      "seconds": 7.97,
+      "stage": "preprocess"
+    },
+    "qc": {
+      "peak_rss_bytes": 667385856,
+      "peak_rss_mb": 636.5,
+      "seconds": 4.878,
+      "stage": "qc"
+    },
+    "splits": {
+      "peak_rss_bytes": 1583333376,
+      "peak_rss_mb": 1510.0,
+      "seconds": 86.99,
+      "stage": "splits"
+    },
+    "transform": {
+      "peak_rss_bytes": 667385856,
+      "peak_rss_mb": 636.5,
+      "seconds": 33.568,
+      "stage": "transform"
+    }
+  },
+  "stages_requested": [
+    "ingest",
+    "identity",
+    "transform",
+    "qc",
+    "features",
+    "splits",
+    "preprocess",
+    "predict",
+    "evaluate"
+  ],
+  "started_utc": "2026-12-20T07:31:20Z",
+  "total_seconds": 567.194
+}

@@ -1,0 +1,2395 @@
+protocol,split,horizon,dimension,value,n_examples
+temporal,test,1,target_year,2022,31321
+temporal,test,1,target_year,2023,23536
+temporal,test,1,target_year,2024,5809
+temporal,test,1,target_season,Nov,17004
+temporal,test,1,target_season,May,16138
+temporal,test,1,target_season,Aug,15195
+temporal,test,1,target_season,Jan,12329
+temporal,test,1,state,Karnataka,10264
+temporal,test,1,state,Madhya pradesh,6769
+temporal,test,1,state,Maharashtra,5420
+temporal,test,1,state,Tamil nadu,5007
+temporal,test,1,state,Andhra pradesh,3615
+temporal,test,1,state,Odisha,3589
+temporal,test,1,state,Rajasthan,3411
+temporal,test,1,state,Chhattisgarh,3277
+temporal,test,1,state,Telangana,2871
+temporal,test,1,state,Uttar pradesh,2564
+temporal,test,1,state,Jharkhand,2302
+temporal,test,1,state,Gujarat,2210
+temporal,test,1,state,Punjab,1537
+temporal,test,1,state,Kerala,1520
+temporal,test,1,state,Bihar,1509
+temporal,test,1,state,Haryana,1295
+temporal,test,1,state,West bengal,983
+temporal,test,1,state,Jammu & kashmir,593
+temporal,test,1,state,Goa,487
+temporal,test,1,state,Himachal pradesh,462
+temporal,test,1,state,Uttarakhand,371
+temporal,test,1,state,Assam,283
+temporal,test,1,state,Delhi,231
+temporal,test,1,state,Meghalaya,42
+temporal,test,1,state,Tripura,33
+temporal,test,1,state,Arunachal pradesh,17
+temporal,test,1,state,Nagaland,4
+temporal,test,1,agency,Cgwb,59970
+temporal,test,1,agency,Andhra pradesh gw,525
+temporal,test,1,agency,Chhattisgarh gw,171
+temporal,test,2,target_year,2023,27472
+temporal,test,2,target_year,2022,23378
+temporal,test,2,target_year,2024,8195
+temporal,test,2,target_season,Aug,20047
+temporal,test,2,target_season,Nov,15190
+temporal,test,2,target_season,Jan,13450
+temporal,test,2,target_season,May,10358
+temporal,test,2,state,Karnataka,9572
+temporal,test,2,state,Rajasthan,7958
+temporal,test,2,state,Madhya pradesh,5651
+temporal,test,2,state,Maharashtra,4484
+temporal,test,2,state,Odisha,4457
+temporal,test,2,state,Tamil nadu,4319
+temporal,test,2,state,Andhra pradesh,2802
+temporal,test,2,state,Kerala,2555
+temporal,test,2,state,Chhattisgarh,2532
+temporal,test,2,state,Telangana,2315
+temporal,test,2,state,Jharkhand,2150
+temporal,test,2,state,Gujarat,2010
+temporal,test,2,state,Uttar pradesh,1881
+temporal,test,2,state,Bihar,1365
+temporal,test,2,state,West bengal,941
+temporal,test,2,state,Haryana,939
+temporal,test,2,state,Punjab,899
+temporal,test,2,state,Goa,487
+temporal,test,2,state,Jammu & kashmir,457
+temporal,test,2,state,Himachal pradesh,347
+temporal,test,2,state,Assam,324
+temporal,test,2,state,Uttarakhand,311
+temporal,test,2,state,Delhi,152
+temporal,test,2,state,Meghalaya,59
+temporal,test,2,state,Tripura,39
+temporal,test,2,state,Arunachal pradesh,36
+temporal,test,2,state,Nagaland,3
+temporal,test,2,agency,Cgwb,53392
+temporal,test,2,agency,Rajasthan gw,5086
+temporal,test,2,agency,Andhra pradesh gw,420
+temporal,test,2,agency,Chhattisgarh gw,147
+temporal,test,4,target_year,2023,27484
+temporal,test,4,target_year,2024,8913
+temporal,test,4,target_season,Jan,13375
+temporal,test,4,target_season,May,10110
+temporal,test,4,target_season,Aug,7728
+temporal,test,4,target_season,Nov,5184
+temporal,test,4,state,Karnataka,6835
+temporal,test,4,state,Rajasthan,5492
+temporal,test,4,state,Odisha,3890
+temporal,test,4,state,Tamil nadu,3492
+temporal,test,4,state,Madhya pradesh,3173
+temporal,test,4,state,Maharashtra,2050
+temporal,test,4,state,Jharkhand,1658
+temporal,test,4,state,Chhattisgarh,1497
+temporal,test,4,state,Andhra pradesh,1402
+temporal,test,4,state,Telangana,1251
+temporal,test,4,state,Kerala,1104
+temporal,test,4,state,Gujarat,787
+temporal,test,4,state,Punjab,682
+temporal,test,4,state,Haryana,663
+temporal,test,4,state,Uttar pradesh,606
+temporal,test,4,state,Goa,364
+temporal,test,4,state,Himachal pradesh,304
+temporal,test,4,state,Bihar,298
+temporal,test,4,state,Assam,276
+temporal,test,4,state,West bengal,217
+temporal,test,4,state,Uttarakhand,204
+temporal,test,4,state,Jammu & kashmir,60
+temporal,test,4,state,Meghalaya,39
+temporal,test,4,state,Arunachal pradesh,27
+temporal,test,4,state,Tripura,24
+temporal,test,4,state,Nagaland,2
+temporal,test,4,agency,Cgwb,32388
+temporal,test,4,agency,Rajasthan gw,3668
+temporal,test,4,agency,Andhra pradesh gw,210
+temporal,test,4,agency,Chhattisgarh gw,131
+temporal,train,1,target_year,2017,52408
+temporal,train,1,target_year,2015,52086
+temporal,train,1,target_year,2014,49597
+temporal,train,1,target_year,2018,46769
+temporal,train,1,target_year,2013,42537
+temporal,train,1,target_year,2008,36875
+temporal,train,1,target_year,2016,36581
+temporal,train,1,target_year,2009,36026
+temporal,train,1,target_year,2007,35661
+temporal,train,1,target_year,2011,35386
+temporal,train,1,target_year,2006,34842
+temporal,train,1,target_year,2010,34636
+temporal,train,1,target_year,2005,31688
+temporal,train,1,target_year,2002,29207
+temporal,train,1,target_year,2001,28230
+temporal,train,1,target_year,2003,27411
+temporal,train,1,target_year,2004,26818
+temporal,train,1,target_year,2000,20730
+temporal,train,1,target_year,2012,19128
+temporal,train,1,target_season,Nov,190511
+temporal,train,1,target_season,Jan,189865
+temporal,train,1,target_season,May,150080
+temporal,train,1,target_season,Aug,146160
+temporal,train,1,state,Madhya pradesh,69345
+temporal,train,1,state,Maharashtra,67709
+temporal,train,1,state,Karnataka,67677
+temporal,train,1,state,Uttar pradesh,47661
+temporal,train,1,state,Telangana,46853
+temporal,train,1,state,Gujarat,45571
+temporal,train,1,state,Andhra pradesh,44349
+temporal,train,1,state,Chhattisgarh,42011
+temporal,train,1,state,Tamil nadu,38809
+temporal,train,1,state,Rajasthan,33954
+temporal,train,1,state,Odisha,29978
+temporal,train,1,state,Kerala,28836
+temporal,train,1,state,West bengal,20930
+temporal,train,1,state,Bihar,19519
+temporal,train,1,state,Haryana,15850
+temporal,train,1,state,Punjab,15383
+temporal,train,1,state,Jharkhand,10375
+temporal,train,1,state,Jammu & kashmir,9162
+temporal,train,1,state,Delhi,6058
+temporal,train,1,state,Assam,5778
+temporal,train,1,state,Himachal pradesh,4807
+temporal,train,1,state,Goa,2293
+temporal,train,1,state,Uttarakhand,2225
+temporal,train,1,state,Meghalaya,592
+temporal,train,1,state,Tripura,481
+temporal,train,1,state,Arunachal pradesh,284
+temporal,train,1,state,Nagaland,126
+temporal,train,1,agency,Cgwb,639105
+temporal,train,1,agency,Telangana gw,20005
+temporal,train,1,agency,Chhattisgarh gw,13435
+temporal,train,1,agency,Andhra pradesh gw,3799
+temporal,train,1,agency,Gujarat sw gw,177
+temporal,train,1,agency,Nagaland,86
+temporal,train,1,agency,Punjab gw,9
+temporal,train,2,target_year,2015,54576
+temporal,train,2,target_year,2017,54457
+temporal,train,2,target_year,2014,50251
+temporal,train,2,target_year,2018,49786
+temporal,train,2,target_year,2016,37006
+temporal,train,2,target_year,2008,36413
+temporal,train,2,target_year,2011,35926
+temporal,train,2,target_year,2009,35718
+temporal,train,2,target_year,2007,34820
+temporal,train,2,target_year,2006,34281
+temporal,train,2,target_year,2010,34267
+temporal,train,2,target_year,2013,33272
+temporal,train,2,target_year,2005,29303
+temporal,train,2,target_year,2002,28981
+temporal,train,2,target_year,2012,28315
+temporal,train,2,target_year,2001,27758
+temporal,train,2,target_year,2003,27048
+temporal,train,2,target_year,2004,26198
+temporal,train,2,target_year,2000,14530
+temporal,train,2,target_season,Aug,182975
+temporal,train,2,target_season,Jan,173223
+temporal,train,2,target_season,Nov,162343
+temporal,train,2,target_season,May,154365
+temporal,train,2,state,Madhya pradesh,67422
+temporal,train,2,state,Karnataka,65252
+temporal,train,2,state,Maharashtra,64785
+temporal,train,2,state,Rajasthan,52271
+temporal,train,2,state,Uttar pradesh,46253
+temporal,train,2,state,Telangana,45388
+temporal,train,2,state,Gujarat,44230
+temporal,train,2,state,Andhra pradesh,42969
+temporal,train,2,state,Chhattisgarh,40567
+temporal,train,2,state,Tamil nadu,37659
+temporal,train,2,state,Odisha,28945
+temporal,train,2,state,Kerala,27123
+temporal,train,2,state,West bengal,19481
+temporal,train,2,state,Bihar,18713
+temporal,train,2,state,Haryana,17376
+temporal,train,2,state,Punjab,14010
+temporal,train,2,state,Jharkhand,9861
+temporal,train,2,state,Jammu & kashmir,8824
+temporal,train,2,state,Delhi,5822
+temporal,train,2,state,Assam,5471
+temporal,train,2,state,Himachal pradesh,4754
+temporal,train,2,state,Goa,2158
+temporal,train,2,state,Uttarakhand,2133
+temporal,train,2,state,Meghalaya,573
+temporal,train,2,state,Tripura,459
+temporal,train,2,state,Arunachal pradesh,263
+temporal,train,2,state,Nagaland,144
+temporal,train,2,agency,Cgwb,616387
+temporal,train,2,agency,Rajasthan gw,20031
+temporal,train,2,agency,Telangana gw,19462
+temporal,train,2,agency,Chhattisgarh gw,13166
+temporal,train,2,agency,Andhra pradesh gw,3693
+temporal,train,2,agency,Nagaland,82
+temporal,train,2,agency,Gujarat sw gw,77
+temporal,train,2,agency,Punjab gw,8
+temporal,train,4,target_year,2015,55299
+temporal,train,4,target_year,2018,51908
+temporal,train,4,target_year,2017,48721
+temporal,train,4,target_year,2014,48650
+temporal,train,4,target_year,2016,48111
+temporal,train,4,target_year,2009,37820
+temporal,train,4,target_year,2008,37741
+temporal,train,4,target_year,2010,36708
+temporal,train,4,target_year,2007,36073
+temporal,train,4,target_year,2011,36020
+temporal,train,4,target_year,2006,35599
+temporal,train,4,target_year,2013,31534
+temporal,train,4,target_year,2001,30431
+temporal,train,4,target_year,2002,30242
+temporal,train,4,target_year,2012,30017
+temporal,train,4,target_year,2003,29101
+temporal,train,4,target_year,2005,28687
+temporal,train,4,target_year,2004,27132
+temporal,train,4,target_season,Nov,191811
+temporal,train,4,target_season,Jan,173438
+temporal,train,4,target_season,Aug,163376
+temporal,train,4,target_season,May,151169
+temporal,train,4,state,Madhya pradesh,64793
+temporal,train,4,state,Maharashtra,61867
+temporal,train,4,state,Karnataka,61566
+temporal,train,4,state,Rajasthan,48061
+temporal,train,4,state,Uttar pradesh,44681
+temporal,train,4,state,Gujarat,43989
+temporal,train,4,state,Telangana,42859
+temporal,train,4,state,Odisha,41105
+temporal,train,4,state,Andhra pradesh,41018
+temporal,train,4,state,Kerala,39217
+temporal,train,4,state,Chhattisgarh,38291
+temporal,train,4,state,Tamil nadu,36082
+temporal,train,4,state,West bengal,27186
+temporal,train,4,state,Bihar,17338
+temporal,train,4,state,Haryana,16038
+temporal,train,4,state,Punjab,14084
+temporal,train,4,state,Jharkhand,9243
+temporal,train,4,state,Jammu & kashmir,8204
+temporal,train,4,state,Assam,8052
+temporal,train,4,state,Delhi,5477
+temporal,train,4,state,Himachal pradesh,4594
+temporal,train,4,state,Goa,2021
+temporal,train,4,state,Uttarakhand,2018
+temporal,train,4,state,Meghalaya,816
+temporal,train,4,state,Tripura,671
+temporal,train,4,state,Arunachal pradesh,402
+temporal,train,4,state,Nagaland,121
+temporal,train,4,agency,Cgwb,625011
+temporal,train,4,agency,Telangana gw,18475
+temporal,train,4,agency,Rajasthan gw,18408
+temporal,train,4,agency,Chhattisgarh gw,12779
+temporal,train,4,agency,Andhra pradesh gw,3481
+temporal,train,4,agency,Gujarat sw gw,1560
+temporal,train,4,agency,Nagaland,74
+temporal,train,4,agency,Punjab gw,6
+temporal,val,1,target_year,2019,36050
+temporal,val,1,target_year,2021,26327
+temporal,val,1,target_year,2020,21782
+temporal,val,1,target_season,Nov,34719
+temporal,val,1,target_season,Jan,26772
+temporal,val,1,target_season,May,11453
+temporal,val,1,target_season,Aug,11215
+temporal,val,1,state,Madhya pradesh,9544
+temporal,val,1,state,Maharashtra,7955
+temporal,val,1,state,Karnataka,7502
+temporal,val,1,state,Andhra pradesh,6427
+temporal,val,1,state,Chhattisgarh,5609
+temporal,val,1,state,Telangana,5609
+temporal,val,1,state,Odisha,5311
+temporal,val,1,state,Gujarat,5271
+temporal,val,1,state,Kerala,4842
+temporal,val,1,state,Uttar pradesh,4414
+temporal,val,1,state,Tamil nadu,3848
+temporal,val,1,state,Bihar,3448
+temporal,val,1,state,West bengal,2999
+temporal,val,1,state,Rajasthan,2990
+temporal,val,1,state,Haryana,1684
+temporal,val,1,state,Jharkhand,1575
+temporal,val,1,state,Punjab,1570
+temporal,val,1,state,Jammu & kashmir,1198
+temporal,val,1,state,Himachal pradesh,611
+temporal,val,1,state,Delhi,500
+temporal,val,1,state,Assam,499
+temporal,val,1,state,Goa,357
+temporal,val,1,state,Uttarakhand,251
+temporal,val,1,state,Tripura,62
+temporal,val,1,state,Meghalaya,49
+temporal,val,1,state,Arunachal pradesh,27
+temporal,val,1,state,Nagaland,7
+temporal,val,1,agency,Cgwb,79413
+temporal,val,1,agency,Chhattisgarh gw,1848
+temporal,val,1,agency,Telangana gw,1742
+temporal,val,1,agency,Andhra pradesh gw,1156
+temporal,val,2,target_year,2019,26409
+temporal,val,2,target_year,2020,24474
+temporal,val,2,target_year,2021,23147
+temporal,val,2,target_season,Aug,34094
+temporal,val,2,target_season,Jan,21227
+temporal,val,2,target_season,Nov,15435
+temporal,val,2,target_season,May,3274
+temporal,val,2,state,Rajasthan,9544
+temporal,val,2,state,Madhya pradesh,8103
+temporal,val,2,state,Maharashtra,5921
+temporal,val,2,state,Karnataka,5194
+temporal,val,2,state,Andhra pradesh,4739
+temporal,val,2,state,Odisha,4648
+temporal,val,2,state,Chhattisgarh,4578
+temporal,val,2,state,Gujarat,4449
+temporal,val,2,state,Telangana,3977
+temporal,val,2,state,Kerala,3606
+temporal,val,2,state,Uttar pradesh,3584
+temporal,val,2,state,Tamil nadu,3089
+temporal,val,2,state,West bengal,3042
+temporal,val,2,state,Bihar,2711
+temporal,val,2,state,Haryana,1363
+temporal,val,2,state,Punjab,1324
+temporal,val,2,state,Jharkhand,1123
+temporal,val,2,state,Jammu & kashmir,1111
+temporal,val,2,state,Himachal pradesh,518
+temporal,val,2,state,Assam,435
+temporal,val,2,state,Delhi,431
+temporal,val,2,state,Goa,237
+temporal,val,2,state,Uttarakhand,172
+temporal,val,2,state,Meghalaya,49
+temporal,val,2,state,Tripura,47
+temporal,val,2,state,Arunachal pradesh,28
+temporal,val,2,state,Nagaland,7
+temporal,val,2,agency,Cgwb,63024
+temporal,val,2,agency,Rajasthan gw,7009
+temporal,val,2,agency,Chhattisgarh gw,1649
+temporal,val,2,agency,Telangana gw,1295
+temporal,val,2,agency,Andhra pradesh gw,1051
+temporal,val,2,agency,Punjab gw,2
+temporal,val,4,target_year,2020,35943
+temporal,val,4,target_year,2021,34366
+temporal,val,4,target_season,Jan,27489
+temporal,val,4,target_season,Nov,26375
+temporal,val,4,target_season,Aug,13251
+temporal,val,4,target_season,May,3194
+temporal,val,4,state,Madhya pradesh,8124
+temporal,val,4,state,Rajasthan,8070
+temporal,val,4,state,Odisha,5682
+temporal,val,4,state,Karnataka,5028
+temporal,val,4,state,Chhattisgarh,4468
+temporal,val,4,state,Maharashtra,4460
+temporal,val,4,state,Gujarat,4351
+temporal,val,4,state,Andhra pradesh,4342
+temporal,val,4,state,Kerala,3828
+temporal,val,4,state,Uttar pradesh,3467
+temporal,val,4,state,West bengal,3450
+temporal,val,4,state,Telangana,3066
+temporal,val,4,state,Tamil nadu,2608
+temporal,val,4,state,Bihar,2597
+temporal,val,4,state,Haryana,1283
+temporal,val,4,state,Punjab,1262
+temporal,val,4,state,Jharkhand,1107
+temporal,val,4,state,Jammu & kashmir,1027
+temporal,val,4,state,Assam,560
+temporal,val,4,state,Himachal pradesh,505
+temporal,val,4,state,Delhi,413
+temporal,val,4,state,Goa,246
+temporal,val,4,state,Uttarakhand,189
+temporal,val,4,state,Meghalaya,76
+temporal,val,4,state,Tripura,70
+temporal,val,4,state,Arunachal pradesh,23
+temporal,val,4,state,Nagaland,7
+temporal,val,4,agency,Cgwb,62190
+temporal,val,4,agency,Rajasthan gw,5540
+temporal,val,4,agency,Chhattisgarh gw,1315
+temporal,val,4,agency,Andhra pradesh gw,839
+temporal,val,4,agency,Telangana gw,424
+temporal,val,4,agency,Punjab gw,1
+spatial,test,1,target_year,2022,7191
+spatial,test,1,target_year,2023,3765
+spatial,test,1,target_year,2024,1025
+spatial,test,1,target_season,Jan,3944
+spatial,test,1,target_season,Nov,2795
+spatial,test,1,target_season,May,2669
+spatial,test,1,target_season,Aug,2573
+spatial,test,1,state,Karnataka,1605
+spatial,test,1,state,Madhya pradesh,1277
+spatial,test,1,state,Maharashtra,1184
+spatial,test,1,state,Tamil nadu,907
+spatial,test,1,state,Andhra pradesh,779
+spatial,test,1,state,Rajasthan,768
+spatial,test,1,state,Odisha,719
+spatial,test,1,state,Telangana,718
+spatial,test,1,state,Chhattisgarh,653
+spatial,test,1,state,Uttar pradesh,510
+spatial,test,1,state,Jharkhand,415
+spatial,test,1,state,Gujarat,406
+spatial,test,1,state,Kerala,393
+spatial,test,1,state,Bihar,322
+spatial,test,1,state,Punjab,315
+spatial,test,1,state,Haryana,262
+spatial,test,1,state,West bengal,247
+spatial,test,1,state,Jammu & kashmir,136
+spatial,test,1,state,Uttarakhand,116
+spatial,test,1,state,Himachal pradesh,80
+spatial,test,1,state,Assam,72
+spatial,test,1,state,Goa,60
+spatial,test,1,state,Delhi,31
+spatial,test,1,state,Meghalaya,3
+spatial,test,1,state,Tripura,3
+spatial,test,1,agency,Cgwb,11828
+spatial,test,1,agency,Andhra pradesh gw,126
+spatial,test,1,agency,Chhattisgarh gw,27
+spatial,test,2,target_year,2022,7399
+spatial,test,2,target_year,2023,4248
+spatial,test,2,target_year,2024,1351
+spatial,test,2,target_season,Jan,4087
+spatial,test,2,target_season,May,3280
+spatial,test,2,target_season,Aug,3206
+spatial,test,2,target_season,Nov,2425
+spatial,test,2,state,Rajasthan,1744
+spatial,test,2,state,Karnataka,1666
+spatial,test,2,state,Madhya pradesh,1262
+spatial,test,2,state,Maharashtra,1229
+spatial,test,2,state,Odisha,833
+spatial,test,2,state,Tamil nadu,784
+spatial,test,2,state,Andhra pradesh,719
+spatial,test,2,state,Telangana,669
+spatial,test,2,state,Chhattisgarh,619
+spatial,test,2,state,Kerala,564
+spatial,test,2,state,Uttar pradesh,490
+spatial,test,2,state,Gujarat,464
+spatial,test,2,state,Jharkhand,410
+spatial,test,2,state,Bihar,362
+spatial,test,2,state,West bengal,232
+spatial,test,2,state,Haryana,230
+spatial,test,2,state,Punjab,229
+spatial,test,2,state,Jammu & kashmir,132
+spatial,test,2,state,Uttarakhand,99
+spatial,test,2,state,Assam,77
+spatial,test,2,state,Himachal pradesh,72
+spatial,test,2,state,Goa,62
+spatial,test,2,state,Delhi,31
+spatial,test,2,state,Tripura,10
+spatial,test,2,state,Meghalaya,6
+spatial,test,2,state,Arunachal pradesh,2
+spatial,test,2,state,Nagaland,1
+spatial,test,2,agency,Cgwb,11834
+spatial,test,2,agency,Rajasthan gw,1011
+spatial,test,2,agency,Andhra pradesh gw,126
+spatial,test,2,agency,Chhattisgarh gw,27
+spatial,test,4,target_year,2022,6307
+spatial,test,4,target_year,2023,4155
+spatial,test,4,target_year,2024,1488
+spatial,test,4,target_season,Jan,4022
+spatial,test,4,target_season,Aug,3180
+spatial,test,4,target_season,Nov,2915
+spatial,test,4,target_season,May,1833
+spatial,test,4,state,Rajasthan,1572
+spatial,test,4,state,Karnataka,1472
+spatial,test,4,state,Madhya pradesh,1135
+spatial,test,4,state,Odisha,1105
+spatial,test,4,state,Maharashtra,1016
+spatial,test,4,state,Tamil nadu,688
+spatial,test,4,state,Andhra pradesh,640
+spatial,test,4,state,Telangana,578
+spatial,test,4,state,Kerala,570
+spatial,test,4,state,Chhattisgarh,553
+spatial,test,4,state,Uttar pradesh,391
+spatial,test,4,state,Gujarat,385
+spatial,test,4,state,Jharkhand,355
+spatial,test,4,state,West bengal,321
+spatial,test,4,state,Bihar,277
+spatial,test,4,state,Punjab,222
+spatial,test,4,state,Haryana,215
+spatial,test,4,state,Assam,122
+spatial,test,4,state,Jammu & kashmir,111
+spatial,test,4,state,Himachal pradesh,74
+spatial,test,4,state,Uttarakhand,63
+spatial,test,4,state,Goa,52
+spatial,test,4,state,Delhi,21
+spatial,test,4,state,Meghalaya,6
+spatial,test,4,state,Tripura,5
+spatial,test,4,state,Arunachal pradesh,1
+spatial,test,4,agency,Cgwb,10817
+spatial,test,4,agency,Rajasthan gw,979
+spatial,test,4,agency,Andhra pradesh gw,126
+spatial,test,4,agency,Chhattisgarh gw,28
+spatial,train,1,target_year,2017,36722
+spatial,train,1,target_year,2015,36418
+spatial,train,1,target_year,2014,34668
+spatial,train,1,target_year,2018,32805
+spatial,train,1,target_year,2013,29727
+spatial,train,1,target_year,2008,25706
+spatial,train,1,target_year,2016,25650
+spatial,train,1,target_year,2009,25146
+spatial,train,1,target_year,2007,24913
+spatial,train,1,target_year,2011,24787
+spatial,train,1,target_year,2006,24353
+spatial,train,1,target_year,2010,24153
+spatial,train,1,target_year,2005,22075
+spatial,train,1,target_year,2002,20464
+spatial,train,1,target_year,2001,19794
+spatial,train,1,target_year,2003,19107
+spatial,train,1,target_year,2004,18742
+spatial,train,1,target_year,2000,14545
+spatial,train,1,target_year,2012,13379
+spatial,train,1,target_season,Nov,132943
+spatial,train,1,target_season,Jan,132422
+spatial,train,1,target_season,May,105262
+spatial,train,1,target_season,Aug,102527
+spatial,train,1,state,Karnataka,49301
+spatial,train,1,state,Maharashtra,47799
+spatial,train,1,state,Madhya pradesh,47740
+spatial,train,1,state,Uttar pradesh,32871
+spatial,train,1,state,Gujarat,32366
+spatial,train,1,state,Telangana,32071
+spatial,train,1,state,Andhra pradesh,30974
+spatial,train,1,state,Chhattisgarh,29242
+spatial,train,1,state,Tamil nadu,28208
+spatial,train,1,state,Rajasthan,23686
+spatial,train,1,state,Odisha,20813
+spatial,train,1,state,Kerala,19607
+spatial,train,1,state,Bihar,14031
+spatial,train,1,state,West bengal,13936
+spatial,train,1,state,Haryana,10948
+spatial,train,1,state,Punjab,10535
+spatial,train,1,state,Jharkhand,6764
+spatial,train,1,state,Jammu & kashmir,6525
+spatial,train,1,state,Delhi,4324
+spatial,train,1,state,Assam,4065
+spatial,train,1,state,Himachal pradesh,3111
+spatial,train,1,state,Uttarakhand,1707
+spatial,train,1,state,Goa,1489
+spatial,train,1,state,Tripura,346
+spatial,train,1,state,Meghalaya,344
+spatial,train,1,state,Arunachal pradesh,234
+spatial,train,1,state,Nagaland,117
+spatial,train,1,agency,Cgwb,447212
+spatial,train,1,agency,Telangana gw,13805
+spatial,train,1,agency,Chhattisgarh gw,9500
+spatial,train,1,agency,Andhra pradesh gw,2434
+spatial,train,1,agency,Gujarat sw gw,108
+spatial,train,1,agency,Nagaland,86
+spatial,train,1,agency,Punjab gw,9
+spatial,train,2,target_year,2017,38165
+spatial,train,2,target_year,2015,38145
+spatial,train,2,target_year,2014,35081
+spatial,train,2,target_year,2018,34939
+spatial,train,2,target_year,2016,25945
+spatial,train,2,target_year,2008,25378
+spatial,train,2,target_year,2011,25156
+spatial,train,2,target_year,2009,24937
+spatial,train,2,target_year,2007,24325
+spatial,train,2,target_year,2006,23931
+spatial,train,2,target_year,2010,23896
+spatial,train,2,target_year,2013,23207
+spatial,train,2,target_year,2005,20434
+spatial,train,2,target_year,2002,20302
+spatial,train,2,target_year,2012,19841
+spatial,train,2,target_year,2001,19443
+spatial,train,2,target_year,2003,18859
+spatial,train,2,target_year,2004,18323
+spatial,train,2,target_year,2000,10165
+spatial,train,2,target_season,Aug,127771
+spatial,train,2,target_season,Jan,120911
+spatial,train,2,target_season,Nov,113716
+spatial,train,2,target_season,May,108074
+spatial,train,2,state,Karnataka,47546
+spatial,train,2,state,Madhya pradesh,46395
+spatial,train,2,state,Maharashtra,45690
+spatial,train,2,state,Rajasthan,36565
+spatial,train,2,state,Uttar pradesh,31905
+spatial,train,2,state,Gujarat,31467
+spatial,train,2,state,Telangana,31057
+spatial,train,2,state,Andhra pradesh,30018
+spatial,train,2,state,Chhattisgarh,28228
+spatial,train,2,state,Tamil nadu,27419
+spatial,train,2,state,Odisha,20105
+spatial,train,2,state,Kerala,18443
+spatial,train,2,state,Bihar,13452
+spatial,train,2,state,West bengal,12872
+spatial,train,2,state,Haryana,11913
+spatial,train,2,state,Punjab,9601
+spatial,train,2,state,Jharkhand,6429
+spatial,train,2,state,Jammu & kashmir,6281
+spatial,train,2,state,Delhi,4147
+spatial,train,2,state,Assam,3838
+spatial,train,2,state,Himachal pradesh,3071
+spatial,train,2,state,Uttarakhand,1629
+spatial,train,2,state,Goa,1395
+spatial,train,2,state,Meghalaya,333
+spatial,train,2,state,Tripura,324
+spatial,train,2,state,Arunachal pradesh,220
+spatial,train,2,state,Nagaland,129
+spatial,train,2,agency,Cgwb,431160
+spatial,train,2,agency,Rajasthan gw,14071
+spatial,train,2,agency,Telangana gw,13423
+spatial,train,2,agency,Chhattisgarh gw,9311
+spatial,train,2,agency,Andhra pradesh gw,2366
+spatial,train,2,agency,Nagaland,82
+spatial,train,2,agency,Gujarat sw gw,51
+spatial,train,2,agency,Punjab gw,8
+spatial,train,4,target_year,2015,38633
+spatial,train,4,target_year,2018,36360
+spatial,train,4,target_year,2017,34053
+spatial,train,4,target_year,2014,33961
+spatial,train,4,target_year,2016,33661
+spatial,train,4,target_year,2009,26329
+spatial,train,4,target_year,2008,26268
+spatial,train,4,target_year,2010,25581
+spatial,train,4,target_year,2011,25141
+spatial,train,4,target_year,2007,25106
+spatial,train,4,target_year,2006,24778
+spatial,train,4,target_year,2013,21985
+spatial,train,4,target_year,2001,21268
+spatial,train,4,target_year,2002,21111
+spatial,train,4,target_year,2012,20988
+spatial,train,4,target_year,2003,20235
+spatial,train,4,target_year,2005,19985
+spatial,train,4,target_year,2004,18861
+spatial,train,4,target_season,Nov,133655
+spatial,train,4,target_season,Jan,120980
+spatial,train,4,target_season,Aug,113965
+spatial,train,4,target_season,May,105704
+spatial,train,4,state,Karnataka,44840
+spatial,train,4,state,Madhya pradesh,44580
+spatial,train,4,state,Maharashtra,43633
+spatial,train,4,state,Rajasthan,33617
+spatial,train,4,state,Gujarat,31145
+spatial,train,4,state,Uttar pradesh,30836
+spatial,train,4,state,Telangana,29308
+spatial,train,4,state,Andhra pradesh,28663
+spatial,train,4,state,Odisha,28547
+spatial,train,4,state,Chhattisgarh,26659
+spatial,train,4,state,Kerala,26599
+spatial,train,4,state,Tamil nadu,26272
+spatial,train,4,state,West bengal,17953
+spatial,train,4,state,Bihar,12466
+spatial,train,4,state,Haryana,10985
+spatial,train,4,state,Punjab,9633
+spatial,train,4,state,Jharkhand,6017
+spatial,train,4,state,Jammu & kashmir,5826
+spatial,train,4,state,Assam,5655
+spatial,train,4,state,Delhi,3894
+spatial,train,4,state,Himachal pradesh,2962
+spatial,train,4,state,Uttarakhand,1538
+spatial,train,4,state,Goa,1297
+spatial,train,4,state,Tripura,477
+spatial,train,4,state,Meghalaya,466
+spatial,train,4,state,Arunachal pradesh,329
+spatial,train,4,state,Nagaland,107
+spatial,train,4,agency,Cgwb,436359
+spatial,train,4,agency,Rajasthan gw,12929
+spatial,train,4,agency,Telangana gw,12734
+spatial,train,4,agency,Chhattisgarh gw,9037
+spatial,train,4,agency,Andhra pradesh gw,2230
+spatial,train,4,agency,Gujarat sw gw,935
+spatial,train,4,agency,Nagaland,74
+spatial,train,4,agency,Punjab gw,6
+spatial,val,1,target_year,2019,5464
+spatial,val,1,target_year,2021,4130
+spatial,val,1,target_year,2020,3412
+spatial,val,1,target_season,Nov,5393
+spatial,val,1,target_season,Jan,4150
+spatial,val,1,target_season,May,1757
+spatial,val,1,target_season,Aug,1706
+spatial,val,1,state,Madhya pradesh,1429
+spatial,val,1,state,Maharashtra,1100
+spatial,val,1,state,Andhra pradesh,1004
+spatial,val,1,state,Karnataka,954
+spatial,val,1,state,Chhattisgarh,925
+spatial,val,1,state,Telangana,874
+spatial,val,1,state,Gujarat,843
+spatial,val,1,state,Odisha,834
+spatial,val,1,state,Kerala,752
+spatial,val,1,state,Rajasthan,692
+spatial,val,1,state,Uttar pradesh,631
+spatial,val,1,state,West bengal,571
+spatial,val,1,state,Tamil nadu,523
+spatial,val,1,state,Bihar,484
+spatial,val,1,state,Jharkhand,319
+spatial,val,1,state,Haryana,261
+spatial,val,1,state,Punjab,242
+spatial,val,1,state,Jammu & kashmir,187
+spatial,val,1,state,Himachal pradesh,105
+spatial,val,1,state,Goa,90
+spatial,val,1,state,Delhi,81
+spatial,val,1,state,Assam,71
+spatial,val,1,state,Meghalaya,15
+spatial,val,1,state,Uttarakhand,12
+spatial,val,1,state,Tripura,6
+spatial,val,1,state,Arunachal pradesh,1
+spatial,val,1,agency,Cgwb,12276
+spatial,val,1,agency,Chhattisgarh gw,291
+spatial,val,1,agency,Telangana gw,260
+spatial,val,1,agency,Andhra pradesh gw,179
+spatial,val,2,target_year,2019,4008
+spatial,val,2,target_year,2020,3802
+spatial,val,2,target_year,2021,3662
+spatial,val,2,target_season,Aug,5293
+spatial,val,2,target_season,Jan,3325
+spatial,val,2,target_season,Nov,2356
+spatial,val,2,target_season,May,498
+spatial,val,2,state,Rajasthan,1636
+spatial,val,2,state,Madhya pradesh,1229
+spatial,val,2,state,Maharashtra,819
+spatial,val,2,state,Odisha,744
+spatial,val,2,state,Chhattisgarh,743
+spatial,val,2,state,Andhra pradesh,742
+spatial,val,2,state,Gujarat,704
+spatial,val,2,state,Karnataka,676
+spatial,val,2,state,Telangana,620
+spatial,val,2,state,West bengal,569
+spatial,val,2,state,Kerala,559
+spatial,val,2,state,Uttar pradesh,508
+spatial,val,2,state,Tamil nadu,422
+spatial,val,2,state,Bihar,378
+spatial,val,2,state,Jharkhand,237
+spatial,val,2,state,Haryana,215
+spatial,val,2,state,Punjab,199
+spatial,val,2,state,Jammu & kashmir,169
+spatial,val,2,state,Himachal pradesh,87
+spatial,val,2,state,Delhi,69
+spatial,val,2,state,Goa,59
+spatial,val,2,state,Assam,56
+spatial,val,2,state,Meghalaya,17
+spatial,val,2,state,Uttarakhand,8
+spatial,val,2,state,Tripura,4
+spatial,val,2,state,Arunachal pradesh,3
+spatial,val,2,agency,Cgwb,9817
+spatial,val,2,agency,Rajasthan gw,1038
+spatial,val,2,agency,Chhattisgarh gw,259
+spatial,val,2,agency,Telangana gw,195
+spatial,val,2,agency,Andhra pradesh gw,163
+spatial,val,4,target_year,2020,5547
+spatial,val,4,target_year,2021,5390
+spatial,val,4,target_season,Jan,4286
+spatial,val,4,target_season,Nov,4039
+spatial,val,4,target_season,Aug,2130
+spatial,val,4,target_season,May,482
+spatial,val,4,state,Rajasthan,1398
+spatial,val,4,state,Madhya pradesh,1223
+spatial,val,4,state,Odisha,902
+spatial,val,4,state,Chhattisgarh,724
+spatial,val,4,state,Andhra pradesh,682
+spatial,val,4,state,Gujarat,678
+spatial,val,4,state,West bengal,660
+spatial,val,4,state,Karnataka,635
+spatial,val,4,state,Maharashtra,606
+spatial,val,4,state,Kerala,593
+spatial,val,4,state,Uttar pradesh,496
+spatial,val,4,state,Telangana,480
+spatial,val,4,state,Bihar,373
+spatial,val,4,state,Tamil nadu,367
+spatial,val,4,state,Jharkhand,241
+spatial,val,4,state,Haryana,198
+spatial,val,4,state,Punjab,193
+spatial,val,4,state,Jammu & kashmir,162
+spatial,val,4,state,Himachal pradesh,82
+spatial,val,4,state,Assam,73
+spatial,val,4,state,Delhi,63
+spatial,val,4,state,Goa,63
+spatial,val,4,state,Meghalaya,27
+spatial,val,4,state,Uttarakhand,8
+spatial,val,4,state,Tripura,8
+spatial,val,4,state,Arunachal pradesh,2
+spatial,val,4,agency,Cgwb,9725
+spatial,val,4,agency,Rajasthan gw,815
+spatial,val,4,agency,Chhattisgarh gw,203
+spatial,val,4,agency,Andhra pradesh gw,129
+spatial,val,4,agency,Telangana gw,65
+spatial_block,test,1,target_year,2022,5969
+spatial_block,test,1,target_year,2023,2748
+spatial_block,test,1,target_year,2024,657
+spatial_block,test,1,target_season,Jan,3491
+spatial_block,test,1,target_season,Nov,2364
+spatial_block,test,1,target_season,Aug,1848
+spatial_block,test,1,target_season,May,1671
+spatial_block,test,1,state,Odisha,1866
+spatial_block,test,1,state,Uttar pradesh,1272
+spatial_block,test,1,state,Punjab,1243
+spatial_block,test,1,state,Andhra pradesh,1166
+spatial_block,test,1,state,Chhattisgarh,844
+spatial_block,test,1,state,Madhya pradesh,807
+spatial_block,test,1,state,Rajasthan,568
+spatial_block,test,1,state,Maharashtra,347
+spatial_block,test,1,state,Tamil nadu,282
+spatial_block,test,1,state,Bihar,258
+spatial_block,test,1,state,Karnataka,194
+spatial_block,test,1,state,Assam,125
+spatial_block,test,1,state,Gujarat,83
+spatial_block,test,1,state,Telangana,72
+spatial_block,test,1,state,West bengal,67
+spatial_block,test,1,state,Himachal pradesh,65
+spatial_block,test,1,state,Haryana,25
+spatial_block,test,1,state,Jharkhand,24
+spatial_block,test,1,state,Arunachal pradesh,15
+spatial_block,test,1,state,Uttarakhand,15
+spatial_block,test,1,state,Goa,14
+spatial_block,test,1,state,Kerala,13
+spatial_block,test,1,state,Meghalaya,5
+spatial_block,test,1,state,Jammu & kashmir,4
+spatial_block,test,1,agency,Cgwb,9217
+spatial_block,test,1,agency,Chhattisgarh gw,157
+spatial_block,test,2,target_year,2022,5648
+spatial_block,test,2,target_year,2023,2756
+spatial_block,test,2,target_year,2024,908
+spatial_block,test,2,target_season,Jan,3575
+spatial_block,test,2,target_season,Aug,2752
+spatial_block,test,2,target_season,May,1639
+spatial_block,test,2,target_season,Nov,1346
+spatial_block,test,2,state,Odisha,2196
+spatial_block,test,2,state,Uttar pradesh,1249
+spatial_block,test,2,state,Andhra pradesh,1107
+spatial_block,test,2,state,Punjab,947
+spatial_block,test,2,state,Madhya pradesh,799
+spatial_block,test,2,state,Chhattisgarh,796
+spatial_block,test,2,state,Rajasthan,590
+spatial_block,test,2,state,Maharashtra,371
+spatial_block,test,2,state,Bihar,259
+spatial_block,test,2,state,Tamil nadu,209
+spatial_block,test,2,state,Karnataka,207
+spatial_block,test,2,state,Assam,134
+spatial_block,test,2,state,Gujarat,96
+spatial_block,test,2,state,Telangana,71
+spatial_block,test,2,state,West bengal,62
+spatial_block,test,2,state,Himachal pradesh,58
+spatial_block,test,2,state,Kerala,44
+spatial_block,test,2,state,Arunachal pradesh,31
+spatial_block,test,2,state,Haryana,27
+spatial_block,test,2,state,Jharkhand,24
+spatial_block,test,2,state,Uttarakhand,11
+spatial_block,test,2,state,Goa,10
+spatial_block,test,2,state,Meghalaya,6
+spatial_block,test,2,state,Tripura,4
+spatial_block,test,2,state,Jammu & kashmir,4
+spatial_block,test,2,agency,Cgwb,9091
+spatial_block,test,2,agency,Chhattisgarh gw,159
+spatial_block,test,2,agency,Rajasthan gw,62
+spatial_block,test,4,target_year,2022,5052
+spatial_block,test,4,target_year,2023,3031
+spatial_block,test,4,target_year,2024,1072
+spatial_block,test,4,target_season,Jan,3650
+spatial_block,test,4,target_season,Aug,2605
+spatial_block,test,4,target_season,Nov,2333
+spatial_block,test,4,target_season,May,567
+spatial_block,test,4,state,Odisha,2970
+spatial_block,test,4,state,Uttar pradesh,1010
+spatial_block,test,4,state,Andhra pradesh,909
+spatial_block,test,4,state,Punjab,896
+spatial_block,test,4,state,Chhattisgarh,723
+spatial_block,test,4,state,Madhya pradesh,706
+spatial_block,test,4,state,Rajasthan,453
+spatial_block,test,4,state,Maharashtra,307
+spatial_block,test,4,state,Assam,225
+spatial_block,test,4,state,Bihar,186
+spatial_block,test,4,state,Karnataka,181
+spatial_block,test,4,state,Tamil nadu,172
+spatial_block,test,4,state,West bengal,87
+spatial_block,test,4,state,Gujarat,87
+spatial_block,test,4,state,Himachal pradesh,64
+spatial_block,test,4,state,Telangana,58
+spatial_block,test,4,state,Arunachal pradesh,32
+spatial_block,test,4,state,Kerala,30
+spatial_block,test,4,state,Haryana,23
+spatial_block,test,4,state,Jharkhand,19
+spatial_block,test,4,state,Meghalaya,7
+spatial_block,test,4,state,Uttarakhand,4
+spatial_block,test,4,state,Goa,3
+spatial_block,test,4,state,Jammu & kashmir,3
+spatial_block,test,4,agency,Cgwb,8928
+spatial_block,test,4,agency,Chhattisgarh gw,166
+spatial_block,test,4,agency,Rajasthan gw,61
+spatial_block,train,1,target_year,2015,41970
+spatial_block,train,1,target_year,2017,41795
+spatial_block,train,1,target_year,2014,39613
+spatial_block,train,1,target_year,2018,37553
+spatial_block,train,1,target_year,2013,33816
+spatial_block,train,1,target_year,2016,29939
+spatial_block,train,1,target_year,2008,29462
+spatial_block,train,1,target_year,2009,28863
+spatial_block,train,1,target_year,2007,28391
+spatial_block,train,1,target_year,2011,28284
+spatial_block,train,1,target_year,2010,27737
+spatial_block,train,1,target_year,2006,27509
+spatial_block,train,1,target_year,2005,24882
+spatial_block,train,1,target_year,2002,22624
+spatial_block,train,1,target_year,2001,22322
+spatial_block,train,1,target_year,2003,21243
+spatial_block,train,1,target_year,2004,20831
+spatial_block,train,1,target_year,2000,16128
+spatial_block,train,1,target_year,2012,15413
+spatial_block,train,1,target_season,Nov,151625
+spatial_block,train,1,target_season,Jan,150951
+spatial_block,train,1,target_season,May,119530
+spatial_block,train,1,target_season,Aug,116269
+spatial_block,train,1,state,Maharashtra,59097
+spatial_block,train,1,state,Madhya pradesh,54495
+spatial_block,train,1,state,Karnataka,52520
+spatial_block,train,1,state,Telangana,46165
+spatial_block,train,1,state,Gujarat,41142
+spatial_block,train,1,state,Andhra pradesh,36448
+spatial_block,train,1,state,Tamil nadu,34926
+spatial_block,train,1,state,Chhattisgarh,34116
+spatial_block,train,1,state,Kerala,28059
+spatial_block,train,1,state,Rajasthan,22947
+spatial_block,train,1,state,Uttar pradesh,19826
+spatial_block,train,1,state,West bengal,19761
+spatial_block,train,1,state,Odisha,17429
+spatial_block,train,1,state,Haryana,15558
+spatial_block,train,1,state,Bihar,14788
+spatial_block,train,1,state,Jharkhand,9380
+spatial_block,train,1,state,Jammu & kashmir,8993
+spatial_block,train,1,state,Delhi,6058
+spatial_block,train,1,state,Punjab,5283
+spatial_block,train,1,state,Himachal pradesh,3657
+spatial_block,train,1,state,Assam,3330
+spatial_block,train,1,state,Uttarakhand,2225
+spatial_block,train,1,state,Goa,1318
+spatial_block,train,1,state,Meghalaya,423
+spatial_block,train,1,state,Tripura,268
+spatial_block,train,1,state,Arunachal pradesh,124
+spatial_block,train,1,state,Nagaland,39
+spatial_block,train,1,agency,Cgwb,503977
+spatial_block,train,1,agency,Telangana gw,19879
+spatial_block,train,1,agency,Chhattisgarh gw,10512
+spatial_block,train,1,agency,Andhra pradesh gw,3799
+spatial_block,train,1,agency,Gujarat sw gw,177
+spatial_block,train,1,agency,Nagaland,22
+spatial_block,train,1,agency,Punjab gw,9
+spatial_block,train,2,target_year,2015,43609
+spatial_block,train,2,target_year,2017,43575
+spatial_block,train,2,target_year,2014,40143
+spatial_block,train,2,target_year,2018,39584
+spatial_block,train,2,target_year,2016,30155
+spatial_block,train,2,target_year,2008,29081
+spatial_block,train,2,target_year,2011,28583
+spatial_block,train,2,target_year,2009,28565
+spatial_block,train,2,target_year,2007,27652
+spatial_block,train,2,target_year,2010,27478
+spatial_block,train,2,target_year,2006,26980
+spatial_block,train,2,target_year,2013,26339
+spatial_block,train,2,target_year,2005,22864
+spatial_block,train,2,target_year,2002,22441
+spatial_block,train,2,target_year,2012,22433
+spatial_block,train,2,target_year,2001,21928
+spatial_block,train,2,target_year,2003,20911
+spatial_block,train,2,target_year,2004,20329
+spatial_block,train,2,target_year,2000,11304
+spatial_block,train,2,target_season,Aug,145995
+spatial_block,train,2,target_season,Jan,138042
+spatial_block,train,2,target_season,Nov,127940
+spatial_block,train,2,target_season,May,121977
+spatial_block,train,2,state,Maharashtra,56558
+spatial_block,train,2,state,Madhya pradesh,52967
+spatial_block,train,2,state,Karnataka,50692
+spatial_block,train,2,state,Telangana,44716
+spatial_block,train,2,state,Gujarat,39926
+spatial_block,train,2,state,Rajasthan,35740
+spatial_block,train,2,state,Andhra pradesh,35318
+spatial_block,train,2,state,Tamil nadu,33893
+spatial_block,train,2,state,Chhattisgarh,32910
+spatial_block,train,2,state,Kerala,26393
+spatial_block,train,2,state,Uttar pradesh,19214
+spatial_block,train,2,state,West bengal,18376
+spatial_block,train,2,state,Haryana,17039
+spatial_block,train,2,state,Odisha,16829
+spatial_block,train,2,state,Bihar,14162
+spatial_block,train,2,state,Jharkhand,8918
+spatial_block,train,2,state,Jammu & kashmir,8662
+spatial_block,train,2,state,Delhi,5822
+spatial_block,train,2,state,Punjab,4855
+spatial_block,train,2,state,Himachal pradesh,3616
+spatial_block,train,2,state,Assam,3154
+spatial_block,train,2,state,Uttarakhand,2133
+spatial_block,train,2,state,Goa,1237
+spatial_block,train,2,state,Meghalaya,408
+spatial_block,train,2,state,Tripura,259
+spatial_block,train,2,state,Arunachal pradesh,113
+spatial_block,train,2,state,Nagaland,44
+spatial_block,train,2,agency,Cgwb,486680
+spatial_block,train,2,agency,Telangana gw,19341
+spatial_block,train,2,agency,Rajasthan gw,13848
+spatial_block,train,2,agency,Chhattisgarh gw,10286
+spatial_block,train,2,agency,Andhra pradesh gw,3693
+spatial_block,train,2,agency,Gujarat sw gw,77
+spatial_block,train,2,agency,Nagaland,21
+spatial_block,train,2,agency,Punjab gw,8
+spatial_block,train,4,target_year,2015,44190
+spatial_block,train,4,target_year,2018,41260
+spatial_block,train,4,target_year,2017,38954
+spatial_block,train,4,target_year,2014,38883
+spatial_block,train,4,target_year,2016,38828
+spatial_block,train,4,target_year,2009,30254
+spatial_block,train,4,target_year,2008,30063
+spatial_block,train,4,target_year,2010,29385
+spatial_block,train,4,target_year,2011,28734
+spatial_block,train,4,target_year,2007,28514
+spatial_block,train,4,target_year,2006,28047
+spatial_block,train,4,target_year,2013,24966
+spatial_block,train,4,target_year,2001,23836
+spatial_block,train,4,target_year,2012,23708
+spatial_block,train,4,target_year,2002,23529
+spatial_block,train,4,target_year,2003,22594
+spatial_block,train,4,target_year,2005,22393
+spatial_block,train,4,target_year,2004,21001
+spatial_block,train,4,target_season,Nov,151493
+spatial_block,train,4,target_season,Jan,138236
+spatial_block,train,4,target_season,Aug,129981
+spatial_block,train,4,target_season,May,119429
+spatial_block,train,4,state,Maharashtra,54029
+spatial_block,train,4,state,Madhya pradesh,50899
+spatial_block,train,4,state,Karnataka,47848
+spatial_block,train,4,state,Telangana,42220
+spatial_block,train,4,state,Gujarat,39709
+spatial_block,train,4,state,Kerala,38142
+spatial_block,train,4,state,Andhra pradesh,33736
+spatial_block,train,4,state,Rajasthan,33050
+spatial_block,train,4,state,Tamil nadu,32481
+spatial_block,train,4,state,Chhattisgarh,31003
+spatial_block,train,4,state,West bengal,25676
+spatial_block,train,4,state,Odisha,23893
+spatial_block,train,4,state,Uttar pradesh,18397
+spatial_block,train,4,state,Haryana,15730
+spatial_block,train,4,state,Bihar,13103
+spatial_block,train,4,state,Jharkhand,8337
+spatial_block,train,4,state,Jammu & kashmir,8039
+spatial_block,train,4,state,Delhi,5477
+spatial_block,train,4,state,Punjab,4887
+spatial_block,train,4,state,Assam,4646
+spatial_block,train,4,state,Himachal pradesh,3493
+spatial_block,train,4,state,Uttarakhand,2018
+spatial_block,train,4,state,Goa,1161
+spatial_block,train,4,state,Meghalaya,580
+spatial_block,train,4,state,Tripura,379
+spatial_block,train,4,state,Arunachal pradesh,171
+spatial_block,train,4,state,Nagaland,35
+spatial_block,train,4,agency,Cgwb,493121
+spatial_block,train,4,agency,Telangana gw,18362
+spatial_block,train,4,agency,Rajasthan gw,12743
+spatial_block,train,4,agency,Chhattisgarh gw,9985
+spatial_block,train,4,agency,Andhra pradesh gw,3481
+spatial_block,train,4,agency,Gujarat sw gw,1422
+spatial_block,train,4,agency,Nagaland,19
+spatial_block,train,4,agency,Punjab gw,6
+spatial_block,val,1,target_year,2019,3237
+spatial_block,val,1,target_year,2021,2281
+spatial_block,val,1,target_year,2020,1759
+spatial_block,val,1,target_season,Nov,2953
+spatial_block,val,1,target_season,Jan,2238
+spatial_block,val,1,target_season,Aug,1056
+spatial_block,val,1,target_season,May,1030
+spatial_block,val,1,state,Karnataka,1545
+spatial_block,val,1,state,Rajasthan,1322
+spatial_block,val,1,state,Madhya pradesh,1182
+spatial_block,val,1,state,Uttar pradesh,848
+spatial_block,val,1,state,Maharashtra,638
+spatial_block,val,1,state,Bihar,344
+spatial_block,val,1,state,Gujarat,332
+spatial_block,val,1,state,Andhra pradesh,184
+spatial_block,val,1,state,Tamil nadu,170
+spatial_block,val,1,state,Goa,157
+spatial_block,val,1,state,Jharkhand,119
+spatial_block,val,1,state,Assam,89
+spatial_block,val,1,state,Himachal pradesh,77
+spatial_block,val,1,state,West bengal,60
+spatial_block,val,1,state,Odisha,55
+spatial_block,val,1,state,Kerala,53
+spatial_block,val,1,state,Tripura,40
+spatial_block,val,1,state,Chhattisgarh,23
+spatial_block,val,1,state,Punjab,13
+spatial_block,val,1,state,Telangana,12
+spatial_block,val,1,state,Nagaland,7
+spatial_block,val,1,state,Meghalaya,7
+spatial_block,val,1,agency,Cgwb,7268
+spatial_block,val,1,agency,Chhattisgarh gw,9
+spatial_block,val,2,target_year,2021,2751
+spatial_block,val,2,target_year,2020,2723
+spatial_block,val,2,target_year,2019,2605
+spatial_block,val,2,target_season,Aug,2941
+spatial_block,val,2,target_season,Nov,2400
+spatial_block,val,2,target_season,Jan,1802
+spatial_block,val,2,target_season,May,936
+spatial_block,val,2,state,Rajasthan,3454
+spatial_block,val,2,state,Karnataka,1108
+spatial_block,val,2,state,Madhya pradesh,1005
+spatial_block,val,2,state,Uttar pradesh,672
+spatial_block,val,2,state,Maharashtra,452
+spatial_block,val,2,state,Bihar,280
+spatial_block,val,2,state,Gujarat,276
+spatial_block,val,2,state,Tamil nadu,150
+spatial_block,val,2,state,Andhra pradesh,132
+spatial_block,val,2,state,Goa,105
+spatial_block,val,2,state,Jharkhand,79
+spatial_block,val,2,state,Assam,67
+spatial_block,val,2,state,Himachal pradesh,65
+spatial_block,val,2,state,West bengal,58
+spatial_block,val,2,state,Odisha,52
+spatial_block,val,2,state,Kerala,40
+spatial_block,val,2,state,Tripura,31
+spatial_block,val,2,state,Chhattisgarh,19
+spatial_block,val,2,state,Meghalaya,11
+spatial_block,val,2,state,Punjab,10
+spatial_block,val,2,state,Telangana,8
+spatial_block,val,2,state,Nagaland,5
+spatial_block,val,2,agency,Cgwb,5748
+spatial_block,val,2,agency,Rajasthan gw,2323
+spatial_block,val,2,agency,Chhattisgarh gw,8
+spatial_block,val,4,target_year,2021,3789
+spatial_block,val,4,target_year,2020,3739
+spatial_block,val,4,target_season,Nov,3126
+spatial_block,val,4,target_season,Jan,2185
+spatial_block,val,4,target_season,Aug,1307
+spatial_block,val,4,target_season,May,910
+spatial_block,val,4,state,Rajasthan,2968
+spatial_block,val,4,state,Karnataka,1076
+spatial_block,val,4,state,Madhya pradesh,997
+spatial_block,val,4,state,Uttar pradesh,674
+spatial_block,val,4,state,Maharashtra,422
+spatial_block,val,4,state,Gujarat,262
+spatial_block,val,4,state,Bihar,235
+spatial_block,val,4,state,Tamil nadu,144
+spatial_block,val,4,state,Andhra pradesh,128
+spatial_block,val,4,state,Goa,101
+spatial_block,val,4,state,Assam,91
+spatial_block,val,4,state,Jharkhand,80
+spatial_block,val,4,state,West bengal,66
+spatial_block,val,4,state,Himachal pradesh,65
+spatial_block,val,4,state,Odisha,63
+spatial_block,val,4,state,Kerala,51
+spatial_block,val,4,state,Tripura,44
+spatial_block,val,4,state,Chhattisgarh,21
+spatial_block,val,4,state,Meghalaya,15
+spatial_block,val,4,state,Punjab,10
+spatial_block,val,4,state,Telangana,8
+spatial_block,val,4,state,Nagaland,7
+spatial_block,val,4,agency,Cgwb,5674
+spatial_block,val,4,agency,Rajasthan gw,1847
+spatial_block,val,4,agency,Chhattisgarh gw,7
+spatiotemporal,test,1,target_year,2022,5101
+spatiotemporal,test,1,target_year,2023,3765
+spatiotemporal,test,1,target_year,2024,1025
+spatiotemporal,test,1,target_season,Nov,2795
+spatiotemporal,test,1,target_season,May,2669
+spatiotemporal,test,1,target_season,Aug,2573
+spatiotemporal,test,1,target_season,Jan,1854
+spatiotemporal,test,1,state,Karnataka,1442
+spatiotemporal,test,1,state,Madhya pradesh,1053
+spatiotemporal,test,1,state,Maharashtra,938
+spatiotemporal,test,1,state,Tamil nadu,843
+spatiotemporal,test,1,state,Rajasthan,671
+spatiotemporal,test,1,state,Andhra pradesh,628
+spatiotemporal,test,1,state,Telangana,608
+spatiotemporal,test,1,state,Odisha,542
+spatiotemporal,test,1,state,Chhattisgarh,532
+spatiotemporal,test,1,state,Uttar pradesh,398
+spatiotemporal,test,1,state,Jharkhand,385
+spatiotemporal,test,1,state,Gujarat,308
+spatiotemporal,test,1,state,Punjab,287
+spatiotemporal,test,1,state,Bihar,240
+spatiotemporal,test,1,state,Haryana,236
+spatiotemporal,test,1,state,Kerala,210
+spatiotemporal,test,1,state,West bengal,147
+spatiotemporal,test,1,state,Uttarakhand,114
+spatiotemporal,test,1,state,Jammu & kashmir,107
+spatiotemporal,test,1,state,Himachal pradesh,68
+spatiotemporal,test,1,state,Goa,54
+spatiotemporal,test,1,state,Assam,52
+spatiotemporal,test,1,state,Delhi,24
+spatiotemporal,test,1,state,Meghalaya,2
+spatiotemporal,test,1,state,Tripura,2
+spatiotemporal,test,1,agency,Cgwb,9763
+spatiotemporal,test,1,agency,Andhra pradesh gw,105
+spatiotemporal,test,1,agency,Chhattisgarh gw,23
+spatiotemporal,test,2,target_year,2023,4248
+spatiotemporal,test,2,target_year,2022,3703
+spatiotemporal,test,2,target_year,2024,1351
+spatiotemporal,test,2,target_season,Aug,3206
+spatiotemporal,test,2,target_season,Nov,2425
+spatiotemporal,test,2,target_season,Jan,2063
+spatiotemporal,test,2,target_season,May,1608
+spatiotemporal,test,2,state,Rajasthan,1338
+spatiotemporal,test,2,state,Karnataka,1331
+spatiotemporal,test,2,state,Madhya pradesh,869
+spatiotemporal,test,2,state,Maharashtra,756
+spatiotemporal,test,2,state,Tamil nadu,684
+spatiotemporal,test,2,state,Odisha,662
+spatiotemporal,test,2,state,Telangana,464
+spatiotemporal,test,2,state,Andhra pradesh,454
+spatiotemporal,test,2,state,Chhattisgarh,401
+spatiotemporal,test,2,state,Kerala,375
+spatiotemporal,test,2,state,Jharkhand,354
+spatiotemporal,test,2,state,Uttar pradesh,286
+spatiotemporal,test,2,state,Gujarat,275
+spatiotemporal,test,2,state,Bihar,209
+spatiotemporal,test,2,state,Punjab,170
+spatiotemporal,test,2,state,Haryana,170
+spatiotemporal,test,2,state,West bengal,141
+spatiotemporal,test,2,state,Uttarakhand,90
+spatiotemporal,test,2,state,Jammu & kashmir,76
+spatiotemporal,test,2,state,Assam,62
+spatiotemporal,test,2,state,Goa,52
+spatiotemporal,test,2,state,Himachal pradesh,50
+spatiotemporal,test,2,state,Delhi,16
+spatiotemporal,test,2,state,Tripura,9
+spatiotemporal,test,2,state,Meghalaya,5
+spatiotemporal,test,2,state,Arunachal pradesh,2
+spatiotemporal,test,2,state,Nagaland,1
+spatiotemporal,test,2,agency,Cgwb,8406
+spatiotemporal,test,2,agency,Rajasthan gw,793
+spatiotemporal,test,2,agency,Andhra pradesh gw,84
+spatiotemporal,test,2,agency,Chhattisgarh gw,19
+spatiotemporal,test,4,target_year,2023,4155
+spatiotemporal,test,4,target_year,2024,1488
+spatiotemporal,test,4,target_season,Jan,2063
+spatiotemporal,test,4,target_season,May,1589
+spatiotemporal,test,4,target_season,Aug,1225
+spatiotemporal,test,4,target_season,Nov,766
+spatiotemporal,test,4,state,Karnataka,937
+spatiotemporal,test,4,state,Rajasthan,858
+spatiotemporal,test,4,state,Odisha,583
+spatiotemporal,test,4,state,Tamil nadu,567
+spatiotemporal,test,4,state,Madhya pradesh,492
+spatiotemporal,test,4,state,Maharashtra,338
+spatiotemporal,test,4,state,Telangana,281
+spatiotemporal,test,4,state,Jharkhand,272
+spatiotemporal,test,4,state,Andhra pradesh,230
+spatiotemporal,test,4,state,Chhattisgarh,216
+spatiotemporal,test,4,state,Kerala,158
+spatiotemporal,test,4,state,Punjab,125
+spatiotemporal,test,4,state,Haryana,117
+spatiotemporal,test,4,state,Gujarat,110
+spatiotemporal,test,4,state,Uttar pradesh,91
+spatiotemporal,test,4,state,Assam,61
+spatiotemporal,test,4,state,Uttarakhand,47
+spatiotemporal,test,4,state,Himachal pradesh,42
+spatiotemporal,test,4,state,Bihar,39
+spatiotemporal,test,4,state,Goa,37
+spatiotemporal,test,4,state,West bengal,26
+spatiotemporal,test,4,state,Jammu & kashmir,10
+spatiotemporal,test,4,state,Meghalaya,3
+spatiotemporal,test,4,state,Tripura,2
+spatiotemporal,test,4,state,Arunachal pradesh,1
+spatiotemporal,test,4,agency,Cgwb,5033
+spatiotemporal,test,4,agency,Rajasthan gw,551
+spatiotemporal,test,4,agency,Andhra pradesh gw,42
+spatiotemporal,test,4,agency,Chhattisgarh gw,17
+spatiotemporal,train,1,target_year,2017,36722
+spatiotemporal,train,1,target_year,2015,36418
+spatiotemporal,train,1,target_year,2014,34668
+spatiotemporal,train,1,target_year,2018,32805
+spatiotemporal,train,1,target_year,2013,29727
+spatiotemporal,train,1,target_year,2008,25706
+spatiotemporal,train,1,target_year,2016,25650
+spatiotemporal,train,1,target_year,2009,25146
+spatiotemporal,train,1,target_year,2007,24913
+spatiotemporal,train,1,target_year,2011,24787
+spatiotemporal,train,1,target_year,2006,24353
+spatiotemporal,train,1,target_year,2010,24153
+spatiotemporal,train,1,target_year,2005,22075
+spatiotemporal,train,1,target_year,2002,20464
+spatiotemporal,train,1,target_year,2001,19794
+spatiotemporal,train,1,target_year,2003,19107
+spatiotemporal,train,1,target_year,2004,18742
+spatiotemporal,train,1,target_year,2000,14545
+spatiotemporal,train,1,target_year,2012,13379
+spatiotemporal,train,1,target_season,Nov,132943
+spatiotemporal,train,1,target_season,Jan,132422
+spatiotemporal,train,1,target_season,May,105262
+spatiotemporal,train,1,target_season,Aug,102527
+spatiotemporal,train,1,state,Karnataka,49301
+spatiotemporal,train,1,state,Maharashtra,47799
+spatiotemporal,train,1,state,Madhya pradesh,47740
+spatiotemporal,train,1,state,Uttar pradesh,32871
+spatiotemporal,train,1,state,Gujarat,32366
+spatiotemporal,train,1,state,Telangana,32071
+spatiotemporal,train,1,state,Andhra pradesh,30974
+spatiotemporal,train,1,state,Chhattisgarh,29242
+spatiotemporal,train,1,state,Tamil nadu,28208
+spatiotemporal,train,1,state,Rajasthan,23686
+spatiotemporal,train,1,state,Odisha,20813
+spatiotemporal,train,1,state,Kerala,19607
+spatiotemporal,train,1,state,Bihar,14031
+spatiotemporal,train,1,state,West bengal,13936
+spatiotemporal,train,1,state,Haryana,10948
+spatiotemporal,train,1,state,Punjab,10535
+spatiotemporal,train,1,state,Jharkhand,6764
+spatiotemporal,train,1,state,Jammu & kashmir,6525
+spatiotemporal,train,1,state,Delhi,4324
+spatiotemporal,train,1,state,Assam,4065
+spatiotemporal,train,1,state,Himachal pradesh,3111
+spatiotemporal,train,1,state,Uttarakhand,1707
+spatiotemporal,train,1,state,Goa,1489
+spatiotemporal,train,1,state,Tripura,346
+spatiotemporal,train,1,state,Meghalaya,344
+spatiotemporal,train,1,state,Arunachal pradesh,234
+spatiotemporal,train,1,state,Nagaland,117
+spatiotemporal,train,1,agency,Cgwb,447212
+spatiotemporal,train,1,agency,Telangana gw,13805
+spatiotemporal,train,1,agency,Chhattisgarh gw,9500
+spatiotemporal,train,1,agency,Andhra pradesh gw,2434
+spatiotemporal,train,1,agency,Gujarat sw gw,108
+spatiotemporal,train,1,agency,Nagaland,86
+spatiotemporal,train,1,agency,Punjab gw,9
+spatiotemporal,train,2,target_year,2017,38165
+spatiotemporal,train,2,target_year,2015,38145
+spatiotemporal,train,2,target_year,2014,35081
+spatiotemporal,train,2,target_year,2018,34939
+spatiotemporal,train,2,target_year,2016,25945
+spatiotemporal,train,2,target_year,2008,25378
+spatiotemporal,train,2,target_year,2011,25156
+spatiotemporal,train,2,target_year,2009,24937
+spatiotemporal,train,2,target_year,2007,24325
+spatiotemporal,train,2,target_year,2006,23931
+spatiotemporal,train,2,target_year,2010,23896
+spatiotemporal,train,2,target_year,2013,23207
+spatiotemporal,train,2,target_year,2005,20434
+spatiotemporal,train,2,target_year,2002,20302
+spatiotemporal,train,2,target_year,2012,19841
+spatiotemporal,train,2,target_year,2001,19443
+spatiotemporal,train,2,target_year,2003,18859
+spatiotemporal,train,2,target_year,2004,18323
+spatiotemporal,train,2,target_year,2000,10165
+spatiotemporal,train,2,target_season,Aug,127771
+spatiotemporal,train,2,target_season,Jan,120911
+spatiotemporal,train,2,target_season,Nov,113716
+spatiotemporal,train,2,target_season,May,108074
+spatiotemporal,train,2,state,Karnataka,47546
+spatiotemporal,train,2,state,Madhya pradesh,46395
+spatiotemporal,train,2,state,Maharashtra,45690
+spatiotemporal,train,2,state,Rajasthan,36565
+spatiotemporal,train,2,state,Uttar pradesh,31905
+spatiotemporal,train,2,state,Gujarat,31467
+spatiotemporal,train,2,state,Telangana,31057
+spatiotemporal,train,2,state,Andhra pradesh,30018
+spatiotemporal,train,2,state,Chhattisgarh,28228
+spatiotemporal,train,2,state,Tamil nadu,27419
+spatiotemporal,train,2,state,Odisha,20105
+spatiotemporal,train,2,state,Kerala,18443
+spatiotemporal,train,2,state,Bihar,13452
+spatiotemporal,train,2,state,West bengal,12872
+spatiotemporal,train,2,state,Haryana,11913
+spatiotemporal,train,2,state,Punjab,9601
+spatiotemporal,train,2,state,Jharkhand,6429
+spatiotemporal,train,2,state,Jammu & kashmir,6281
+spatiotemporal,train,2,state,Delhi,4147
+spatiotemporal,train,2,state,Assam,3838
+spatiotemporal,train,2,state,Himachal pradesh,3071
+spatiotemporal,train,2,state,Uttarakhand,1629
+spatiotemporal,train,2,state,Goa,1395
+spatiotemporal,train,2,state,Meghalaya,333
+spatiotemporal,train,2,state,Tripura,324
+spatiotemporal,train,2,state,Arunachal pradesh,220
+spatiotemporal,train,2,state,Nagaland,129
+spatiotemporal,train,2,agency,Cgwb,431160
+spatiotemporal,train,2,agency,Rajasthan gw,14071
+spatiotemporal,train,2,agency,Telangana gw,13423
+spatiotemporal,train,2,agency,Chhattisgarh gw,9311
+spatiotemporal,train,2,agency,Andhra pradesh gw,2366
+spatiotemporal,train,2,agency,Nagaland,82
+spatiotemporal,train,2,agency,Gujarat sw gw,51
+spatiotemporal,train,2,agency,Punjab gw,8
+spatiotemporal,train,4,target_year,2015,38633
+spatiotemporal,train,4,target_year,2018,36360
+spatiotemporal,train,4,target_year,2017,34053
+spatiotemporal,train,4,target_year,2014,33961
+spatiotemporal,train,4,target_year,2016,33661
+spatiotemporal,train,4,target_year,2009,26329
+spatiotemporal,train,4,target_year,2008,26268
+spatiotemporal,train,4,target_year,2010,25581
+spatiotemporal,train,4,target_year,2011,25141
+spatiotemporal,train,4,target_year,2007,25106
+spatiotemporal,train,4,target_year,2006,24778
+spatiotemporal,train,4,target_year,2013,21985
+spatiotemporal,train,4,target_year,2001,21268
+spatiotemporal,train,4,target_year,2002,21111
+spatiotemporal,train,4,target_year,2012,20988
+spatiotemporal,train,4,target_year,2003,20235
+spatiotemporal,train,4,target_year,2005,19985
+spatiotemporal,train,4,target_year,2004,18861
+spatiotemporal,train,4,target_season,Nov,133655
+spatiotemporal,train,4,target_season,Jan,120980
+spatiotemporal,train,4,target_season,Aug,113965
+spatiotemporal,train,4,target_season,May,105704
+spatiotemporal,train,4,state,Karnataka,44840
+spatiotemporal,train,4,state,Madhya pradesh,44580
+spatiotemporal,train,4,state,Maharashtra,43633
+spatiotemporal,train,4,state,Rajasthan,33617
+spatiotemporal,train,4,state,Gujarat,31145
+spatiotemporal,train,4,state,Uttar pradesh,30836
+spatiotemporal,train,4,state,Telangana,29308
+spatiotemporal,train,4,state,Andhra pradesh,28663
+spatiotemporal,train,4,state,Odisha,28547
+spatiotemporal,train,4,state,Chhattisgarh,26659
+spatiotemporal,train,4,state,Kerala,26599
+spatiotemporal,train,4,state,Tamil nadu,26272
+spatiotemporal,train,4,state,West bengal,17953
+spatiotemporal,train,4,state,Bihar,12466
+spatiotemporal,train,4,state,Haryana,10985
+spatiotemporal,train,4,state,Punjab,9633
+spatiotemporal,train,4,state,Jharkhand,6017
+spatiotemporal,train,4,state,Jammu & kashmir,5826
+spatiotemporal,train,4,state,Assam,5655
+spatiotemporal,train,4,state,Delhi,3894
+spatiotemporal,train,4,state,Himachal pradesh,2962
+spatiotemporal,train,4,state,Uttarakhand,1538
+spatiotemporal,train,4,state,Goa,1297
+spatiotemporal,train,4,state,Tripura,477
+spatiotemporal,train,4,state,Meghalaya,466
+spatiotemporal,train,4,state,Arunachal pradesh,329
+spatiotemporal,train,4,state,Nagaland,107
+spatiotemporal,train,4,agency,Cgwb,436359
+spatiotemporal,train,4,agency,Rajasthan gw,12929
+spatiotemporal,train,4,agency,Telangana gw,12734
+spatiotemporal,train,4,agency,Chhattisgarh gw,9037
+spatiotemporal,train,4,agency,Andhra pradesh gw,2230
+spatiotemporal,train,4,agency,Gujarat sw gw,935
+spatiotemporal,train,4,agency,Nagaland,74
+spatiotemporal,train,4,agency,Punjab gw,6
+spatiotemporal,val,1,target_year,2019,5464
+spatiotemporal,val,1,target_year,2021,4130
+spatiotemporal,val,1,target_year,2020,3412
+spatiotemporal,val,1,target_season,Nov,5393
+spatiotemporal,val,1,target_season,Jan,4150
+spatiotemporal,val,1,target_season,May,1757
+spatiotemporal,val,1,target_season,Aug,1706
+spatiotemporal,val,1,state,Madhya pradesh,1429
+spatiotemporal,val,1,state,Maharashtra,1100
+spatiotemporal,val,1,state,Andhra pradesh,1004
+spatiotemporal,val,1,state,Karnataka,954
+spatiotemporal,val,1,state,Chhattisgarh,925
+spatiotemporal,val,1,state,Telangana,874
+spatiotemporal,val,1,state,Gujarat,843
+spatiotemporal,val,1,state,Odisha,834
+spatiotemporal,val,1,state,Kerala,752
+spatiotemporal,val,1,state,Rajasthan,692
+spatiotemporal,val,1,state,Uttar pradesh,631
+spatiotemporal,val,1,state,West bengal,571
+spatiotemporal,val,1,state,Tamil nadu,523
+spatiotemporal,val,1,state,Bihar,484
+spatiotemporal,val,1,state,Jharkhand,319
+spatiotemporal,val,1,state,Haryana,261
+spatiotemporal,val,1,state,Punjab,242
+spatiotemporal,val,1,state,Jammu & kashmir,187
+spatiotemporal,val,1,state,Himachal pradesh,105
+spatiotemporal,val,1,state,Goa,90
+spatiotemporal,val,1,state,Delhi,81
+spatiotemporal,val,1,state,Assam,71
+spatiotemporal,val,1,state,Meghalaya,15
+spatiotemporal,val,1,state,Uttarakhand,12
+spatiotemporal,val,1,state,Tripura,6
+spatiotemporal,val,1,state,Arunachal pradesh,1
+spatiotemporal,val,1,agency,Cgwb,12276
+spatiotemporal,val,1,agency,Chhattisgarh gw,291
+spatiotemporal,val,1,agency,Telangana gw,260
+spatiotemporal,val,1,agency,Andhra pradesh gw,179
+spatiotemporal,val,2,target_year,2019,4008
+spatiotemporal,val,2,target_year,2020,3802
+spatiotemporal,val,2,target_year,2021,3662
+spatiotemporal,val,2,target_season,Aug,5293
+spatiotemporal,val,2,target_season,Jan,3325
+spatiotemporal,val,2,target_season,Nov,2356
+spatiotemporal,val,2,target_season,May,498
+spatiotemporal,val,2,state,Rajasthan,1636
+spatiotemporal,val,2,state,Madhya pradesh,1229
+spatiotemporal,val,2,state,Maharashtra,819
+spatiotemporal,val,2,state,Odisha,744
+spatiotemporal,val,2,state,Chhattisgarh,743
+spatiotemporal,val,2,state,Andhra pradesh,742
+spatiotemporal,val,2,state,Gujarat,704
+spatiotemporal,val,2,state,Karnataka,676
+spatiotemporal,val,2,state,Telangana,620
+spatiotemporal,val,2,state,West bengal,569
+spatiotemporal,val,2,state,Kerala,559
+spatiotemporal,val,2,state,Uttar pradesh,508
+spatiotemporal,val,2,state,Tamil nadu,422
+spatiotemporal,val,2,state,Bihar,378
+spatiotemporal,val,2,state,Jharkhand,237
+spatiotemporal,val,2,state,Haryana,215
+spatiotemporal,val,2,state,Punjab,199
+spatiotemporal,val,2,state,Jammu & kashmir,169
+spatiotemporal,val,2,state,Himachal pradesh,87
+spatiotemporal,val,2,state,Delhi,69
+spatiotemporal,val,2,state,Goa,59
+spatiotemporal,val,2,state,Assam,56
+spatiotemporal,val,2,state,Meghalaya,17
+spatiotemporal,val,2,state,Uttarakhand,8
+spatiotemporal,val,2,state,Tripura,4
+spatiotemporal,val,2,state,Arunachal pradesh,3
+spatiotemporal,val,2,agency,Cgwb,9817
+spatiotemporal,val,2,agency,Rajasthan gw,1038
+spatiotemporal,val,2,agency,Chhattisgarh gw,259
+spatiotemporal,val,2,agency,Telangana gw,195
+spatiotemporal,val,2,agency,Andhra pradesh gw,163
+spatiotemporal,val,4,target_year,2020,5547
+spatiotemporal,val,4,target_year,2021,5390
+spatiotemporal,val,4,target_season,Jan,4286
+spatiotemporal,val,4,target_season,Nov,4039
+spatiotemporal,val,4,target_season,Aug,2130
+spatiotemporal,val,4,target_season,May,482
+spatiotemporal,val,4,state,Rajasthan,1398
+spatiotemporal,val,4,state,Madhya pradesh,1223
+spatiotemporal,val,4,state,Odisha,902
+spatiotemporal,val,4,state,Chhattisgarh,724
+spatiotemporal,val,4,state,Andhra pradesh,682
+spatiotemporal,val,4,state,Gujarat,678
+spatiotemporal,val,4,state,West bengal,660
+spatiotemporal,val,4,state,Karnataka,635
+spatiotemporal,val,4,state,Maharashtra,606
+spatiotemporal,val,4,state,Kerala,593
+spatiotemporal,val,4,state,Uttar pradesh,496
+spatiotemporal,val,4,state,Telangana,480
+spatiotemporal,val,4,state,Bihar,373
+spatiotemporal,val,4,state,Tamil nadu,367
+spatiotemporal,val,4,state,Jharkhand,241
+spatiotemporal,val,4,state,Haryana,198
+spatiotemporal,val,4,state,Punjab,193
+spatiotemporal,val,4,state,Jammu & kashmir,162
+spatiotemporal,val,4,state,Himachal pradesh,82
+spatiotemporal,val,4,state,Assam,73
+spatiotemporal,val,4,state,Delhi,63
+spatiotemporal,val,4,state,Goa,63
+spatiotemporal,val,4,state,Meghalaya,27
+spatiotemporal,val,4,state,Uttarakhand,8
+spatiotemporal,val,4,state,Tripura,8
+spatiotemporal,val,4,state,Arunachal pradesh,2
+spatiotemporal,val,4,agency,Cgwb,9725
+spatiotemporal,val,4,agency,Rajasthan gw,815
+spatiotemporal,val,4,agency,Chhattisgarh gw,203
+spatiotemporal,val,4,agency,Andhra pradesh gw,129
+spatiotemporal,val,4,agency,Telangana gw,65
+fold_fold1,train,1,target_year,2008,36875
+fold_fold1,train,1,target_year,2009,36026
+fold_fold1,train,1,target_year,2007,35661
+fold_fold1,train,1,target_year,2011,35386
+fold_fold1,train,1,target_year,2006,34842
+fold_fold1,train,1,target_year,2010,34636
+fold_fold1,train,1,target_year,2005,31688
+fold_fold1,train,1,target_year,2002,29207
+fold_fold1,train,1,target_year,2001,28230
+fold_fold1,train,1,target_year,2003,27411
+fold_fold1,train,1,target_year,2004,26818
+fold_fold1,train,1,target_year,2000,20730
+fold_fold1,train,1,target_year,2012,19128
+fold_fold1,train,1,target_season,Jan,111774
+fold_fold1,train,1,target_season,Nov,110736
+fold_fold1,train,1,target_season,May,91447
+fold_fold1,train,1,target_season,Aug,82681
+fold_fold1,train,1,state,Maharashtra,39832
+fold_fold1,train,1,state,Madhya pradesh,39420
+fold_fold1,train,1,state,Karnataka,35221
+fold_fold1,train,1,state,Uttar pradesh,32694
+fold_fold1,train,1,state,Tamil nadu,29006
+fold_fold1,train,1,state,Gujarat,28711
+fold_fold1,train,1,state,Andhra pradesh,24360
+fold_fold1,train,1,state,Chhattisgarh,24172
+fold_fold1,train,1,state,Telangana,22876
+fold_fold1,train,1,state,Rajasthan,21283
+fold_fold1,train,1,state,Odisha,16967
+fold_fold1,train,1,state,Kerala,14299
+fold_fold1,train,1,state,West bengal,13117
+fold_fold1,train,1,state,Haryana,12797
+fold_fold1,train,1,state,Bihar,8939
+fold_fold1,train,1,state,Punjab,7251
+fold_fold1,train,1,state,Jharkhand,6347
+fold_fold1,train,1,state,Jammu & kashmir,4627
+fold_fold1,train,1,state,Assam,4366
+fold_fold1,train,1,state,Delhi,3717
+fold_fold1,train,1,state,Himachal pradesh,3086
+fold_fold1,train,1,state,Uttarakhand,1446
+fold_fold1,train,1,state,Goa,1090
+fold_fold1,train,1,state,Meghalaya,465
+fold_fold1,train,1,state,Tripura,323
+fold_fold1,train,1,state,Arunachal pradesh,196
+fold_fold1,train,1,state,Nagaland,30
+fold_fold1,train,1,agency,Cgwb,375758
+fold_fold1,train,1,agency,Telangana gw,9856
+fold_fold1,train,1,agency,Chhattisgarh gw,9384
+fold_fold1,train,1,agency,Andhra pradesh gw,1479
+fold_fold1,train,1,agency,Gujarat sw gw,154
+fold_fold1,train,1,agency,Nagaland,7
+fold_fold1,train,2,target_year,2008,36413
+fold_fold1,train,2,target_year,2011,35926
+fold_fold1,train,2,target_year,2009,35718
+fold_fold1,train,2,target_year,2007,34820
+fold_fold1,train,2,target_year,2006,34281
+fold_fold1,train,2,target_year,2010,34267
+fold_fold1,train,2,target_year,2005,29303
+fold_fold1,train,2,target_year,2002,28981
+fold_fold1,train,2,target_year,2012,28315
+fold_fold1,train,2,target_year,2001,27758
+fold_fold1,train,2,target_year,2003,27048
+fold_fold1,train,2,target_year,2004,26198
+fold_fold1,train,2,target_year,2000,14530
+fold_fold1,train,2,target_season,Jan,108252
+fold_fold1,train,2,target_season,Aug,107108
+fold_fold1,train,2,target_season,Nov,93689
+fold_fold1,train,2,target_season,May,84509
+fold_fold1,train,2,state,Madhya pradesh,38961
+fold_fold1,train,2,state,Maharashtra,38460
+fold_fold1,train,2,state,Karnataka,34642
+fold_fold1,train,2,state,Uttar pradesh,32646
+fold_fold1,train,2,state,Tamil nadu,28630
+fold_fold1,train,2,state,Gujarat,28409
+fold_fold1,train,2,state,Rajasthan,24430
+fold_fold1,train,2,state,Andhra pradesh,24065
+fold_fold1,train,2,state,Chhattisgarh,23794
+fold_fold1,train,2,state,Telangana,22364
+fold_fold1,train,2,state,Odisha,16737
+fold_fold1,train,2,state,Kerala,14218
+fold_fold1,train,2,state,Haryana,12647
+fold_fold1,train,2,state,West bengal,12556
+fold_fold1,train,2,state,Bihar,8777
+fold_fold1,train,2,state,Punjab,7150
+fold_fold1,train,2,state,Jharkhand,6153
+fold_fold1,train,2,state,Jammu & kashmir,4534
+fold_fold1,train,2,state,Assam,4206
+fold_fold1,train,2,state,Delhi,3611
+fold_fold1,train,2,state,Himachal pradesh,3073
+fold_fold1,train,2,state,Uttarakhand,1418
+fold_fold1,train,2,state,Goa,1074
+fold_fold1,train,2,state,Meghalaya,471
+fold_fold1,train,2,state,Tripura,310
+fold_fold1,train,2,state,Arunachal pradesh,182
+fold_fold1,train,2,state,Nagaland,40
+fold_fold1,train,2,agency,Cgwb,369622
+fold_fold1,train,2,agency,Telangana gw,9408
+fold_fold1,train,2,agency,Chhattisgarh gw,9138
+fold_fold1,train,2,agency,Rajasthan gw,3888
+fold_fold1,train,2,agency,Andhra pradesh gw,1443
+fold_fold1,train,2,agency,Gujarat sw gw,56
+fold_fold1,train,2,agency,Nagaland,3
+fold_fold1,train,4,target_year,2009,37820
+fold_fold1,train,4,target_year,2008,37741
+fold_fold1,train,4,target_year,2010,36708
+fold_fold1,train,4,target_year,2007,36073
+fold_fold1,train,4,target_year,2011,36020
+fold_fold1,train,4,target_year,2006,35599
+fold_fold1,train,4,target_year,2001,30431
+fold_fold1,train,4,target_year,2002,30242
+fold_fold1,train,4,target_year,2012,30017
+fold_fold1,train,4,target_year,2003,29101
+fold_fold1,train,4,target_year,2005,28687
+fold_fold1,train,4,target_year,2004,27132
+fold_fold1,train,4,target_season,Jan,108679
+fold_fold1,train,4,target_season,Nov,108620
+fold_fold1,train,4,target_season,Aug,94638
+fold_fold1,train,4,target_season,May,83634
+fold_fold1,train,4,state,Madhya pradesh,37579
+fold_fold1,train,4,state,Maharashtra,36843
+fold_fold1,train,4,state,Karnataka,32516
+fold_fold1,train,4,state,Uttar pradesh,31127
+fold_fold1,train,4,state,Gujarat,28006
+fold_fold1,train,4,state,Tamil nadu,27178
+fold_fold1,train,4,state,Odisha,24085
+fold_fold1,train,4,state,Andhra pradesh,22915
+fold_fold1,train,4,state,Chhattisgarh,22586
+fold_fold1,train,4,state,Rajasthan,20988
+fold_fold1,train,4,state,Telangana,20707
+fold_fold1,train,4,state,Kerala,20397
+fold_fold1,train,4,state,West bengal,17793
+fold_fold1,train,4,state,Haryana,12011
+fold_fold1,train,4,state,Bihar,8210
+fold_fold1,train,4,state,Punjab,6709
+fold_fold1,train,4,state,Assam,6132
+fold_fold1,train,4,state,Jharkhand,5746
+fold_fold1,train,4,state,Jammu & kashmir,4133
+fold_fold1,train,4,state,Delhi,3284
+fold_fold1,train,4,state,Himachal pradesh,2942
+fold_fold1,train,4,state,Uttarakhand,1295
+fold_fold1,train,4,state,Goa,972
+fold_fold1,train,4,state,Meghalaya,665
+fold_fold1,train,4,state,Tripura,451
+fold_fold1,train,4,state,Arunachal pradesh,281
+fold_fold1,train,4,state,Nagaland,20
+fold_fold1,train,4,agency,Cgwb,373375
+fold_fold1,train,4,agency,Chhattisgarh gw,8721
+fold_fold1,train,4,agency,Telangana gw,8512
+fold_fold1,train,4,agency,Rajasthan gw,2529
+fold_fold1,train,4,agency,Andhra pradesh gw,1371
+fold_fold1,train,4,agency,Gujarat sw gw,1063
+fold_fold1,val,1,target_year,2014,38315
+fold_fold1,val,1,target_year,2015,37439
+fold_fold1,val,1,target_year,2013,26852
+fold_fold1,val,1,target_season,Nov,30259
+fold_fold1,val,1,target_season,May,26100
+fold_fold1,val,1,target_season,Aug,25455
+fold_fold1,val,1,target_season,Jan,20792
+fold_fold1,val,1,state,Madhya pradesh,11440
+fold_fold1,val,1,state,Karnataka,10668
+fold_fold1,val,1,state,Maharashtra,10186
+fold_fold1,val,1,state,Telangana,9606
+fold_fold1,val,1,state,Gujarat,8039
+fold_fold1,val,1,state,Uttar pradesh,6705
+fold_fold1,val,1,state,Chhattisgarh,6191
+fold_fold1,val,1,state,Rajasthan,6111
+fold_fold1,val,1,state,Andhra pradesh,5273
+fold_fold1,val,1,state,Tamil nadu,4468
+fold_fold1,val,1,state,Odisha,3664
+fold_fold1,val,1,state,Kerala,3311
+fold_fold1,val,1,state,Punjab,2976
+fold_fold1,val,1,state,West bengal,2827
+fold_fold1,val,1,state,Bihar,2819
+fold_fold1,val,1,state,Jammu & kashmir,1948
+fold_fold1,val,1,state,Jharkhand,1675
+fold_fold1,val,1,state,Delhi,1291
+fold_fold1,val,1,state,Haryana,1266
+fold_fold1,val,1,state,Himachal pradesh,653
+fold_fold1,val,1,state,Assam,488
+fold_fold1,val,1,state,Goa,441
+fold_fold1,val,1,state,Uttarakhand,394
+fold_fold1,val,1,state,Tripura,61
+fold_fold1,val,1,state,Nagaland,53
+fold_fold1,val,1,state,Arunachal pradesh,30
+fold_fold1,val,1,state,Meghalaya,22
+fold_fold1,val,1,agency,Cgwb,95386
+fold_fold1,val,1,agency,Telangana gw,4928
+fold_fold1,val,1,agency,Chhattisgarh gw,1830
+fold_fold1,val,1,agency,Andhra pradesh gw,396
+fold_fold1,val,1,agency,Nagaland,44
+fold_fold1,val,1,agency,Gujarat sw gw,22
+fold_fold1,val,2,target_year,2014,40648
+fold_fold1,val,2,target_year,2015,40306
+fold_fold1,val,2,target_year,2013,20248
+fold_fold1,val,2,target_season,Aug,31717
+fold_fold1,val,2,target_season,Nov,28950
+fold_fold1,val,2,target_season,Jan,21302
+fold_fold1,val,2,target_season,May,19233
+fold_fold1,val,2,state,Rajasthan,11646
+fold_fold1,val,2,state,Madhya pradesh,10401
+fold_fold1,val,2,state,Karnataka,9609
+fold_fold1,val,2,state,Maharashtra,9292
+fold_fold1,val,2,state,Telangana,8715
+fold_fold1,val,2,state,Gujarat,7218
+fold_fold1,val,2,state,Uttar pradesh,5757
+fold_fold1,val,2,state,Chhattisgarh,5549
+fold_fold1,val,2,state,Andhra pradesh,4689
+fold_fold1,val,2,state,Tamil nadu,3975
+fold_fold1,val,2,state,Odisha,3677
+fold_fold1,val,2,state,West bengal,3567
+fold_fold1,val,2,state,Kerala,3287
+fold_fold1,val,2,state,Punjab,2644
+fold_fold1,val,2,state,Bihar,2536
+fold_fold1,val,2,state,Haryana,2019
+fold_fold1,val,2,state,Jammu & kashmir,1770
+fold_fold1,val,2,state,Jharkhand,1498
+fold_fold1,val,2,state,Delhi,1163
+fold_fold1,val,2,state,Assam,684
+fold_fold1,val,2,state,Himachal pradesh,573
+fold_fold1,val,2,state,Goa,393
+fold_fold1,val,2,state,Uttarakhand,337
+fold_fold1,val,2,state,Tripura,86
+fold_fold1,val,2,state,Nagaland,46
+fold_fold1,val,2,state,Meghalaya,39
+fold_fold1,val,2,state,Arunachal pradesh,32
+fold_fold1,val,2,agency,Cgwb,88453
+fold_fold1,val,2,agency,Rajasthan gw,6181
+fold_fold1,val,2,agency,Telangana gw,4480
+fold_fold1,val,2,agency,Chhattisgarh gw,1671
+fold_fold1,val,2,agency,Andhra pradesh gw,360
+fold_fold1,val,2,agency,Nagaland,40
+fold_fold1,val,2,agency,Gujarat sw gw,17
+fold_fold1,val,4,target_year,2015,41687
+fold_fold1,val,4,target_year,2014,41558
+fold_fold1,val,4,target_season,Jan,21839
+fold_fold1,val,4,target_season,Nov,20737
+fold_fold1,val,4,target_season,Aug,20367
+fold_fold1,val,4,target_season,May,20302
+fold_fold1,val,4,state,Rajasthan,9188
+fold_fold1,val,4,state,Madhya pradesh,8280
+fold_fold1,val,4,state,Karnataka,7568
+fold_fold1,val,4,state,Maharashtra,7335
+fold_fold1,val,4,state,Telangana,6963
+fold_fold1,val,4,state,Gujarat,5836
+fold_fold1,val,4,state,Uttar pradesh,4413
+fold_fold1,val,4,state,Odisha,4323
+fold_fold1,val,4,state,Chhattisgarh,4319
+fold_fold1,val,4,state,Andhra pradesh,3939
+fold_fold1,val,4,state,Kerala,3896
+fold_fold1,val,4,state,West bengal,3477
+fold_fold1,val,4,state,Tamil nadu,2949
+fold_fold1,val,4,state,Punjab,2037
+fold_fold1,val,4,state,Bihar,2006
+fold_fold1,val,4,state,Haryana,1473
+fold_fold1,val,4,state,Jammu & kashmir,1395
+fold_fold1,val,4,state,Jharkhand,1156
+fold_fold1,val,4,state,Delhi,916
+fold_fold1,val,4,state,Assam,589
+fold_fold1,val,4,state,Himachal pradesh,453
+fold_fold1,val,4,state,Goa,311
+fold_fold1,val,4,state,Uttarakhand,250
+fold_fold1,val,4,state,Tripura,73
+fold_fold1,val,4,state,Arunachal pradesh,39
+fold_fold1,val,4,state,Nagaland,38
+fold_fold1,val,4,state,Meghalaya,23
+fold_fold1,val,4,agency,Cgwb,72911
+fold_fold1,val,4,agency,Rajasthan gw,4900
+fold_fold1,val,4,agency,Telangana gw,3584
+fold_fold1,val,4,agency,Chhattisgarh gw,1356
+fold_fold1,val,4,agency,Andhra pradesh gw,288
+fold_fold1,val,4,agency,Gujarat sw gw,174
+fold_fold1,val,4,agency,Nagaland,32
+fold_fold2,train,1,target_year,2015,52086
+fold_fold2,train,1,target_year,2014,49597
+fold_fold2,train,1,target_year,2013,42537
+fold_fold2,train,1,target_year,2008,36875
+fold_fold2,train,1,target_year,2009,36026
+fold_fold2,train,1,target_year,2007,35661
+fold_fold2,train,1,target_year,2011,35386
+fold_fold2,train,1,target_year,2006,34842
+fold_fold2,train,1,target_year,2010,34636
+fold_fold2,train,1,target_year,2005,31688
+fold_fold2,train,1,target_year,2002,29207
+fold_fold2,train,1,target_year,2001,28230
+fold_fold2,train,1,target_year,2003,27411
+fold_fold2,train,1,target_year,2004,26818
+fold_fold2,train,1,target_year,2000,20730
+fold_fold2,train,1,target_year,2012,19128
+fold_fold2,train,1,target_season,Nov,151771
+fold_fold2,train,1,target_season,Jan,151084
+fold_fold2,train,1,target_season,May,123353
+fold_fold2,train,1,target_season,Aug,114650
+fold_fold2,train,1,state,Madhya pradesh,54616
+fold_fold2,train,1,state,Maharashtra,53662
+fold_fold2,train,1,state,Karnataka,51975
+fold_fold2,train,1,state,Uttar pradesh,40491
+fold_fold2,train,1,state,Gujarat,38183
+fold_fold2,train,1,state,Telangana,35202
+fold_fold2,train,1,state,Tamil nadu,34021
+fold_fold2,train,1,state,Andhra pradesh,33785
+fold_fold2,train,1,state,Chhattisgarh,33020
+fold_fold2,train,1,state,Rajasthan,28256
+fold_fold2,train,1,state,Odisha,24130
+fold_fold2,train,1,state,Kerala,20986
+fold_fold2,train,1,state,West bengal,17957
+fold_fold2,train,1,state,Haryana,14356
+fold_fold2,train,1,state,Bihar,13712
+fold_fold2,train,1,state,Punjab,11913
+fold_fold2,train,1,state,Jharkhand,8529
+fold_fold2,train,1,state,Jammu & kashmir,7088
+fold_fold2,train,1,state,Delhi,5136
+fold_fold2,train,1,state,Assam,5058
+fold_fold2,train,1,state,Himachal pradesh,3965
+fold_fold2,train,1,state,Uttarakhand,1891
+fold_fold2,train,1,state,Goa,1693
+fold_fold2,train,1,state,Meghalaya,509
+fold_fold2,train,1,state,Tripura,402
+fold_fold2,train,1,state,Arunachal pradesh,235
+fold_fold2,train,1,state,Nagaland,87
+fold_fold2,train,1,agency,Cgwb,511440
+fold_fold2,train,1,agency,Telangana gw,15232
+fold_fold2,train,1,agency,Chhattisgarh gw,11428
+fold_fold2,train,1,agency,Andhra pradesh gw,2527
+fold_fold2,train,1,agency,Gujarat sw gw,176
+fold_fold2,train,1,agency,Nagaland,55
+fold_fold2,train,2,target_year,2015,54576
+fold_fold2,train,2,target_year,2014,50251
+fold_fold2,train,2,target_year,2008,36413
+fold_fold2,train,2,target_year,2011,35926
+fold_fold2,train,2,target_year,2009,35718
+fold_fold2,train,2,target_year,2007,34820
+fold_fold2,train,2,target_year,2006,34281
+fold_fold2,train,2,target_year,2010,34267
+fold_fold2,train,2,target_year,2013,33272
+fold_fold2,train,2,target_year,2005,29303
+fold_fold2,train,2,target_year,2002,28981
+fold_fold2,train,2,target_year,2012,28315
+fold_fold2,train,2,target_year,2001,27758
+fold_fold2,train,2,target_year,2003,27048
+fold_fold2,train,2,target_year,2004,26198
+fold_fold2,train,2,target_year,2000,14530
+fold_fold2,train,2,target_season,Aug,147218
+fold_fold2,train,2,target_season,Jan,136358
+fold_fold2,train,2,target_season,Nov,129867
+fold_fold2,train,2,target_season,May,118214
+fold_fold2,train,2,state,Madhya pradesh,52760
+fold_fold2,train,2,state,Maharashtra,50905
+fold_fold2,train,2,state,Karnataka,49691
+fold_fold2,train,2,state,Uttar pradesh,39364
+fold_fold2,train,2,state,Rajasthan,38372
+fold_fold2,train,2,state,Gujarat,36950
+fold_fold2,train,2,state,Telangana,33994
+fold_fold2,train,2,state,Tamil nadu,32988
+fold_fold2,train,2,state,Andhra pradesh,32533
+fold_fold2,train,2,state,Chhattisgarh,31859
+fold_fold2,train,2,state,Odisha,22721
+fold_fold2,train,2,state,Kerala,19531
+fold_fold2,train,2,state,West bengal,16991
+fold_fold2,train,2,state,Haryana,15339
+fold_fold2,train,2,state,Bihar,13026
+fold_fold2,train,2,state,Punjab,11482
+fold_fold2,train,2,state,Jharkhand,8098
+fold_fold2,train,2,state,Jammu & kashmir,6755
+fold_fold2,train,2,state,Assam,4901
+fold_fold2,train,2,state,Delhi,4898
+fold_fold2,train,2,state,Himachal pradesh,3919
+fold_fold2,train,2,state,Uttarakhand,1802
+fold_fold2,train,2,state,Goa,1562
+fold_fold2,train,2,state,Meghalaya,510
+fold_fold2,train,2,state,Tripura,398
+fold_fold2,train,2,state,Arunachal pradesh,214
+fold_fold2,train,2,state,Nagaland,94
+fold_fold2,train,2,agency,Cgwb,491549
+fold_fold2,train,2,agency,Telangana gw,14784
+fold_fold2,train,2,agency,Rajasthan gw,11595
+fold_fold2,train,2,agency,Chhattisgarh gw,11180
+fold_fold2,train,2,agency,Andhra pradesh gw,2421
+fold_fold2,train,2,agency,Gujarat sw gw,77
+fold_fold2,train,2,agency,Nagaland,51
+fold_fold2,train,4,target_year,2015,55299
+fold_fold2,train,4,target_year,2014,48650
+fold_fold2,train,4,target_year,2009,37820
+fold_fold2,train,4,target_year,2008,37741
+fold_fold2,train,4,target_year,2010,36708
+fold_fold2,train,4,target_year,2007,36073
+fold_fold2,train,4,target_year,2011,36020
+fold_fold2,train,4,target_year,2006,35599
+fold_fold2,train,4,target_year,2013,31534
+fold_fold2,train,4,target_year,2001,30431
+fold_fold2,train,4,target_year,2002,30242
+fold_fold2,train,4,target_year,2012,30017
+fold_fold2,train,4,target_year,2003,29101
+fold_fold2,train,4,target_year,2005,28687
+fold_fold2,train,4,target_year,2004,27132
+fold_fold2,train,4,target_season,Nov,148809
+fold_fold2,train,4,target_season,Jan,144322
+fold_fold2,train,4,target_season,Aug,121540
+fold_fold2,train,4,target_season,May,116383
+fold_fold2,train,4,state,Madhya pradesh,50245
+fold_fold2,train,4,state,Maharashtra,48309
+fold_fold2,train,4,state,Karnataka,46064
+fold_fold2,train,4,state,Uttar pradesh,37820
+fold_fold2,train,4,state,Gujarat,36412
+fold_fold2,train,4,state,Rajasthan,34616
+fold_fold2,train,4,state,Odisha,32616
+fold_fold2,train,4,state,Telangana,31710
+fold_fold2,train,4,state,Tamil nadu,31426
+fold_fold2,train,4,state,Andhra pradesh,30761
+fold_fold2,train,4,state,Chhattisgarh,29793
+fold_fold2,train,4,state,Kerala,27843
+fold_fold2,train,4,state,West bengal,23523
+fold_fold2,train,4,state,Haryana,14116
+fold_fold2,train,4,state,Bihar,11852
+fold_fold2,train,4,state,Punjab,9993
+fold_fold2,train,4,state,Jharkhand,7517
+fold_fold2,train,4,state,Assam,7075
+fold_fold2,train,4,state,Jammu & kashmir,6229
+fold_fold2,train,4,state,Delhi,4551
+fold_fold2,train,4,state,Himachal pradesh,3754
+fold_fold2,train,4,state,Uttarakhand,1671
+fold_fold2,train,4,state,Goa,1486
+fold_fold2,train,4,state,Meghalaya,714
+fold_fold2,train,4,state,Tripura,557
+fold_fold2,train,4,state,Arunachal pradesh,330
+fold_fold2,train,4,state,Nagaland,71
+fold_fold2,train,4,agency,Cgwb,492669
+fold_fold2,train,4,agency,Telangana gw,13888
+fold_fold2,train,4,agency,Chhattisgarh gw,10784
+fold_fold2,train,4,agency,Rajasthan gw,10135
+fold_fold2,train,4,agency,Andhra pradesh gw,2211
+fold_fold2,train,4,agency,Gujarat sw gw,1324
+fold_fold2,train,4,agency,Nagaland,43
+fold_fold2,val,1,target_year,2017,49564
+fold_fold2,val,1,target_year,2018,43579
+fold_fold2,val,1,target_year,2016,28042
+fold_fold2,val,1,target_season,Nov,36613
+fold_fold2,val,1,target_season,Aug,29965
+fold_fold2,val,1,target_season,Jan,29175
+fold_fold2,val,1,target_season,May,25432
+fold_fold2,val,1,state,Karnataka,14786
+fold_fold2,val,1,state,Madhya pradesh,12932
+fold_fold2,val,1,state,Maharashtra,12660
+fold_fold2,val,1,state,Telangana,10407
+fold_fold2,val,1,state,Andhra pradesh,9566
+fold_fold2,val,1,state,Chhattisgarh,7765
+fold_fold2,val,1,state,Gujarat,7062
+fold_fold2,val,1,state,Kerala,6760
+fold_fold2,val,1,state,Uttar pradesh,6062
+fold_fold2,val,1,state,Bihar,5178
+fold_fold2,val,1,state,Rajasthan,5110
+fold_fold2,val,1,state,Tamil nadu,4775
+fold_fold2,val,1,state,Odisha,4464
+fold_fold2,val,1,state,Punjab,3012
+fold_fold2,val,1,state,West bengal,2342
+fold_fold2,val,1,state,Jammu & kashmir,1806
+fold_fold2,val,1,state,Jharkhand,1608
+fold_fold2,val,1,state,Haryana,1413
+fold_fold2,val,1,state,Delhi,855
+fold_fold2,val,1,state,Himachal pradesh,813
+fold_fold2,val,1,state,Assam,698
+fold_fold2,val,1,state,Goa,573
+fold_fold2,val,1,state,Uttarakhand,333
+fold_fold2,val,1,state,Meghalaya,71
+fold_fold2,val,1,state,Tripura,68
+fold_fold2,val,1,state,Arunachal pradesh,39
+fold_fold2,val,1,state,Nagaland,27
+fold_fold2,val,1,agency,Cgwb,113877
+fold_fold2,val,1,agency,Telangana gw,4325
+fold_fold2,val,1,agency,Chhattisgarh gw,1789
+fold_fold2,val,1,agency,Andhra pradesh gw,1166
+fold_fold2,val,1,agency,Nagaland,27
+fold_fold2,val,1,agency,Gujarat sw gw,1
+fold_fold2,val,2,target_year,2017,52083
+fold_fold2,val,2,target_year,2018,46495
+fold_fold2,val,2,target_year,2016,18083
+fold_fold2,val,2,target_season,Aug,34028
+fold_fold2,val,2,target_season,Nov,31016
+fold_fold2,val,2,target_season,Jan,27851
+fold_fold2,val,2,target_season,May,23766
+fold_fold2,val,2,state,Karnataka,13352
+fold_fold2,val,2,state,Madhya pradesh,12399
+fold_fold2,val,2,state,Maharashtra,11265
+fold_fold2,val,2,state,Rajasthan,11209
+fold_fold2,val,2,state,Telangana,9316
+fold_fold2,val,2,state,Andhra pradesh,8718
+fold_fold2,val,2,state,Chhattisgarh,6963
+fold_fold2,val,2,state,Kerala,6563
+fold_fold2,val,2,state,Gujarat,6186
+fold_fold2,val,2,state,Uttar pradesh,5335
+fold_fold2,val,2,state,Odisha,4893
+fold_fold2,val,2,state,Bihar,4575
+fold_fold2,val,2,state,Tamil nadu,4194
+fold_fold2,val,2,state,Punjab,2063
+fold_fold2,val,2,state,West bengal,1915
+fold_fold2,val,2,state,Haryana,1681
+fold_fold2,val,2,state,Jammu & kashmir,1616
+fold_fold2,val,2,state,Jharkhand,1390
+fold_fold2,val,2,state,Delhi,773
+fold_fold2,val,2,state,Himachal pradesh,723
+fold_fold2,val,2,state,Assam,549
+fold_fold2,val,2,state,Goa,508
+fold_fold2,val,2,state,Uttarakhand,299
+fold_fold2,val,2,state,Meghalaya,50
+fold_fold2,val,2,state,Tripura,50
+fold_fold2,val,2,state,Arunachal pradesh,41
+fold_fold2,val,2,state,Nagaland,35
+fold_fold2,val,2,agency,Cgwb,103404
+fold_fold2,val,2,agency,Rajasthan gw,6749
+fold_fold2,val,2,agency,Telangana gw,3782
+fold_fold2,val,2,agency,Chhattisgarh gw,1643
+fold_fold2,val,2,agency,Andhra pradesh gw,1060
+fold_fold2,val,2,agency,Nagaland,23
+fold_fold2,val,4,target_year,2018,49119
+fold_fold2,val,4,target_year,2017,47098
+fold_fold2,val,4,target_season,Aug,26328
+fold_fold2,val,4,target_season,Nov,26007
+fold_fold2,val,4,target_season,May,22564
+fold_fold2,val,4,target_season,Jan,21318
+fold_fold2,val,4,state,Karnataka,10608
+fold_fold2,val,4,state,Madhya pradesh,9732
+fold_fold2,val,4,state,Rajasthan,8623
+fold_fold2,val,4,state,Maharashtra,8557
+fold_fold2,val,4,state,Kerala,7619
+fold_fold2,val,4,state,Telangana,7068
+fold_fold2,val,4,state,Andhra pradesh,6790
+fold_fold2,val,4,state,Chhattisgarh,5466
+fold_fold2,val,4,state,Odisha,4815
+fold_fold2,val,4,state,Gujarat,4802
+fold_fold2,val,4,state,Uttar pradesh,4229
+fold_fold2,val,4,state,Bihar,3521
+fold_fold2,val,4,state,Tamil nadu,3180
+fold_fold2,val,4,state,Punjab,2681
+fold_fold2,val,4,state,West bengal,2326
+fold_fold2,val,4,state,Haryana,1264
+fold_fold2,val,4,state,Jammu & kashmir,1200
+fold_fold2,val,4,state,Jharkhand,1073
+fold_fold2,val,4,state,Assam,694
+fold_fold2,val,4,state,Delhi,569
+fold_fold2,val,4,state,Himachal pradesh,561
+fold_fold2,val,4,state,Goa,387
+fold_fold2,val,4,state,Uttarakhand,237
+fold_fold2,val,4,state,Tripura,72
+fold_fold2,val,4,state,Meghalaya,69
+fold_fold2,val,4,state,Arunachal pradesh,52
+fold_fold2,val,4,state,Nagaland,22
+fold_fold2,val,4,agency,Cgwb,85727
+fold_fold2,val,4,agency,Rajasthan gw,5370
+fold_fold2,val,4,agency,Telangana gw,2795
+fold_fold2,val,4,agency,Chhattisgarh gw,1306
+fold_fold2,val,4,agency,Andhra pradesh gw,848
+fold_fold2,val,4,agency,Gujarat sw gw,155
+fold_fold2,val,4,agency,Nagaland,16
+fold_fold3,train,1,target_year,2017,52408
+fold_fold3,train,1,target_year,2015,52086
+fold_fold3,train,1,target_year,2014,49597
+fold_fold3,train,1,target_year,2018,46769
+fold_fold3,train,1,target_year,2013,42537
+fold_fold3,train,1,target_year,2008,36875
+fold_fold3,train,1,target_year,2016,36581
+fold_fold3,train,1,target_year,2009,36026
+fold_fold3,train,1,target_year,2007,35661
+fold_fold3,train,1,target_year,2011,35386
+fold_fold3,train,1,target_year,2006,34842
+fold_fold3,train,1,target_year,2010,34636
+fold_fold3,train,1,target_year,2005,31688
+fold_fold3,train,1,target_year,2002,29207
+fold_fold3,train,1,target_year,2001,28230
+fold_fold3,train,1,target_year,2003,27411
+fold_fold3,train,1,target_year,2004,26818
+fold_fold3,train,1,target_year,2000,20730
+fold_fold3,train,1,target_year,2012,19128
+fold_fold3,train,1,target_season,Nov,190511
+fold_fold3,train,1,target_season,Jan,189865
+fold_fold3,train,1,target_season,May,150080
+fold_fold3,train,1,target_season,Aug,146160
+fold_fold3,train,1,state,Madhya pradesh,69345
+fold_fold3,train,1,state,Maharashtra,67709
+fold_fold3,train,1,state,Karnataka,67677
+fold_fold3,train,1,state,Uttar pradesh,47661
+fold_fold3,train,1,state,Telangana,46853
+fold_fold3,train,1,state,Gujarat,45571
+fold_fold3,train,1,state,Andhra pradesh,44349
+fold_fold3,train,1,state,Chhattisgarh,42011
+fold_fold3,train,1,state,Tamil nadu,38809
+fold_fold3,train,1,state,Rajasthan,33954
+fold_fold3,train,1,state,Odisha,29978
+fold_fold3,train,1,state,Kerala,28836
+fold_fold3,train,1,state,West bengal,20930
+fold_fold3,train,1,state,Bihar,19519
+fold_fold3,train,1,state,Haryana,15850
+fold_fold3,train,1,state,Punjab,15383
+fold_fold3,train,1,state,Jharkhand,10375
+fold_fold3,train,1,state,Jammu & kashmir,9162
+fold_fold3,train,1,state,Delhi,6058
+fold_fold3,train,1,state,Assam,5778
+fold_fold3,train,1,state,Himachal pradesh,4807
+fold_fold3,train,1,state,Goa,2293
+fold_fold3,train,1,state,Uttarakhand,2225
+fold_fold3,train,1,state,Meghalaya,592
+fold_fold3,train,1,state,Tripura,481
+fold_fold3,train,1,state,Arunachal pradesh,284
+fold_fold3,train,1,state,Nagaland,126
+fold_fold3,train,1,agency,Cgwb,639105
+fold_fold3,train,1,agency,Telangana gw,20005
+fold_fold3,train,1,agency,Chhattisgarh gw,13435
+fold_fold3,train,1,agency,Andhra pradesh gw,3799
+fold_fold3,train,1,agency,Gujarat sw gw,177
+fold_fold3,train,1,agency,Nagaland,86
+fold_fold3,train,1,agency,Punjab gw,9
+fold_fold3,train,2,target_year,2015,54576
+fold_fold3,train,2,target_year,2017,54457
+fold_fold3,train,2,target_year,2014,50251
+fold_fold3,train,2,target_year,2018,49786
+fold_fold3,train,2,target_year,2016,37006
+fold_fold3,train,2,target_year,2008,36413
+fold_fold3,train,2,target_year,2011,35926
+fold_fold3,train,2,target_year,2009,35718
+fold_fold3,train,2,target_year,2007,34820
+fold_fold3,train,2,target_year,2006,34281
+fold_fold3,train,2,target_year,2010,34267
+fold_fold3,train,2,target_year,2013,33272
+fold_fold3,train,2,target_year,2005,29303
+fold_fold3,train,2,target_year,2002,28981
+fold_fold3,train,2,target_year,2012,28315
+fold_fold3,train,2,target_year,2001,27758
+fold_fold3,train,2,target_year,2003,27048
+fold_fold3,train,2,target_year,2004,26198
+fold_fold3,train,2,target_year,2000,14530
+fold_fold3,train,2,target_season,Aug,182975
+fold_fold3,train,2,target_season,Jan,173223
+fold_fold3,train,2,target_season,Nov,162343
+fold_fold3,train,2,target_season,May,154365
+fold_fold3,train,2,state,Madhya pradesh,67422
+fold_fold3,train,2,state,Karnataka,65252
+fold_fold3,train,2,state,Maharashtra,64785
+fold_fold3,train,2,state,Rajasthan,52271
+fold_fold3,train,2,state,Uttar pradesh,46253
+fold_fold3,train,2,state,Telangana,45388
+fold_fold3,train,2,state,Gujarat,44230
+fold_fold3,train,2,state,Andhra pradesh,42969
+fold_fold3,train,2,state,Chhattisgarh,40567
+fold_fold3,train,2,state,Tamil nadu,37659
+fold_fold3,train,2,state,Odisha,28945
+fold_fold3,train,2,state,Kerala,27123
+fold_fold3,train,2,state,West bengal,19481
+fold_fold3,train,2,state,Bihar,18713
+fold_fold3,train,2,state,Haryana,17376
+fold_fold3,train,2,state,Punjab,14010
+fold_fold3,train,2,state,Jharkhand,9861
+fold_fold3,train,2,state,Jammu & kashmir,8824
+fold_fold3,train,2,state,Delhi,5822
+fold_fold3,train,2,state,Assam,5471
+fold_fold3,train,2,state,Himachal pradesh,4754
+fold_fold3,train,2,state,Goa,2158
+fold_fold3,train,2,state,Uttarakhand,2133
+fold_fold3,train,2,state,Meghalaya,573
+fold_fold3,train,2,state,Tripura,459
+fold_fold3,train,2,state,Arunachal pradesh,263
+fold_fold3,train,2,state,Nagaland,144
+fold_fold3,train,2,agency,Cgwb,616387
+fold_fold3,train,2,agency,Rajasthan gw,20031
+fold_fold3,train,2,agency,Telangana gw,19462
+fold_fold3,train,2,agency,Chhattisgarh gw,13166
+fold_fold3,train,2,agency,Andhra pradesh gw,3693
+fold_fold3,train,2,agency,Nagaland,82
+fold_fold3,train,2,agency,Gujarat sw gw,77
+fold_fold3,train,2,agency,Punjab gw,8
+fold_fold3,train,4,target_year,2015,55299
+fold_fold3,train,4,target_year,2018,51908
+fold_fold3,train,4,target_year,2017,48721
+fold_fold3,train,4,target_year,2014,48650
+fold_fold3,train,4,target_year,2016,48111
+fold_fold3,train,4,target_year,2009,37820
+fold_fold3,train,4,target_year,2008,37741
+fold_fold3,train,4,target_year,2010,36708
+fold_fold3,train,4,target_year,2007,36073
+fold_fold3,train,4,target_year,2011,36020
+fold_fold3,train,4,target_year,2006,35599
+fold_fold3,train,4,target_year,2013,31534
+fold_fold3,train,4,target_year,2001,30431
+fold_fold3,train,4,target_year,2002,30242
+fold_fold3,train,4,target_year,2012,30017
+fold_fold3,train,4,target_year,2003,29101
+fold_fold3,train,4,target_year,2005,28687
+fold_fold3,train,4,target_year,2004,27132
+fold_fold3,train,4,target_season,Nov,191811
+fold_fold3,train,4,target_season,Jan,173438
+fold_fold3,train,4,target_season,Aug,163376
+fold_fold3,train,4,target_season,May,151169
+fold_fold3,train,4,state,Madhya pradesh,64793
+fold_fold3,train,4,state,Maharashtra,61867
+fold_fold3,train,4,state,Karnataka,61566
+fold_fold3,train,4,state,Rajasthan,48061
+fold_fold3,train,4,state,Uttar pradesh,44681
+fold_fold3,train,4,state,Gujarat,43989
+fold_fold3,train,4,state,Telangana,42859
+fold_fold3,train,4,state,Odisha,41105
+fold_fold3,train,4,state,Andhra pradesh,41018
+fold_fold3,train,4,state,Kerala,39217
+fold_fold3,train,4,state,Chhattisgarh,38291
+fold_fold3,train,4,state,Tamil nadu,36082
+fold_fold3,train,4,state,West bengal,27186
+fold_fold3,train,4,state,Bihar,17338
+fold_fold3,train,4,state,Haryana,16038
+fold_fold3,train,4,state,Punjab,14084
+fold_fold3,train,4,state,Jharkhand,9243
+fold_fold3,train,4,state,Jammu & kashmir,8204
+fold_fold3,train,4,state,Assam,8052
+fold_fold3,train,4,state,Delhi,5477
+fold_fold3,train,4,state,Himachal pradesh,4594
+fold_fold3,train,4,state,Goa,2021
+fold_fold3,train,4,state,Uttarakhand,2018
+fold_fold3,train,4,state,Meghalaya,816
+fold_fold3,train,4,state,Tripura,671
+fold_fold3,train,4,state,Arunachal pradesh,402
+fold_fold3,train,4,state,Nagaland,121
+fold_fold3,train,4,agency,Cgwb,625011
+fold_fold3,train,4,agency,Telangana gw,18475
+fold_fold3,train,4,agency,Rajasthan gw,18408
+fold_fold3,train,4,agency,Chhattisgarh gw,12779
+fold_fold3,train,4,agency,Andhra pradesh gw,3481
+fold_fold3,train,4,agency,Gujarat sw gw,1560
+fold_fold3,train,4,agency,Nagaland,74
+fold_fold3,train,4,agency,Punjab gw,6
+fold_fold3,val,1,target_year,2019,36050
+fold_fold3,val,1,target_year,2021,26327
+fold_fold3,val,1,target_year,2020,21782
+fold_fold3,val,1,target_season,Nov,34719
+fold_fold3,val,1,target_season,Jan,26772
+fold_fold3,val,1,target_season,May,11453
+fold_fold3,val,1,target_season,Aug,11215
+fold_fold3,val,1,state,Madhya pradesh,9544
+fold_fold3,val,1,state,Maharashtra,7955
+fold_fold3,val,1,state,Karnataka,7502
+fold_fold3,val,1,state,Andhra pradesh,6427
+fold_fold3,val,1,state,Chhattisgarh,5609
+fold_fold3,val,1,state,Telangana,5609
+fold_fold3,val,1,state,Odisha,5311
+fold_fold3,val,1,state,Gujarat,5271
+fold_fold3,val,1,state,Kerala,4842
+fold_fold3,val,1,state,Uttar pradesh,4414
+fold_fold3,val,1,state,Tamil nadu,3848
+fold_fold3,val,1,state,Bihar,3448
+fold_fold3,val,1,state,West bengal,2999
+fold_fold3,val,1,state,Rajasthan,2990
+fold_fold3,val,1,state,Haryana,1684
+fold_fold3,val,1,state,Jharkhand,1575
+fold_fold3,val,1,state,Punjab,1570
+fold_fold3,val,1,state,Jammu & kashmir,1198
+fold_fold3,val,1,state,Himachal pradesh,611
+fold_fold3,val,1,state,Delhi,500
+fold_fold3,val,1,state,Assam,499
+fold_fold3,val,1,state,Goa,357
+fold_fold3,val,1,state,Uttarakhand,251
+fold_fold3,val,1,state,Tripura,62
+fold_fold3,val,1,state,Meghalaya,49
+fold_fold3,val,1,state,Arunachal pradesh,27
+fold_fold3,val,1,state,Nagaland,7
+fold_fold3,val,1,agency,Cgwb,79413
+fold_fold3,val,1,agency,Chhattisgarh gw,1848
+fold_fold3,val,1,agency,Telangana gw,1742
+fold_fold3,val,1,agency,Andhra pradesh gw,1156
+fold_fold3,val,2,target_year,2019,26409
+fold_fold3,val,2,target_year,2020,24474
+fold_fold3,val,2,target_year,2021,23147
+fold_fold3,val,2,target_season,Aug,34094
+fold_fold3,val,2,target_season,Jan,21227
+fold_fold3,val,2,target_season,Nov,15435
+fold_fold3,val,2,target_season,May,3274
+fold_fold3,val,2,state,Rajasthan,9544
+fold_fold3,val,2,state,Madhya pradesh,8103
+fold_fold3,val,2,state,Maharashtra,5921
+fold_fold3,val,2,state,Karnataka,5194
+fold_fold3,val,2,state,Andhra pradesh,4739
+fold_fold3,val,2,state,Odisha,4648
+fold_fold3,val,2,state,Chhattisgarh,4578
+fold_fold3,val,2,state,Gujarat,4449
+fold_fold3,val,2,state,Telangana,3977
+fold_fold3,val,2,state,Kerala,3606
+fold_fold3,val,2,state,Uttar pradesh,3584
+fold_fold3,val,2,state,Tamil nadu,3089
+fold_fold3,val,2,state,West bengal,3042
+fold_fold3,val,2,state,Bihar,2711
+fold_fold3,val,2,state,Haryana,1363
+fold_fold3,val,2,state,Punjab,1324
+fold_fold3,val,2,state,Jharkhand,1123
+fold_fold3,val,2,state,Jammu & kashmir,1111
+fold_fold3,val,2,state,Himachal pradesh,518
+fold_fold3,val,2,state,Assam,435
+fold_fold3,val,2,state,Delhi,431
+fold_fold3,val,2,state,Goa,237
+fold_fold3,val,2,state,Uttarakhand,172
+fold_fold3,val,2,state,Meghalaya,49
+fold_fold3,val,2,state,Tripura,47
+fold_fold3,val,2,state,Arunachal pradesh,28
+fold_fold3,val,2,state,Nagaland,7
+fold_fold3,val,2,agency,Cgwb,63024
+fold_fold3,val,2,agency,Rajasthan gw,7009
+fold_fold3,val,2,agency,Chhattisgarh gw,1649
+fold_fold3,val,2,agency,Telangana gw,1295
+fold_fold3,val,2,agency,Andhra pradesh gw,1051
+fold_fold3,val,2,agency,Punjab gw,2
+fold_fold3,val,4,target_year,2020,35943
+fold_fold3,val,4,target_year,2021,34366
+fold_fold3,val,4,target_season,Jan,27489
+fold_fold3,val,4,target_season,Nov,26375
+fold_fold3,val,4,target_season,Aug,13251
+fold_fold3,val,4,target_season,May,3194
+fold_fold3,val,4,state,Madhya pradesh,8124
+fold_fold3,val,4,state,Rajasthan,8070
+fold_fold3,val,4,state,Odisha,5682
+fold_fold3,val,4,state,Karnataka,5028
+fold_fold3,val,4,state,Chhattisgarh,4468
+fold_fold3,val,4,state,Maharashtra,4460
+fold_fold3,val,4,state,Gujarat,4351
+fold_fold3,val,4,state,Andhra pradesh,4342
+fold_fold3,val,4,state,Kerala,3828
+fold_fold3,val,4,state,Uttar pradesh,3467
+fold_fold3,val,4,state,West bengal,3450
+fold_fold3,val,4,state,Telangana,3066
+fold_fold3,val,4,state,Tamil nadu,2608
+fold_fold3,val,4,state,Bihar,2597
+fold_fold3,val,4,state,Haryana,1283
+fold_fold3,val,4,state,Punjab,1262
+fold_fold3,val,4,state,Jharkhand,1107
+fold_fold3,val,4,state,Jammu & kashmir,1027
+fold_fold3,val,4,state,Assam,560
+fold_fold3,val,4,state,Himachal pradesh,505
+fold_fold3,val,4,state,Delhi,413
+fold_fold3,val,4,state,Goa,246
+fold_fold3,val,4,state,Uttarakhand,189
+fold_fold3,val,4,state,Meghalaya,76
+fold_fold3,val,4,state,Tripura,70
+fold_fold3,val,4,state,Arunachal pradesh,23
+fold_fold3,val,4,state,Nagaland,7
+fold_fold3,val,4,agency,Cgwb,62190
+fold_fold3,val,4,agency,Rajasthan gw,5540
+fold_fold3,val,4,agency,Chhattisgarh gw,1315
+fold_fold3,val,4,agency,Andhra pradesh gw,839
+fold_fold3,val,4,agency,Telangana gw,424
+fold_fold3,val,4,agency,Punjab gw,1

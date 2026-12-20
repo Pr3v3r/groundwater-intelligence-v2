@@ -1,0 +1,87 @@
+{
+  "config_fingerprint_inputs": {
+    "folds": [
+      {
+        "name": "fold1",
+        "train_max_year": 2012,
+        "val_max_year": 2015,
+        "val_min_year": 2013
+      },
+      {
+        "name": "fold2",
+        "train_max_year": 2015,
+        "val_max_year": 2018,
+        "val_min_year": 2016
+      },
+      {
+        "name": "fold3",
+        "train_max_year": 2018,
+        "val_max_year": 2021,
+        "val_min_year": 2019
+      }
+    ],
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "seed": 20261220,
+    "strict_test_embargo_protocols": [
+      "spatiotemporal",
+      "temporal"
+    ],
+    "test_window": [
+      2022,
+      2024
+    ],
+    "train_max_year": 2018,
+    "val_window": [
+      2019,
+      2021
+    ]
+  },
+  "manifests": {
+    "fold_fold1": {
+      "frozen_before_model_development": true,
+      "path": "outputs/splits/manifest_fold_fold1.csv.gz",
+      "rows": 1472820,
+      "sha256": "381de43a3cb6b2e8582ebf7dd2630d48b681e7eae4217de6d3fe6fee1151f49d"
+    },
+    "fold_fold2": {
+      "frozen_before_model_development": true,
+      "path": "outputs/splits/manifest_fold_fold2.csv.gz",
+      "rows": 1937632,
+      "sha256": "575aa471091f5af5d9d06e4cf0b6c7a3943e4a90707b5e34201cbaed443ea59b"
+    },
+    "fold_fold3": {
+      "frozen_before_model_development": true,
+      "path": "outputs/splits/manifest_fold_fold3.csv.gz",
+      "rows": 2257814,
+      "sha256": "cb65b710ede5659d58beaf06e752aaa4fa989aa8c1f246fb17f017160dc44c57"
+    },
+    "spatial": {
+      "frozen_before_model_development": true,
+      "path": "outputs/splits/manifest_spatial.csv.gz",
+      "rows": 1490274,
+      "sha256": "bfe13dc5e759c098c262a4a0e15c3240fd79ff18e9d3c7fa41c42a2d9445a0e7"
+    },
+    "spatial_block": {
+      "frozen_before_model_development": true,
+      "path": "outputs/splits/manifest_spatial_block.csv.gz",
+      "rows": 1662193,
+      "sha256": "51b5726e8010acae4d184785ba87f1985ecf9839c6eca3f1bfe30b655e9f1949"
+    },
+    "spatiotemporal": {
+      "frozen_before_model_development": true,
+      "path": "outputs/splits/manifest_spatiotemporal.csv.gz",
+      "rows": 1478181,
+      "sha256": "87faa5f15a0e9f01cec0c86146fdb7b8ee20a301dab99e0c1314b0f03e8c6f34"
+    },
+    "temporal": {
+      "frozen_before_model_development": true,
+      "path": "outputs/splits/manifest_temporal.csv.gz",
+      "rows": 2413922,
+      "sha256": "1e8b81bb4cb96ff62ed2880acd883b43a9128acca359052ebb45d8f2cc970c57"
+    }
+  }
+}

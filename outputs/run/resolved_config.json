@@ -1,0 +1,94 @@
+{
+  "baselines": {
+    "max_lookback_periods": 100,
+    "trend_min_obs": 2
+  },
+  "dataset": {
+    "doi": "10.6084/m9.figshare.29293877.v3",
+    "license": "CC BY 4.0",
+    "measurement_convention": "Groundwater depth below ground surface in metres; increasing positive depth indicates groundwater level decline.",
+    "measurement_unit": "m",
+    "name": "Quality controlled groundwater levels over India (raw research extract)",
+    "notes": "The primary development dataset is the raw research CSV (Input/1_India_GWLs_2000_2024_wells_within_India.csv), NOT the retrospectively quality-controlled subset in Output/.",
+    "primary_development_dataset": "raw_research_csv",
+    "publisher": "Figshare research dataset (authors' research data release)",
+    "seasonal_cadence": "January, May, August, November",
+    "url": "https://doi.org/10.6084/m9.figshare.29293877.v3"
+  },
+  "features": {
+    "trailing_window": 4
+  },
+  "identity": {
+    "colocation_tol_deg": 0.001,
+    "coord_decimals": 4,
+    "group_by_shared_code": true
+  },
+  "paths": {
+    "output_dir": "outputs",
+    "raw_kaggle_csv": "data/raw/kaggle/Groundwater India Data.csv",
+    "raw_research_csv": "data/raw/research/extracted/1_India_GWLs_2000_2024_wells_within_India.csv",
+    "raw_research_zip": "data/raw/research/Quality_controlled_groundwater_levels_over_India.zip",
+    "raw_research_zip_member": "Quality_controlled_groundwater_levels_over_India/Input/1_India_GWLs_2000_2024_wells_within_India.csv"
+  },
+  "qc": {
+    "documented_max_depth_m": 1000.0,
+    "documented_min_depth_m": -5.0,
+    "extreme_quantile_high": 0.999,
+    "extreme_quantile_low": 0.001,
+    "min_train_obs_for_well_z": 5,
+    "robust_z_threshold": 6.0,
+    "train_max_year": 2018
+  },
+  "splits": {
+    "blind_frac": 0.25,
+    "block_size_deg": 2.0,
+    "folds": [
+      {
+        "name": "fold1",
+        "train_max_year": 2012,
+        "val_max_year": 2015,
+        "val_min_year": 2013
+      },
+      {
+        "name": "fold2",
+        "train_max_year": 2015,
+        "val_max_year": 2018,
+        "val_min_year": 2016
+      },
+      {
+        "name": "fold3",
+        "train_max_year": 2018,
+        "val_max_year": 2021,
+        "val_min_year": 2019
+      }
+    ],
+    "group_train_frac": 0.7,
+    "group_val_frac": 0.15,
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "protocols": [
+      "temporal",
+      "spatial",
+      "spatial_block",
+      "spatiotemporal"
+    ],
+    "seed": 20261220,
+    "strict_test_embargo_protocols": [
+      "temporal",
+      "spatiotemporal"
+    ],
+    "test_max_year": 2024,
+    "test_min_year": 2022,
+    "train_max_year": 2018,
+    "val_max_year": 2021,
+    "val_min_year": 2019
+  },
+  "subgroups": {
+    "deep_depth_quantile": 0.95,
+    "large_decline_quantile": 0.95,
+    "sparse_history_max_obs": 4
+  }
+}

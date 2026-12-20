@@ -1,0 +1,38 @@
+source_row,source_line,Station Code,Station Name,State,quarantine_reason,quarantine_detail
+7371,7373,1.80543E+14,Nizampet_1,Telangana,conflicting_duplicate_measurement,conflicting periods: 93
+7372,7374,1.80543E+14,Nizampet_1,Telangana,conflicting_duplicate_measurement,conflicting periods: 93
+8676,8678,2.9472E+14,Talwara_1,Haryana,conflicting_duplicate_measurement,"conflicting periods: 95,96"
+8677,8679,2.9472E+14,Talwara_1,Haryana,conflicting_duplicate_measurement,"conflicting periods: 95,96"
+11623,11625,2.735E+14,Ramgarh1,Rajasthan,conflicting_duplicate_measurement,"conflicting periods: 54,55,56,58,61,62,63,65,66,68,69,70,71,72,73"
+11624,11626,2.735E+14,Ramgarh1,Rajasthan,conflicting_duplicate_measurement,"conflicting periods: 54,55,56,58,61,62,63,65,66,68,69,70,71,72,73"
+11838,11840,2.4493E+14,Sata1,Rajasthan,conflicting_duplicate_measurement,conflicting periods: 53
+11839,11841,2.4493E+14,Sata1,Rajasthan,conflicting_duplicate_measurement,conflicting periods: 53
+12825,12827,2.938E+14,Goluwala,Rajasthan,conflicting_duplicate_measurement,"conflicting periods: 66,67,71,72,77,78,79,80,82,83,87"
+12826,12828,2.938E+14,Goluwala,Rajasthan,conflicting_duplicate_measurement,"conflicting periods: 66,67,71,72,77,78,79,80,82,83,87"
+14083,14085,2.72045E+14,Kolia,Rajasthan,conflicting_duplicate_measurement,"conflicting periods: 51,53,54,72,73,74,76,78,79,80,82,83,84,86,87,88,89,90,91,94,95"
+14084,14086,2.72045E+14,Kolia,Rajasthan,conflicting_duplicate_measurement,"conflicting periods: 51,53,54,72,73,74,76,78,79,80,82,83,84,86,87,88,89,90,91,94,95"
+14093,14095,2.639E+14,Merta city,Rajasthan,conflicting_duplicate_measurement,conflicting periods: 54
+14094,14096,2.639E+14,Merta city,Rajasthan,conflicting_duplicate_measurement,conflicting periods: 54
+17379,17381,2.25732E+14,Raidih,Jharkhand,conflicting_duplicate_measurement,conflicting periods: 52
+17380,17382,2.25732E+14,Raidih,Jharkhand,conflicting_duplicate_measurement,conflicting periods: 52
+19288,19290,1.13345E+14,Kurinjipadi,Tamil nadu,conflicting_duplicate_measurement,"conflicting periods: 61,83"
+19289,19291,1.13345E+14,Kurinjipadi,Tamil nadu,conflicting_duplicate_measurement,"conflicting periods: 61,83"
+19298,19300,1.12932E+14,Maruthur2,Tamil nadu,conflicting_duplicate_measurement,"conflicting periods: 55,57,60,61,64,69,71,73,76,77,78,79,80,82,83,84"
+19299,19301,1.12932E+14,Maruthur2,Tamil nadu,conflicting_duplicate_measurement,"conflicting periods: 55,57,60,61,64,69,71,73,76,77,78,79,80,82,83,84"
+19300,19302,1.12932E+14,Maruthur2,Tamil nadu,conflicting_duplicate_measurement,"conflicting periods: 55,57,60,61,64,69,71,73,76,77,78,79,80,82,83,84"
+19335,19337,1.128E+14,Sethiatope2,Tamil nadu,conflicting_duplicate_measurement,conflicting periods: 55
+19336,19338,1.128E+14,Sethiatope2,Tamil nadu,conflicting_duplicate_measurement,conflicting periods: 55
+19524,19526,1.0442E+14,Dharapuram2,Tamil nadu,conflicting_duplicate_measurement,"conflicting periods: 80,82,83,84"
+19525,19527,1.0442E+14,Dharapuram2,Tamil nadu,conflicting_duplicate_measurement,"conflicting periods: 80,82,83,84"
+20120,20122,9.22001E+13,Ramanathapuram2,Tamil nadu,conflicting_duplicate_measurement,conflicting periods: 61
+20121,20123,9.22001E+13,Ramanathapuram2,Tamil nadu,conflicting_duplicate_measurement,conflicting periods: 61
+26111,26113,3.02618E+14,Jhajra_1,Uttarakhand,conflicting_duplicate_measurement,"conflicting periods: 92,93,94"
+26112,26114,3.02618E+14,Jhajra_1,Uttarakhand,conflicting_duplicate_measurement,"conflicting periods: 92,93,94"
+26144,26146,3.02235E+14,Tarla nagal,Uttarakhand,conflicting_duplicate_measurement,"conflicting periods: 92,93,94,95,96"
+26145,26147,3.02235E+14,Tarla nagal,Uttarakhand,conflicting_duplicate_measurement,"conflicting periods: 92,93,94,95,96"
+30829,30831,2.2532E+14,Mirzapur2,West bengal,conflicting_duplicate_measurement,"conflicting periods: 54,55,56,58,59,60,62,63,64"
+30830,30832,2.2532E+14,Mirzapur2,West bengal,conflicting_duplicate_measurement,"conflicting periods: 54,55,56,58,59,60,62,63,64"
+31252,31254,2.34634E+14,Salar2,West bengal,conflicting_duplicate_measurement,"conflicting periods: 55,56,60,62,63,64"
+31253,31255,2.34634E+14,Salar2,West bengal,conflicting_duplicate_measurement,"conflicting periods: 55,56,60,62,63,64"
+31508,31510,2.24024E+14,Jafarpur_1,West bengal,conflicting_duplicate_measurement,conflicting periods: 92
+31509,31511,2.24024E+14,Jafarpur_1,West bengal,conflicting_duplicate_measurement,conflicting periods: 92
