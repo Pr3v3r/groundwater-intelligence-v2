@@ -18,7 +18,7 @@
       "confusion_matrix [[tn, fp], [fn, tp]]"
     ]
   },
-  "note": "baselines are evaluated on identical populations per scope; AP / ROC-AUC / Brier are reported only where meaningful and hard predictions are never presented as calibrated probabilities",
+  "note": "baselines are evaluated on identical populations per scope ('baselines' = the common population) and additionally on the complete labeled population with documented origin-available fallbacks ('complete_population_evaluation'); AP / ROC-AUC / Brier are reported only where meaningful and hard predictions are never presented as calibrated probabilities",
   "part": "B2 development-only classification baselines",
   "scopes": {
     "fold_fold1|val": {
@@ -32,6 +32,11 @@
           "n_positive": 13463,
           "prevalence": 0.27040109261081763,
           "roc_auc": 0.5143879586470563,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.4443551788547671,
@@ -69,6 +74,11 @@
           "n_positive": 13463,
           "prevalence": 0.27040109261081763,
           "roc_auc": 0.43850703739530633,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -15.706250190734863,
+            5.267499923706055
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.5102733535519894,
@@ -106,6 +116,7 @@
           "prevalence": 0.27040109261081763,
           "ranking_metrics_note": "not defined for a constant hard class label",
           "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.7295989073891823,
@@ -143,6 +154,11 @@
           "n_positive": 13463,
           "prevalence": 0.27040109261081763,
           "roc_auc": 0.5197510335698377,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.635562071943602,
@@ -180,6 +196,11 @@
           "n_positive": 13463,
           "prevalence": 0.27040109261081763,
           "roc_auc": 0.6503365176673969,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -165.3616828918457,
+            41.011009216308594
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.7297395006929241,
@@ -217,6 +238,11 @@
           "n_positive": 13463,
           "prevalence": 0.27040109261081763,
           "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.2359551129885659,
+            0.2359551129885659
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.7295989073891823,
@@ -246,14 +272,300 @@
           }
         }
       },
+      "complete_population_evaluation": {
+        "historical_decline_frequency": {
+          "average_precision": 0.29437256688812186,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.2847717471413703,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 83245,
+          "n_fallback_score": 10734,
+          "n_native_score": 72511,
+          "n_positive": 23287,
+          "prevalence": 0.27974052495645385,
+          "roc_auc": 0.5164381882851699,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.48434140188599917,
+            "balanced_accuracy": 0.5121437846417486,
+            "confusion_matrix": [
+              [
+                26923,
+                33035
+              ],
+              [
+                9891,
+                13396
+              ]
+            ],
+            "f1": 0.3842910008892969,
+            "fn": 9891,
+            "fp": 33035,
+            "n": 83245,
+            "n_negative": 59958,
+            "n_positive": 23287,
+            "n_undefined_ratios": 0,
+            "precision": 0.2885141392604079,
+            "recall": 0.5752565809249796,
+            "tn": 26923,
+            "tp": 13396,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.2599722598216242,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 83245,
+          "n_fallback_score": 4627,
+          "n_native_score": 78618,
+          "n_positive": 23287,
+          "prevalence": 0.27974052495645385,
+          "roc_auc": 0.42860181483188303,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -27.52249813079834,
+            14.537500381469727
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.5114661541233708,
+            "balanced_accuracy": 0.46720446364530005,
+            "confusion_matrix": [
+              [
+                34037,
+                25921
+              ],
+              [
+                14747,
+                8540
+              ]
+            ],
+            "f1": 0.29576781879891945,
+            "fn": 14747,
+            "fp": 25921,
+            "n": 83245,
+            "n_negative": 59958,
+            "n_positive": 23287,
+            "n_undefined_ratios": 0,
+            "precision": 0.24781637213081453,
+            "recall": 0.36672821746038564,
+            "tn": 34037,
+            "tp": 8540,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 83245,
+          "n_fallback_score": 0,
+          "n_native_score": 83245,
+          "n_positive": 23287,
+          "prevalence": 0.27974052495645385,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7202594750435461,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                59958,
+                0
+              ],
+              [
+                23287,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 23287,
+            "fp": 0,
+            "n": 83245,
+            "n_negative": 59958,
+            "n_positive": 23287,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 59958,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.2902490068906149,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 83245,
+          "n_fallback_score": 33456,
+          "n_native_score": 49789,
+          "n_positive": 23287,
+          "prevalence": 0.27974052495645385,
+          "roc_auc": 0.5234589227847192,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6640158568082167,
+            "balanced_accuracy": 0.5082575974980772,
+            "confusion_matrix": [
+              [
+                51674,
+                8284
+              ],
+              [
+                19685,
+                3602
+              ]
+            ],
+            "f1": 0.2048161942398999,
+            "fn": 19685,
+            "fp": 8284,
+            "n": 83245,
+            "n_negative": 59958,
+            "n_positive": 23287,
+            "n_undefined_ratios": 0,
+            "precision": 0.30304559986538787,
+            "recall": 0.15467857602954438,
+            "tn": 51674,
+            "tp": 3602,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.4057650298861877,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 83245,
+          "n_fallback_score": 0,
+          "n_native_score": 83245,
+          "n_positive": 23287,
+          "prevalence": 0.27974052495645385,
+          "roc_auc": 0.6285396073468201,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -165.3616828918457,
+            99.08000564575195
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6891104570845096,
+            "balanced_accuracy": 0.6134657882567295,
+            "confusion_matrix": [
+              [
+                47078,
+                12880
+              ],
+              [
+                13000,
+                10287
+              ]
+            ],
+            "f1": 0.4428897403883411,
+            "fn": 13000,
+            "fp": 12880,
+            "n": 83245,
+            "n_negative": 59958,
+            "n_positive": 23287,
+            "n_undefined_ratios": 0,
+            "precision": 0.4440367764492597,
+            "recall": 0.4417486151071413,
+            "tn": 47078,
+            "tp": 10287,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.27974052495645385,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.20340292595473922,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 83245,
+          "n_fallback_score": 0,
+          "n_native_score": 83245,
+          "n_positive": 23287,
+          "prevalence": 0.27974052495645385,
+          "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.2359551129885659,
+            0.2359551129885659
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7202594750435461,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                59958,
+                0
+              ],
+              [
+                23287,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 23287,
+            "fp": 0,
+            "n": 83245,
+            "n_negative": 59958,
+            "n_positive": 23287,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 59958,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
       "label": "annual_decline_10m",
       "population": {
-        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status, a regression-derived score, a historical decline frequency and a Theil-Sen slope \u2014 identical rows for every baseline",
+        "exclusion_breakdown": {
+          "missing_annual_outcome": 0,
+          "missing_historical_decline_frequency": 0,
+          "missing_previous_same_season_status": 33456,
+          "missing_regression_derived_score": 0,
+          "missing_theil_sen_slope": 0
+        },
+        "exclusion_breakdown_note": "exclusive partition: each excluded row is counted under the first failing reason in EXCLUSION_REASONS order; the counts sum exactly to n_excluded",
+        "input_availability": {
+          "n_annual_outcome_observed": 83245,
+          "n_historical_decline_frequency": 72511,
+          "n_previous_same_season_status": 49789,
+          "n_regression_derived_score": 83245,
+          "n_theil_sen_slope": 78618,
+          "note": "unconditional availability of each input on the complete annual population (a row may miss several inputs at once; exclusion_breakdown is the exclusive partition)"
+        },
         "n_common_population": 49789,
         "n_examples_in_split": 83245,
         "n_excluded": 33456,
+        "n_labeled_complete_population": 83245,
         "n_wells": 12825
       },
+      "population_note": "n_examples_in_split = complete annual population of the split; n_labeled_complete_population = rows with an observed outcome (the complete_population_evaluation population); n_common_population = the identical rows used by every baseline in 'baselines'",
       "role": "development_evaluation",
       "threshold_m": 1.0,
       "train_prevalence": 0.2359551129885659,
@@ -270,6 +582,11 @@
           "n_positive": 18108,
           "prevalence": 0.2511895018657493,
           "roc_auc": 0.523251870313597,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.4110474552289531,
@@ -307,6 +624,11 @@
           "n_positive": 18108,
           "prevalence": 0.2511895018657493,
           "roc_auc": 0.42688295733340337,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -11.135000228881836,
+            5.012500166893005
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.41864916977624883,
@@ -344,6 +666,7 @@
           "prevalence": 0.2511895018657493,
           "ranking_metrics_note": "not defined for a constant hard class label",
           "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.7488104981342507,
@@ -381,6 +704,11 @@
           "n_positive": 18108,
           "prevalence": 0.2511895018657493,
           "roc_auc": 0.5338788412355955,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.6191097116064864,
@@ -418,6 +746,11 @@
           "n_positive": 18108,
           "prevalence": 0.2511895018657493,
           "roc_auc": 0.6454658303367644,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -148.77273559570312,
+            78.4627456665039
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.6945165004369599,
@@ -455,6 +788,11 @@
           "n_positive": 18108,
           "prevalence": 0.2511895018657493,
           "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.243611760762559,
+            0.243611760762559
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.7488104981342507,
@@ -484,14 +822,300 @@
           }
         }
       },
+      "complete_population_evaluation": {
+        "historical_decline_frequency": {
+          "average_precision": 0.26658257485840975,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.30909521234976345,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 96217,
+          "n_fallback_score": 5947,
+          "n_native_score": 90270,
+          "n_positive": 23958,
+          "prevalence": 0.2489996570252658,
+          "roc_auc": 0.5250258597725166,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.43644054584948605,
+            "balanced_accuracy": 0.5151029162504928,
+            "confusion_matrix": [
+              [
+                25898,
+                46361
+              ],
+              [
+                7863,
+                16095
+              ]
+            ],
+            "f1": 0.3725090841761752,
+            "fn": 7863,
+            "fp": 46361,
+            "n": 96217,
+            "n_negative": 72259,
+            "n_positive": 23958,
+            "n_undefined_ratios": 0,
+            "precision": 0.25770142180094785,
+            "recall": 0.6718006511394942,
+            "tn": 25898,
+            "tp": 16095,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.22494069335391467,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 96217,
+          "n_fallback_score": 1535,
+          "n_native_score": 94682,
+          "n_positive": 23958,
+          "prevalence": 0.2489996570252658,
+          "roc_auc": 0.4279592407084947,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -22.270000457763672,
+            12.076249599456787
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.42726337341634013,
+            "balanced_accuracy": 0.4416827420787921,
+            "confusion_matrix": [
+              [
+                29840,
+                42419
+              ],
+              [
+                12688,
+                11270
+              ]
+            ],
+            "f1": 0.29028809870310507,
+            "fn": 12688,
+            "fp": 42419,
+            "n": 96217,
+            "n_negative": 72259,
+            "n_positive": 23958,
+            "n_undefined_ratios": 0,
+            "precision": 0.20991264504833393,
+            "recall": 0.47040654478671007,
+            "tn": 29840,
+            "tp": 11270,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 96217,
+          "n_fallback_score": 0,
+          "n_native_score": 96217,
+          "n_positive": 23958,
+          "prevalence": 0.2489996570252658,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7510003429747342,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                72259,
+                0
+              ],
+              [
+                23958,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 23958,
+            "fp": 0,
+            "n": 96217,
+            "n_negative": 72259,
+            "n_positive": 23958,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 72259,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.26504380177492687,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 96217,
+          "n_fallback_score": 24128,
+          "n_native_score": 72089,
+          "n_positive": 23958,
+          "prevalence": 0.2489996570252658,
+          "roc_auc": 0.5302835557376185,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6538241682862695,
+            "balanced_accuracy": 0.5268998618389509,
+            "confusion_matrix": [
+              [
+                56343,
+                15916
+              ],
+              [
+                17392,
+                6566
+              ]
+            ],
+            "f1": 0.2827734711455641,
+            "fn": 17392,
+            "fp": 15916,
+            "n": 96217,
+            "n_negative": 72259,
+            "n_positive": 23958,
+            "n_undefined_ratios": 0,
+            "precision": 0.2920558669157548,
+            "recall": 0.2740629434844311,
+            "tn": 56343,
+            "tp": 6566,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.3872031619851242,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 96217,
+          "n_fallback_score": 0,
+          "n_native_score": 96217,
+          "n_positive": 23958,
+          "prevalence": 0.2489996570252658,
+          "roc_auc": 0.6378539931305929,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -148.77273559570312,
+            78.4627456665039
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6951786066911253,
+            "balanced_accuracy": 0.6131216861201425,
+            "confusion_matrix": [
+              [
+                56115,
+                16144
+              ],
+              [
+                13185,
+                10773
+              ]
+            ],
+            "f1": 0.4235085995085995,
+            "fn": 13185,
+            "fp": 16144,
+            "n": 96217,
+            "n_negative": 72259,
+            "n_positive": 23958,
+            "n_undefined_ratios": 0,
+            "precision": 0.4002303377047962,
+            "recall": 0.4496619083395943,
+            "tn": 56115,
+            "tp": 10773,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.2489996570252658,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.1870278572527035,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 96217,
+          "n_fallback_score": 0,
+          "n_native_score": 96217,
+          "n_positive": 23958,
+          "prevalence": 0.2489996570252658,
+          "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.243611760762559,
+            0.243611760762559
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7510003429747342,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                72259,
+                0
+              ],
+              [
+                23958,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 23958,
+            "fp": 0,
+            "n": 96217,
+            "n_negative": 72259,
+            "n_positive": 23958,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 72259,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
       "label": "annual_decline_10m",
       "population": {
-        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status, a regression-derived score, a historical decline frequency and a Theil-Sen slope \u2014 identical rows for every baseline",
+        "exclusion_breakdown": {
+          "missing_annual_outcome": 0,
+          "missing_historical_decline_frequency": 0,
+          "missing_previous_same_season_status": 24128,
+          "missing_regression_derived_score": 0,
+          "missing_theil_sen_slope": 0
+        },
+        "exclusion_breakdown_note": "exclusive partition: each excluded row is counted under the first failing reason in EXCLUSION_REASONS order; the counts sum exactly to n_excluded",
+        "input_availability": {
+          "n_annual_outcome_observed": 96217,
+          "n_historical_decline_frequency": 90270,
+          "n_previous_same_season_status": 72089,
+          "n_regression_derived_score": 96217,
+          "n_theil_sen_slope": 94682,
+          "note": "unconditional availability of each input on the complete annual population (a row may miss several inputs at once; exclusion_breakdown is the exclusive partition)"
+        },
         "n_common_population": 72089,
         "n_examples_in_split": 96217,
         "n_excluded": 24128,
+        "n_labeled_complete_population": 96217,
         "n_wells": 16692
       },
+      "population_note": "n_examples_in_split = complete annual population of the split; n_labeled_complete_population = rows with an observed outcome (the complete_population_evaluation population); n_common_population = the identical rows used by every baseline in 'baselines'",
       "role": "development_evaluation",
       "threshold_m": 1.0,
       "train_prevalence": 0.243611760762559,
@@ -508,6 +1132,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.5197303332890192,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.4049749155904851,
@@ -545,6 +1174,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.44310229194889544,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -6.823749780654907,
+            10.84500002861023
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.4585201152166034,
@@ -582,6 +1216,7 @@
           "prevalence": 0.20027468859088568,
           "ranking_metrics_note": "not defined for a constant hard class label",
           "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.7997253114091143,
@@ -619,6 +1254,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.5201462422048473,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.6672834442897202,
@@ -656,6 +1296,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.7028289578448728,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -104.67473566532135,
+            95.63630032539368
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.6873891230948248,
@@ -693,6 +1338,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.24687625957275292,
+            0.24687625957275292
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.7997253114091143,
@@ -722,14 +1372,300 @@
           }
         }
       },
+      "complete_population_evaluation": {
+        "historical_decline_frequency": {
+          "average_precision": 0.21649234771638387,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.29007106112860964,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 70309,
+          "n_fallback_score": 1642,
+          "n_native_score": 68667,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.5172238624135747,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.4143281798916213,
+            "balanced_accuracy": 0.5093475502447609,
+            "confusion_matrix": [
+              [
+                19675,
+                36486
+              ],
+              [
+                4692,
+                9456
+              ]
+            ],
+            "f1": 0.3147279081377933,
+            "fn": 4692,
+            "fp": 36486,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 0,
+            "precision": 0.20582473553611075,
+            "recall": 0.6683630195080577,
+            "tn": 19675,
+            "tp": 9456,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.19070687040047504,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 70309,
+          "n_fallback_score": 485,
+          "n_native_score": 69824,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.4360419921054043,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -9.287500381469727,
+            16.274999618530273
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.4645493464563569,
+            "balanced_accuracy": 0.45245557111977885,
+            "confusion_matrix": [
+              [
+                26547,
+                29614
+              ],
+              [
+                8033,
+                6115
+              ]
+            ],
+            "f1": 0.24520319987168435,
+            "fn": 8033,
+            "fp": 29614,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 0,
+            "precision": 0.1711494864115984,
+            "recall": 0.4322165677127509,
+            "tn": 26547,
+            "tp": 6115,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 70309,
+          "n_fallback_score": 0,
+          "n_native_score": 70309,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7987739834160634,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                56161,
+                0
+              ],
+              [
+                14148,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 14148,
+            "fp": 0,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 56161,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.20962772907019625,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 70309,
+          "n_fallback_score": 17886,
+          "n_native_score": 52423,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.5199122117292968,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7000241789813537,
+            "balanced_accuracy": 0.514432994216308,
+            "confusion_matrix": [
+              [
+                46334,
+                9827
+              ],
+              [
+                11264,
+                2884
+              ]
+            ],
+            "f1": 0.21475110763617408,
+            "fn": 11264,
+            "fp": 9827,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 0,
+            "precision": 0.2268900951931398,
+            "recall": 0.20384506644048628,
+            "tn": 46334,
+            "tp": 2884,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.3593404819678935,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 70309,
+          "n_fallback_score": 0,
+          "n_native_score": 70309,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.6917197060732393,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -142.07892990112305,
+            95.63630032539368
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6818046053848014,
+            "balanced_accuracy": 0.6530622803224807,
+            "confusion_matrix": [
+              [
+                39378,
+                16783
+              ],
+              [
+                5589,
+                8559
+              ]
+            ],
+            "f1": 0.43347682957710815,
+            "fn": 5589,
+            "fp": 16783,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 0,
+            "precision": 0.3377397206218925,
+            "recall": 0.6049618320610687,
+            "tn": 39378,
+            "tp": 8559,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.20122601658393663,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.1628180515186358,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 70309,
+          "n_fallback_score": 0,
+          "n_native_score": 70309,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.24687625957275292,
+            0.24687625957275292
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7987739834160634,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                56161,
+                0
+              ],
+              [
+                14148,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 14148,
+            "fp": 0,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 56161,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
       "label": "annual_decline_10m",
       "population": {
-        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status, a regression-derived score, a historical decline frequency and a Theil-Sen slope \u2014 identical rows for every baseline",
+        "exclusion_breakdown": {
+          "missing_annual_outcome": 0,
+          "missing_historical_decline_frequency": 0,
+          "missing_previous_same_season_status": 17886,
+          "missing_regression_derived_score": 0,
+          "missing_theil_sen_slope": 0
+        },
+        "exclusion_breakdown_note": "exclusive partition: each excluded row is counted under the first failing reason in EXCLUSION_REASONS order; the counts sum exactly to n_excluded",
+        "input_availability": {
+          "n_annual_outcome_observed": 70309,
+          "n_historical_decline_frequency": 68667,
+          "n_previous_same_season_status": 52423,
+          "n_regression_derived_score": 70309,
+          "n_theil_sen_slope": 69824,
+          "note": "unconditional availability of each input on the complete annual population (a row may miss several inputs at once; exclusion_breakdown is the exclusive partition)"
+        },
         "n_common_population": 52423,
         "n_examples_in_split": 70309,
         "n_excluded": 17886,
+        "n_labeled_complete_population": 70309,
         "n_wells": 16044
       },
+      "population_note": "n_examples_in_split = complete annual population of the split; n_labeled_complete_population = rows with an observed outcome (the complete_population_evaluation population); n_common_population = the identical rows used by every baseline in 'baselines'",
       "role": "development_evaluation",
       "threshold_m": 1.0,
       "train_prevalence": 0.24687625957275292,
@@ -746,6 +1682,11 @@
           "n_positive": 105744,
           "prevalence": 0.23899001496173683,
           "roc_auc": 0.511192557211321,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.4275983022270839,
@@ -783,6 +1724,11 @@
           "n_positive": 105744,
           "prevalence": 0.23899001496173683,
           "roc_auc": 0.4160084342920389,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -15.706250190734863,
+            10.378750085830688
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.459121913294249,
@@ -820,6 +1766,7 @@
           "prevalence": 0.23899001496173683,
           "ranking_metrics_note": "not defined for a constant hard class label",
           "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.7610099850382632,
@@ -857,6 +1804,11 @@
           "n_positive": 105744,
           "prevalence": 0.23899001496173683,
           "roc_auc": 0.5308337637697631,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.6562959078971754,
@@ -894,6 +1846,11 @@
           "n_positive": 105744,
           "prevalence": 0.23899001496173683,
           "roc_auc": 0.6216081159944367,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -165.3616828918457,
+            78.4627456665039
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.7079206801940053,
@@ -931,6 +1888,11 @@
           "n_positive": 105744,
           "prevalence": 0.23899001496173683,
           "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.24687625957275292,
+            0.24687625957275292
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.7610099850382632,
@@ -960,14 +1922,300 @@
           }
         }
       },
+      "complete_population_evaluation": {
+        "historical_decline_frequency": {
+          "average_precision": 0.2509252988028506,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.2882005389129292,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 679794,
+          "n_fallback_score": 141193,
+          "n_native_score": 538601,
+          "n_positive": 167825,
+          "prevalence": 0.24687625957275292,
+          "roc_auc": 0.49938289113642437,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.49267425131731085,
+            "balanced_accuracy": 0.5001581250076486,
+            "confusion_matrix": [
+              [
+                248497,
+                263472
+              ],
+              [
+                81405,
+                86420
+              ]
+            ],
+            "f1": 0.33385034681109566,
+            "fn": 81405,
+            "fp": 263472,
+            "n": 679794,
+            "n_negative": 511969,
+            "n_positive": 167825,
+            "n_undefined_ratios": 0,
+            "precision": 0.24699049992569136,
+            "recall": 0.51494115894533,
+            "tn": 248497,
+            "tp": 86420,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.2284527670349109,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 679794,
+          "n_fallback_score": 76150,
+          "n_native_score": 603644,
+          "n_positive": 167825,
+          "prevalence": 0.24687625957275292,
+          "roc_auc": 0.4312901757956384,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -43.75000047683716,
+            23.997499465942383
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.4861104981803311,
+            "balanced_accuracy": 0.4466668776700885,
+            "confusion_matrix": [
+              [
+                268569,
+                243400
+              ],
+              [
+                105939,
+                61886
+              ]
+            ],
+            "f1": 0.26161302527313884,
+            "fn": 105939,
+            "fp": 243400,
+            "n": 679794,
+            "n_negative": 511969,
+            "n_positive": 167825,
+            "n_undefined_ratios": 0,
+            "precision": 0.20271483133848262,
+            "recall": 0.36875316549977655,
+            "tn": 268569,
+            "tp": 61886,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 679794,
+          "n_fallback_score": 0,
+          "n_native_score": 679794,
+          "n_positive": 167825,
+          "prevalence": 0.24687625957275292,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7531237404272471,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                511969,
+                0
+              ],
+              [
+                167825,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 167825,
+            "fp": 0,
+            "n": 679794,
+            "n_negative": 511969,
+            "n_positive": 167825,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 511969,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.2620099099395051,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 679794,
+          "n_fallback_score": 237332,
+          "n_native_score": 442462,
+          "n_positive": 167825,
+          "prevalence": 0.24687625957275292,
+          "roc_auc": 0.5335645640823075,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6849677990685413,
+            "balanced_accuracy": 0.5162692535473589,
+            "confusion_matrix": [
+              [
+                434919,
+                77050
+              ],
+              [
+                137107,
+                30718
+              ]
+            ],
+            "f1": 0.22292293345621986,
+            "fn": 137107,
+            "fp": 77050,
+            "n": 679794,
+            "n_negative": 511969,
+            "n_positive": 167825,
+            "n_undefined_ratios": 0,
+            "precision": 0.2850382302724371,
+            "recall": 0.1830359004915835,
+            "tn": 434919,
+            "tp": 30718,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.33709701268609965,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 679794,
+          "n_fallback_score": 0,
+          "n_native_score": 679794,
+          "n_positive": 167825,
+          "prevalence": 0.24687625957275292,
+          "roc_auc": 0.5928533060129195,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -370.6400170326233,
+            201.20000457763672
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6883394087032249,
+            "balanced_accuracy": 0.5884810396484066,
+            "confusion_matrix": [
+              [
+                402271,
+                109698
+              ],
+              [
+                102167,
+                65658
+              ]
+            ],
+            "f1": 0.38264356126941756,
+            "fn": 102167,
+            "fp": 109698,
+            "n": 679794,
+            "n_negative": 511969,
+            "n_positive": 167825,
+            "n_undefined_ratios": 0,
+            "precision": 0.3744268801751865,
+            "recall": 0.3912289587367794,
+            "tn": 402271,
+            "tp": 65658,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.24687625957275292,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.1859283720321196,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 679794,
+          "n_fallback_score": 0,
+          "n_native_score": 679794,
+          "n_positive": 167825,
+          "prevalence": 0.24687625957275292,
+          "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.24687625957275292,
+            0.24687625957275292
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7531237404272471,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                511969,
+                0
+              ],
+              [
+                167825,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 167825,
+            "fp": 0,
+            "n": 679794,
+            "n_negative": 511969,
+            "n_positive": 167825,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 511969,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
       "label": "annual_decline_10m",
       "population": {
-        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status, a regression-derived score, a historical decline frequency and a Theil-Sen slope \u2014 identical rows for every baseline",
+        "exclusion_breakdown": {
+          "missing_annual_outcome": 0,
+          "missing_historical_decline_frequency": 0,
+          "missing_previous_same_season_status": 237332,
+          "missing_regression_derived_score": 0,
+          "missing_theil_sen_slope": 0
+        },
+        "exclusion_breakdown_note": "exclusive partition: each excluded row is counted under the first failing reason in EXCLUSION_REASONS order; the counts sum exactly to n_excluded",
+        "input_availability": {
+          "n_annual_outcome_observed": 679794,
+          "n_historical_decline_frequency": 538601,
+          "n_previous_same_season_status": 442462,
+          "n_regression_derived_score": 679794,
+          "n_theil_sen_slope": 603644,
+          "note": "unconditional availability of each input on the complete annual population (a row may miss several inputs at once; exclusion_breakdown is the exclusive partition)"
+        },
         "n_common_population": 442462,
         "n_examples_in_split": 679794,
         "n_excluded": 237332,
+        "n_labeled_complete_population": 679794,
         "n_wells": 21188
       },
+      "population_note": "n_examples_in_split = complete annual population of the split; n_labeled_complete_population = rows with an observed outcome (the complete_population_evaluation population); n_common_population = the identical rows used by every baseline in 'baselines'",
       "role": "in_sample_reference",
       "threshold_m": 1.0,
       "train_prevalence": 0.24687625957275292,
@@ -984,6 +2232,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.5197303332890192,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.4049749155904851,
@@ -1021,6 +2274,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.44310229194889544,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -6.823749780654907,
+            10.84500002861023
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.4585201152166034,
@@ -1058,6 +2316,7 @@
           "prevalence": 0.20027468859088568,
           "ranking_metrics_note": "not defined for a constant hard class label",
           "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.7997253114091143,
@@ -1095,6 +2354,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.5201462422048473,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.6672834442897202,
@@ -1132,6 +2396,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.7028289578448728,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -104.67473566532135,
+            95.63630032539368
+          ],
           "score_type": "hard score / indicator (NOT a probability)",
           "thresholded": {
             "accuracy": 0.6873891230948248,
@@ -1169,6 +2438,11 @@
           "n_positive": 10499,
           "prevalence": 0.20027468859088568,
           "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.24687625957275292,
+            0.24687625957275292
+          ],
           "score_type": "probability-like proportion",
           "thresholded": {
             "accuracy": 0.7997253114091143,
@@ -1198,14 +2472,300 @@
           }
         }
       },
+      "complete_population_evaluation": {
+        "historical_decline_frequency": {
+          "average_precision": 0.21649234771638387,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.29007106112860964,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 70309,
+          "n_fallback_score": 1642,
+          "n_native_score": 68667,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.5172238624135747,
+          "score_definition": "proportion of the well's aligned same-season annual changes ending at periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a genuine [0,1] proportion, NaN until min_annual_changes_for_frequency changes exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.4143281798916213,
+            "balanced_accuracy": 0.5093475502447609,
+            "confusion_matrix": [
+              [
+                19675,
+                36486
+              ],
+              [
+                4692,
+                9456
+              ]
+            ],
+            "f1": 0.3147279081377933,
+            "fn": 4692,
+            "fp": 36486,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 0,
+            "precision": 0.20582473553611075,
+            "recall": 0.6683630195080577,
+            "tn": 19675,
+            "tp": 9456,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.19070687040047504,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 70309,
+          "n_fallback_score": 485,
+          "n_native_score": 69824,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.4360419921054043,
+          "score_definition": "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the well's same-season depths over observations available at the origin (positive = deepening = decline)",
+          "score_range": [
+            -9.287500381469727,
+            16.274999618530273
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.4645493464563569,
+            "balanced_accuracy": 0.45245557111977885,
+            "confusion_matrix": [
+              [
+                26547,
+                29614
+              ],
+              [
+                8033,
+                6115
+              ]
+            ],
+            "f1": 0.24520319987168435,
+            "fn": 8033,
+            "fp": 29614,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 0,
+            "precision": 0.1711494864115984,
+            "recall": 0.4322165677127509,
+            "tn": 26547,
+            "tp": 6115,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 70309,
+          "n_fallback_score": 0,
+          "n_native_score": 70309,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_definition": "constant hard label = 1{train prevalence >= 0.5}; no continuous score exists, so average_precision / roc_auc are undefined",
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7987739834160634,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                56161,
+                0
+              ],
+              [
+                14148,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 14148,
+            "fp": 0,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 56161,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.20962772907019625,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "fallback_policy": "row without a native score -> ranking score = this scope's training prevalence, hard label = training majority class (both fit on this protocol's train split only, never on the evaluated split; uninformative by construction)",
+          "n": 70309,
+          "n_fallback_score": 17886,
+          "n_native_score": 52423,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.5199122117292968,
+          "score_definition": "hard indicator 1{prev_same_season_change >= threshold}, where prev_same_season_change = depth(origin-4) - depth(origin-8) (the most recent completed same-season annual change; positive = deepening = decline); native only where both origin-4 and origin-8 exist",
+          "score_range": [
+            0.0,
+            1.0
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7000241789813537,
+            "balanced_accuracy": 0.514432994216308,
+            "confusion_matrix": [
+              [
+                46334,
+                9827
+              ],
+              [
+                11264,
+                2884
+              ]
+            ],
+            "f1": 0.21475110763617408,
+            "fn": 11264,
+            "fp": 9827,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 0,
+            "precision": 0.2268900951931398,
+            "recall": 0.20384506644048628,
+            "tn": 46334,
+            "tp": 2884,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.3593404819678935,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 70309,
+          "n_fallback_score": 0,
+          "n_native_score": 70309,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.6917197060732393,
+          "score_definition": "CONTINUOUS score = pred_historical_trend - depth_current (float32 inputs, float64 subtraction): the historical-trend baseline's OLS depth~period prediction extrapolated to the target period (origin+4) from the well's origin-available observations, minus the current depth at the origin \u2014 i.e. the predicted annual change in metres. average_precision and roc_auc use this raw continuous value; the hard label thresholds it at the label threshold",
+          "score_range": [
+            -142.07892990112305,
+            95.63630032539368
+          ],
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6818046053848014,
+            "balanced_accuracy": 0.6530622803224807,
+            "confusion_matrix": [
+              [
+                39378,
+                16783
+              ],
+              [
+                5589,
+                8559
+              ]
+            ],
+            "f1": 0.43347682957710815,
+            "fn": 5589,
+            "fp": 16783,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 0,
+            "precision": 0.3377397206218925,
+            "recall": 0.6049618320610687,
+            "tn": 39378,
+            "tp": 8559,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.20122601658393663,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.1628180515186358,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "fallback_policy": "none needed \u2014 native score available for every labeled row of this split",
+          "n": 70309,
+          "n_fallback_score": 0,
+          "n_native_score": 70309,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663,
+          "roc_auc": 0.5,
+          "score_definition": "constant score = prevalence of the primary label in this protocol's TRAIN split (fit on train only, never on the evaluated split)",
+          "score_range": [
+            0.24687625957275292,
+            0.24687625957275292
+          ],
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7987739834160634,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                56161,
+                0
+              ],
+              [
+                14148,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 14148,
+            "fp": 0,
+            "n": 70309,
+            "n_negative": 56161,
+            "n_positive": 14148,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 56161,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
       "label": "annual_decline_10m",
       "population": {
-        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status, a regression-derived score, a historical decline frequency and a Theil-Sen slope \u2014 identical rows for every baseline",
+        "exclusion_breakdown": {
+          "missing_annual_outcome": 0,
+          "missing_historical_decline_frequency": 0,
+          "missing_previous_same_season_status": 17886,
+          "missing_regression_derived_score": 0,
+          "missing_theil_sen_slope": 0
+        },
+        "exclusion_breakdown_note": "exclusive partition: each excluded row is counted under the first failing reason in EXCLUSION_REASONS order; the counts sum exactly to n_excluded",
+        "input_availability": {
+          "n_annual_outcome_observed": 70309,
+          "n_historical_decline_frequency": 68667,
+          "n_previous_same_season_status": 52423,
+          "n_regression_derived_score": 70309,
+          "n_theil_sen_slope": 69824,
+          "note": "unconditional availability of each input on the complete annual population (a row may miss several inputs at once; exclusion_breakdown is the exclusive partition)"
+        },
         "n_common_population": 52423,
         "n_examples_in_split": 70309,
         "n_excluded": 17886,
+        "n_labeled_complete_population": 70309,
         "n_wells": 16044
       },
+      "population_note": "n_examples_in_split = complete annual population of the split; n_labeled_complete_population = rows with an observed outcome (the complete_population_evaluation population); n_common_population = the identical rows used by every baseline in 'baselines'",
       "role": "primary_development_evaluation",
       "threshold_m": 1.0,
       "train_prevalence": 0.24687625957275292,

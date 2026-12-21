@@ -97,9 +97,12 @@ development evaluation, and the three fold validation splits):
 Guarantees:
 
 * **Identical populations.** Within a scope every baseline is scored on the
-  exact same rows (rows with an observed outcome, a previous same-season
-  status and a regression-derived score); `n_common_population`,
-  `n_examples_in_split` and `n_excluded` are reported.
+  exact same rows — the common population: annual examples with an observed
+  outcome, a previous same-season status, a regression-derived score, a
+  historical decline frequency and a Theil–Sen slope (every input of every
+  baseline finite, so no fill or silent zero is needed). Per scope the output
+  reports `n_examples_in_split`, `n_labeled_complete_population`,
+  `n_common_population` and `n_excluded`.
 * **Origin-safe history.** Previous status, decline frequency and the
   Theil–Sen slope are computed only from observations at periods ≤ the
   forecast origin (`origin_history_features`), with per-well prefix
@@ -108,7 +111,8 @@ Guarantees:
   score are reported where meaningful; thresholded precision / recall / F1 /
   balanced accuracy / accuracy / confusion matrix are always reported.
   Brier is reported **only** for proportion-like scores (`train_prevalence`,
-  `historical_decline_frequency`) and never for hard indicators or slopes.
+  `historical_decline_frequency`) — the module constant
+  `PROBABILITY_LIKE_SCORES` — and never for hard indicators or slopes.
 * **No calibrated-probability claims.** Hard predictions and raw scores are
   explicitly typed `"hard score / indicator (NOT a probability)"`;
   `calibrated_probability_claims: false` is recorded in the output.
@@ -117,6 +121,103 @@ Guarantees:
 The metric implementations are pure NumPy (`gw2/metrics.py`) and are
 cross-checked against scikit-learn in
 `tests/test_risk_labels.py::test_classification_metrics_match_sklearn`.
+
+### Population accounting — the 70,309 → 52,423 gap (Q1)
+
+Every scope reports two evaluation views side by side:
+
+1. **`baselines` — the common population** (the identical-rows view above);
+2. **`complete_population_evaluation` — the complete labeled population**:
+   *every* annual example of the split with an observed outcome (for
+   `temporal|val`: all 70,309), so no row is silently dropped.
+
+The `population` block reconciles them:
+
+* `exclusion_breakdown` is an **exclusive partition** — each excluded row is
+  counted under the *first* failing reason in `EXCLUSION_REASONS` order
+  (`missing_annual_outcome` → `missing_previous_same_season_status` →
+  `missing_regression_derived_score` → `missing_historical_decline_frequency`
+  → `missing_theil_sen_slope`), and the counts sum **exactly** to `n_excluded`
+  (enforced by a test for every scope);
+* `input_availability` reports each input's *unconditional* availability on
+  the complete annual population (a row may miss several inputs at once).
+
+`temporal|val` accounting (the primary development evaluation):
+
+| quantity | value |
+|---|---|
+| annual (h4) examples in split | 70,309 |
+| complete labeled population | 70,309 (0 missing outcomes) |
+| common population | **52,423** |
+| excluded | **17,886** |
+| ↳ `missing_annual_outcome` | 0 |
+| ↳ `missing_previous_same_season_status` | **17,886** |
+| ↳ `missing_regression_derived_score` | 0 |
+| ↳ `missing_historical_decline_frequency` | 0 |
+| ↳ `missing_theil_sen_slope` | 0 |
+
+Input availability on those 70,309 rows: outcome 70,309 · previous
+same-season status 52,423 · regression-derived score 70,309 · decline
+frequency 68,667 · Theil–Sen slope 69,824.
+
+**The whole gap is one cause.** All 17,886 exclusions are rows where the
+previous same-season change `depth(origin−4) − depth(origin−8)` does not
+exist — the well has no observation at `origin−4` and/or `origin−8`
+(history-availability, not time-driven: the usable `origin_period` range is
+identical, 76–83, on both sides of the split). The regression-derived score,
+by contrast, exists for **all 70,309** rows because
+`pred_historical_trend` carries the documented fallback chain
+seasonal-median → persistence; decline frequency and Theil–Sen slope are
+missing *only* inside the already-excluded group (0 additional exclusions,
+verified in all 8 protocol×split scopes), so the common-population
+membership — and every number in the B2 table — is unchanged by the stricter
+definition.
+
+**Documented fallbacks (complete-population view).** A labeled row without a
+native score for a given baseline receives the scope's **training
+prevalence** as its ranking score and the **training majority class** as its
+hard label — both fit on that protocol's *train* split only, never on the
+evaluated split, hence origin-available and uninformative by construction.
+Each entry reports `n_native_score`, `n_fallback_score` (they sum to `n`) and
+the `fallback_policy` string (`COMPLETE_POPULATION_FALLBACK`), so the amount
+of uninformative data is always explicit rather than hidden.
+
+### Score definitions — what AP/ROC-AUC are computed from (Q2)
+
+Every baseline entry (both views) carries `score_definition` (module
+constant `SCORE_DEFINITIONS`) and `score_range`, so each ranking number is
+traceable to one explicit continuous quantity:
+
+| baseline | exact score behind AP / ROC-AUC |
+|---|---|
+| `train_prevalence` | constant = train-split prevalence (range `[p, p]`) |
+| `majority_class` | none — hard class only, AP/ROC undefined |
+| `previous_same_season_status` | hard indicator `1{prev_same_season_change ≥ thr}` (range `{0, 1}`) |
+| `historical_decline_frequency` | proportion in [0, 1] of the well's aligned same-season changes ending ≤ `origin−4` that are ≥ 0 |
+| `historical_trend_warning` | hard indicator `1{Theil–Sen slope > 0}` (range `{0, 1}`) |
+| `regression_derived_warning` | **continuous** `pred_historical_trend − depth_current` = predicted annual change in metres |
+
+For `regression_derived_warning` the two inputs are stored as **float32**
+(`pred_historical_trend` is the OLS depth~period extrapolation to the target
+period from origin-available observations, with the persistence fallback;
+`depth_current` is the origin depth) and are widened to float64 before the
+subtraction. This exact expression reproduces the stored score column
+**bit-for-bit on all 669,186 scored rows** across the five scopes when the
+artifacts are read with `float_precision="round_trip"`, and AP/ROC recomputed
+from that column match `classification_baselines.json` to the last bit
+(`0.36803758783580737` / `0.7028289578448728` on `temporal|val`). The
+float32 storage precision (~1e-5 m) is five orders of magnitude below the
+1.0 m decision threshold.
+
+Constant-score sanity checks (now tests):
+
+* `train_prevalence` AP equals the observed prevalence of the identical
+  population **exactly** (delta 0.0) in every scope and in both views, and
+  ROC-AUC is exactly 0.5 — a constant score carries no ranking information;
+* its Brier score equals the analytic closed form `p² − 2pπ + π`
+  (0.16233644411868742 vs 0.16233644411868745 computed independently);
+* Brier is present **iff** the score is probability-like
+  (`PROBABILITY_LIKE_SCORES`), in both the common and the complete view.
 
 ## 4. B3 — three-year same-season deterioration feasibility
 
@@ -169,4 +270,24 @@ missing-outcome handling, training-only audit (no `|test` scope), extreme
 and threshold-sensitivity accounting, identical baseline populations,
 metric completeness, Brier policy, feasibility recommendation logic,
 concept definitions, and the scikit-learn cross-check of AP / ROC-AUC /
-Brier.
+Brier. Plus the two verification questions:
+
+* `test_exclusion_breakdown_reconciles_for_every_scope` — the exclusive
+  breakdown sums exactly to `n_excluded`, the population ladder
+  `common ≤ labeled ≤ in-split` holds, and every baseline carries a
+  `score_definition`;
+* `test_complete_population_evaluation_with_documented_fallbacks` —
+  complete-population `n` equals `n_labeled_complete_population`,
+  `n_native + n_fallback = n`, the fallback policy string appears exactly
+  when a fallback is used, and Brier is present iff probability-like in
+  *both* views;
+* `test_constant_score_ap_equals_prevalence_and_brier_closed_form` —
+  constant score ⇒ AP == prevalence and ROC == 0.5 *exactly*, Brier == the
+  analytic `p² − 2pπ + π`;
+* `test_train_prevalence_baseline_is_constant_exactly_through_pipeline` —
+  the same identities hold through the real `classification_baselines`
+  code path in every scope and both views;
+* `test_regression_derived_warning_score_is_explicit_continuous_change` —
+  the score definition names `pred_historical_trend - depth_current`, the
+  score is genuinely continuous (finite non-empty `score_range`), and no
+  Brier is reported for it.

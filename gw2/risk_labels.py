@@ -45,6 +45,64 @@ from gw2.utils import log, write_csv_gz, write_json
 
 ANNUAL_HORIZON = 4
 
+# Scores that are genuine proportions in [0, 1] — the ONLY scores for which a
+# Brier score (a proper score for probability forecasts) is reported.
+PROBABILITY_LIKE_SCORES = ("train_prevalence", "historical_decline_frequency")
+
+# Exclusive reasons an annual example cannot join the identical common
+# population, evaluated in this exact order so the counts always reconcile
+# (the first four are "this input is missing", the last is the label itself).
+EXCLUSION_REASONS = ("missing_annual_outcome",
+                     "missing_previous_same_season_status",
+                     "missing_regression_derived_score",
+                     "missing_historical_decline_frequency",
+                     "missing_theil_sen_slope")
+
+# Exact definition of every baseline score, emitted into the JSON so each
+# AP / ROC-AUC number is traceable to one explicit continuous quantity.
+SCORE_DEFINITIONS: dict[str, str] = {
+    "train_prevalence": (
+        "constant score = prevalence of the primary label in this protocol's "
+        "TRAIN split (fit on train only, never on the evaluated split)"),
+    "majority_class": (
+        "constant hard label = 1{train prevalence >= 0.5}; no continuous score "
+        "exists, so average_precision / roc_auc are undefined"),
+    "previous_same_season_status": (
+        "hard indicator 1{prev_same_season_change >= threshold}, where "
+        "prev_same_season_change = depth(origin-4) - depth(origin-8) (the most "
+        "recent completed same-season annual change; positive = deepening = "
+        "decline); native only where both origin-4 and origin-8 exist"),
+    "historical_decline_frequency": (
+        "proportion of the well's aligned same-season annual changes ending at "
+        "periods <= origin-4 that are >= 0 (depth non-decreasing = decline); a "
+        "genuine [0,1] proportion, NaN until min_annual_changes_for_frequency "
+        "changes exist"),
+    "historical_trend_warning": (
+        "hard indicator 1{theil_sen_slope > 0}, the Theil-Sen slope of the "
+        "well's same-season depths over observations available at the origin "
+        "(positive = deepening = decline)"),
+    "regression_derived_warning": (
+        "CONTINUOUS score = pred_historical_trend - depth_current (float32 "
+        "inputs, float64 subtraction): the historical-trend baseline's OLS "
+        "depth~period prediction extrapolated to the target period (origin+4) "
+        "from the well's origin-available observations, minus the current "
+        "depth at the origin — i.e. the predicted annual change in metres. "
+        "average_precision and roc_auc use this raw continuous value; the "
+        "hard label thresholds it at the label threshold"),
+}
+
+# Documented fallback for the complete-population view: a labeled row without
+# a native score for a given baseline receives the scope's training prevalence
+# as its ranking score and the training majority class as its hard label. Both
+# are fit on this protocol's TRAIN split only (origin-available, never on the
+# evaluated split), so the fallback is uninformative by construction;
+# n_fallback_score reports exactly how many rows use it.
+COMPLETE_POPULATION_FALLBACK = (
+    "row without a native score -> ranking score = this scope's training "
+    "prevalence, hard label = training majority class (both fit on this "
+    "protocol's train split only, never on the evaluated split; "
+    "uninformative by construction)")
+
 
 # ---------------------------------------------------------------------------
 # helpers: per-well aligned same-season series (origin-available by construction)
@@ -492,22 +550,73 @@ def classification_baselines(cfg: Config, examples: pd.DataFrame,
             if len(train_change) else float("nan")
 
         m = rows.merge(hist, on="example_id", how="left", validate="one_to_one")
-        # identical population for every baseline: rows where the previous
-        # same-season status and the regression-derived score are computable
-        usable = (np.isfinite(m["prev_same_season_change"].to_numpy(np.float64))
-                  & np.isfinite(m["pred_historical_trend"].to_numpy(np.float64))
-                  & np.isfinite(m["annual_change_m"].to_numpy(np.float64)))
         n_scope = int(len(m))
+        key = f"{protocol}|{split}"
+
+        # ---- input availability + EXCLUSIVE exclusion accounting ------------
+        # The common population needs every input of every baseline finite, so
+        # the identical-rows guarantee holds without fills or silent zeros.
+        annual_change = m["annual_change_m"].to_numpy(np.float64)
+        prev_change = m["prev_same_season_change"].to_numpy(np.float64)
+        pred_trend = (m["pred_historical_trend"].to_numpy(np.float64)
+                      if "pred_historical_trend" in m
+                      else np.full(n_scope, np.nan))
+        pred_change = pred_trend - m["depth_current"].to_numpy(np.float64)
+        freq = m["historical_decline_frequency"].to_numpy(np.float64)
+        slope = m["theil_sen_slope"].to_numpy(np.float64)
+
+        has_outcome = np.isfinite(annual_change)
+        has_prev = has_outcome & np.isfinite(prev_change)
+        has_reg = has_prev & np.isfinite(pred_change)
+        has_freq = has_reg & np.isfinite(freq)
+        usable = has_freq & np.isfinite(slope)
+        exclusion_masks = {
+            "missing_annual_outcome": ~has_outcome,
+            "missing_previous_same_season_status":
+                has_outcome & ~np.isfinite(prev_change),
+            "missing_regression_derived_score":
+                has_prev & ~np.isfinite(pred_change),
+            "missing_historical_decline_frequency":
+                has_reg & ~np.isfinite(freq),
+            "missing_theil_sen_slope":
+                has_freq & ~np.isfinite(slope),
+        }
+        exclusion_breakdown = {r: int(exclusion_masks[r].sum())
+                              for r in EXCLUSION_REASONS}
         n_usable = int(usable.sum())
+        n_excluded = n_scope - n_usable
+        assert sum(exclusion_breakdown.values()) == n_excluded, (
+            f"{key}: exclusion breakdown {exclusion_breakdown} does not "
+            f"reconcile with n_excluded={n_excluded}")
+
+        # native (unfilled) availability of each baseline's score, per row
+        native_masks: dict[str, np.ndarray] = {
+            "train_prevalence": np.ones(n_scope, dtype=bool),
+            "majority_class": np.ones(n_scope, dtype=bool),
+            "previous_same_season_status": np.isfinite(prev_change),
+            "historical_decline_frequency": np.isfinite(freq),
+            "historical_trend_warning": np.isfinite(slope),
+            "regression_derived_warning": np.isfinite(pred_change),
+        }
+
         pop = m.loc[usable].reset_index(drop=True)
         if pop.empty:
             continue
-
         y = (pop["annual_change_m"].to_numpy(np.float64)
              >= cfg.risk.primary_threshold_m).astype(np.int64)
 
-        scores = _baseline_scores(cfg, pop, train_prevalence,
-                                  "pred_historical_trend")
+        # ---- complete population: every LABELED row of this split ----------
+        complete = has_outcome
+        n_complete = int(complete.sum())
+        y_complete = (annual_change[complete] >= cfg.risk.primary_threshold_m
+                      ).astype(np.int64)
+        rows_complete = m.loc[complete].reset_index(drop=True)
+        scores_full = _baseline_scores(cfg, rows_complete, train_prevalence,
+                                       "pred_historical_trend")
+        within = usable[complete]      # common rows as a mask over complete rows
+        scores = {name: (None if sc is None else sc[within], hd[within])
+                  for name, (sc, hd) in scores_full.items()}
+
         baseline_reports: dict[str, Any] = {}
         for name, (score, hard) in scores.items():
             hard = np.nan_to_num(hard, nan=0.0).astype(np.int64)
@@ -517,15 +626,17 @@ def classification_baselines(cfg: Config, examples: pd.DataFrame,
                 "prevalence": float(y.mean()) if len(y) else float("nan"),
                 "decision_rule": _decision_rule(name, cfg),
                 "score_type": ("probability-like proportion" if name in
-                               ("train_prevalence", "historical_decline_frequency")
+                               PROBABILITY_LIKE_SCORES
                                else "hard score / indicator (NOT a probability)"),
+                "score_definition": SCORE_DEFINITIONS[name],
                 "thresholded": binary_classification_metrics(y, hard),
             }
             if score is not None:
                 s = np.asarray(score, dtype=np.float64)
+                entry["score_range"] = [float(np.nanmin(s)), float(np.nanmax(s))]
                 entry["average_precision"] = average_precision(y, s)
                 entry["roc_auc"] = roc_auc(y, s)
-                if name in ("train_prevalence", "historical_decline_frequency"):
+                if name in PROBABILITY_LIKE_SCORES:
                     entry["brier_score"] = brier_score(y, s)
                     entry["brier_note"] = ("reported for proportion-like scores only; "
                                            "no calibration claim is made")
@@ -541,7 +652,59 @@ def classification_baselines(cfg: Config, examples: pd.DataFrame,
                                                  "class label")
             baseline_reports[name] = entry
 
-        key = f"{protocol}|{split}"
+        # ---- complete-population evaluation with documented fallbacks -------
+        complete_reports: dict[str, Any] = {}
+        majority_hard = float(train_prevalence >= 0.5)
+        for name, (score, hard) in scores_full.items():
+            nm = native_masks[name][complete]
+            n_native = int(nm.sum())
+            h = np.nan_to_num(np.asarray(hard, dtype=np.float64),
+                              nan=majority_hard)
+            hard_complete = np.where(nm, h, majority_hard).astype(np.int64)
+            entry: dict[str, Any] = {
+                "n": n_complete,
+                "n_positive": int(y_complete.sum()),
+                "prevalence": (float(y_complete.mean()) if n_complete
+                               else float("nan")),
+                "decision_rule": _decision_rule(name, cfg),
+                "score_type": ("probability-like proportion" if name in
+                               PROBABILITY_LIKE_SCORES
+                               else "hard score / indicator (NOT a probability)"),
+                "score_definition": SCORE_DEFINITIONS[name],
+                "n_native_score": n_native,
+                "n_fallback_score": n_complete - n_native,
+                "fallback_policy": (COMPLETE_POPULATION_FALLBACK
+                                    if n_complete > n_native else
+                                    "none needed — native score available for "
+                                    "every labeled row of this split"),
+                "thresholded": binary_classification_metrics(y_complete,
+                                                             hard_complete),
+            }
+            if score is not None:
+                s_full = np.asarray(score, dtype=np.float64)
+                s_complete = np.where(nm, s_full, train_prevalence
+                                      ).astype(np.float64)
+                entry["score_range"] = [float(s_complete.min()),
+                                        float(s_complete.max())]
+                entry["average_precision"] = average_precision(y_complete,
+                                                               s_complete)
+                entry["roc_auc"] = roc_auc(y_complete, s_complete)
+                if name in PROBABILITY_LIKE_SCORES:
+                    entry["brier_score"] = brier_score(y_complete, s_complete)
+                    entry["brier_note"] = ("reported for proportion-like scores "
+                                           "only; no calibration claim is made")
+                else:
+                    entry["brier_score"] = None
+                    entry["brier_note"] = ("not reported: the score is a hard "
+                                           "indicator/slope, not a probability")
+            else:
+                entry["average_precision"] = None
+                entry["roc_auc"] = None
+                entry["brier_score"] = None
+                entry["ranking_metrics_note"] = ("not defined for a constant hard "
+                                                 "class label")
+            complete_reports[name] = entry
+
         scopes[key] = {
             "role": role,
             "label": cfg.risk.primary_label,
@@ -550,15 +713,43 @@ def classification_baselines(cfg: Config, examples: pd.DataFrame,
             "train_prevalence": train_prevalence,
             "population": {
                 "definition": "annual (horizon-4) examples of this split with an "
-                              "observed outcome, a previous same-season status and "
-                              "a regression-derived score — identical rows for "
-                              "every baseline",
+                              "observed outcome, a previous same-season status, a "
+                              "regression-derived score, a historical decline "
+                              "frequency and a Theil-Sen slope — identical rows "
+                              "for every baseline",
                 "n_examples_in_split": n_scope,
+                "n_labeled_complete_population": n_complete,
                 "n_common_population": n_usable,
-                "n_excluded": n_scope - n_usable,
+                "n_excluded": n_excluded,
+                "exclusion_breakdown": exclusion_breakdown,
+                "exclusion_breakdown_note": (
+                    "exclusive partition: each excluded row is counted under the "
+                    "first failing reason in EXCLUSION_REASONS order; the counts "
+                    "sum exactly to n_excluded"),
+                "input_availability": {
+                    "n_annual_outcome_observed": int(has_outcome.sum()),
+                    "n_previous_same_season_status":
+                        int(np.isfinite(prev_change).sum()),
+                    "n_regression_derived_score":
+                        int(np.isfinite(pred_change).sum()),
+                    "n_historical_decline_frequency":
+                        int(np.isfinite(freq).sum()),
+                    "n_theil_sen_slope": int(np.isfinite(slope).sum()),
+                    "note": ("unconditional availability of each input on the "
+                             "complete annual population (a row may miss several "
+                             "inputs at once; exclusion_breakdown is the "
+                             "exclusive partition)"),
+                },
                 "n_wells": int(pop["canonical_well_id"].nunique()),
             },
+            "population_note": (
+                "n_examples_in_split = complete annual population of the split; "
+                "n_labeled_complete_population = rows with an observed outcome "
+                "(the complete_population_evaluation population); "
+                "n_common_population = the identical rows used by every baseline "
+                "in 'baselines'"),
             "baselines": baseline_reports,
+            "complete_population_evaluation": complete_reports,
         }
 
         keep = pop[["example_id", "canonical_well_id", "target_year", "target_season",
@@ -587,9 +778,12 @@ def classification_baselines(cfg: Config, examples: pd.DataFrame,
         "development_only": True,
         "test_splits_inspected": False,
         "calibrated_probability_claims": False,
-        "note": ("baselines are evaluated on identical populations per scope; "
-                 "AP / ROC-AUC / Brier are reported only where meaningful and "
-                 "hard predictions are never presented as calibrated probabilities"),
+        "note": ("baselines are evaluated on identical populations per scope "
+                 "('baselines' = the common population) and additionally on the "
+                 "complete labeled population with documented origin-available "
+                 "fallbacks ('complete_population_evaluation'); AP / ROC-AUC / "
+                 "Brier are reported only where meaningful and hard predictions "
+                 "are never presented as calibrated probabilities"),
         "metrics": {
             "ranking": ["average_precision", "roc_auc"],
             "probability": ["brier_score (proportion-like scores only)"],

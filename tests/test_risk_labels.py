@@ -188,6 +188,138 @@ def test_classification_baselines_report_all_required_metrics(
         assert not key.endswith("|test")
 
 
+def test_exclusion_breakdown_reconciles_for_every_scope(
+        cfg, obs, examples, split_result, tmp_path):
+    """Q1: every excluded row is attributed to exactly one reason, and the
+    exclusive breakdown sums exactly to n_excluded in every scope."""
+    from gw2.risk_labels import EXCLUSION_REASONS, classification_baselines
+
+    c = _risk_cfg(cfg, tmp_path)
+    pred = _predictions(cfg, obs, examples, split_result)
+    rep = classification_baselines(c, examples, split_result["manifests"], pred, obs)
+    assert rep["scopes"], "no scopes evaluated"
+    for key, scope in rep["scopes"].items():
+        pop = scope["population"]
+        bd = pop["exclusion_breakdown"]
+        assert set(bd) == set(EXCLUSION_REASONS), key
+        assert sum(bd.values()) == pop["n_excluded"], key
+        assert (pop["n_common_population"] + pop["n_excluded"]
+                == pop["n_examples_in_split"]), key
+        # population ladder: complete >= labeled >= common
+        assert (pop["n_common_population"]
+                <= pop["n_labeled_complete_population"]
+                <= pop["n_examples_in_split"]), key
+        avail = pop["input_availability"]
+        for col, n in avail.items():
+            if col.startswith("n_"):
+                assert 0 <= n <= pop["n_examples_in_split"], (key, col)
+        # each baseline must carry an explicit score definition
+        for name, e in scope["baselines"].items():
+            assert e["score_definition"], (key, name)
+
+
+def test_complete_population_evaluation_with_documented_fallbacks(
+        cfg, obs, examples, split_result, tmp_path):
+    """Q1: the complete-population view scores every labeled row, using the
+    documented train-only fallback exactly where a native score is missing."""
+    from gw2.risk_labels import (COMPLETE_POPULATION_FALLBACK,
+                                 PROBABILITY_LIKE_SCORES,
+                                 classification_baselines)
+
+    c = _risk_cfg(cfg, tmp_path)
+    pred = _predictions(cfg, obs, examples, split_result)
+    rep = classification_baselines(c, examples, split_result["manifests"], pred, obs)
+    for key, scope in rep["scopes"].items():
+        n_complete = scope["population"]["n_labeled_complete_population"]
+        complete = scope["complete_population_evaluation"]
+        assert set(complete) == set(scope["baselines"]), key
+        for name, e in complete.items():
+            assert e["n"] == n_complete, (key, name)
+            assert e["n_native_score"] + e["n_fallback_score"] == n_complete, \
+                (key, name)
+            t = e["thresholded"]
+            assert t["tp"] + t["fp"] + t["fn"] + t["tn"] == n_complete, (key, name)
+            assert e["score_definition"], (key, name)
+            if e["n_fallback_score"] > 0:
+                assert e["fallback_policy"] == COMPLETE_POPULATION_FALLBACK, \
+                    (key, name)
+            else:
+                assert e["fallback_policy"].startswith("none needed"), (key, name)
+            # Brier only where the score is a genuine proportion — in BOTH views
+            if name in PROBABILITY_LIKE_SCORES:
+                assert e["brier_score"] is not None, (key, name)
+                assert scope["baselines"][name]["brier_score"] is not None, name
+            else:
+                assert e["brier_score"] is None, (key, name)
+                assert scope["baselines"][name]["brier_score"] is None, name
+
+
+def test_constant_score_ap_equals_prevalence_and_brier_closed_form():
+    """Q2: for a CONSTANT score AP is exactly the observed prevalence, ROC-AUC
+    is exactly 0.5, and Brier equals the analytic p^2 - 2 p pi + pi."""
+    from gw2.metrics import average_precision, brier_score, roc_auc
+
+    rng = np.random.default_rng(7)
+    y = (rng.random(5000) < 0.37).astype(np.int64)
+    pi = float(y.mean())
+    const = np.full(len(y), pi, dtype=np.float64)
+    assert average_precision(y, const) == pi          # exact, not approximate
+    assert roc_auc(y, const) == 0.5                   # exact
+    p = 0.24687625957275292
+    assert brier_score(y, np.full(len(y), p)) == pytest.approx(
+        p * p - 2.0 * p * pi + pi, abs=1e-14)
+
+
+def test_train_prevalence_baseline_is_constant_exactly_through_pipeline(
+        cfg, obs, examples, split_result, tmp_path):
+    """Q2: through the real code path, the train-prevalence baseline's AP equals
+    the observed prevalence of the identical population exactly, ROC is 0.5, and
+    its Brier matches the analytic closed form — in both population views."""
+    from gw2.risk_labels import classification_baselines
+
+    c = _risk_cfg(cfg, tmp_path)
+    pred = _predictions(cfg, obs, examples, split_result)
+    rep = classification_baselines(c, examples, split_result["manifests"], pred, obs)
+    for key, scope in rep["scopes"].items():
+        e = scope["baselines"]["train_prevalence"]
+        pi = e["prevalence"]
+        assert e["average_precision"] == pi, key          # exact equality
+        assert e["roc_auc"] == 0.5, key
+        p = scope["train_prevalence"]
+        assert e["brier_score"] == pytest.approx(
+            p * p - 2.0 * p * pi + pi, abs=1e-14), key
+        # identical claim holds on the complete labeled population
+        ec = scope["complete_population_evaluation"]["train_prevalence"]
+        assert ec["average_precision"] == ec["prevalence"], key
+        assert ec["roc_auc"] == 0.5, key
+
+
+def test_regression_derived_warning_score_is_explicit_continuous_change(
+        cfg, obs, examples, split_result, tmp_path):
+    """Q2: the score behind regression_derived_warning AP/ROC is named
+    explicitly as the continuous predicted annual change (metres)."""
+    from gw2.risk_labels import classification_baselines
+
+    c = _risk_cfg(cfg, tmp_path)
+    pred = _predictions(cfg, obs, examples, split_result)
+    rep = classification_baselines(c, examples, split_result["manifests"], pred, obs)
+    for key, scope in rep["scopes"].items():
+        e = scope["baselines"]["regression_derived_warning"]
+        assert "pred_historical_trend - depth_current" in e["score_definition"]
+        assert "CONTINUOUS" in e["score_definition"]
+        # a genuine continuous score: AP/ROC defined and a finite non-empty range
+        assert e["average_precision"] is not None, key
+        assert e["roc_auc"] is not None, key
+        lo, hi = e["score_range"]
+        assert np.isfinite(lo) and np.isfinite(hi) and hi > lo, key
+        # not a probability -> no Brier score
+        assert e["brier_score"] is None
+        # complete-population view uses the same native score everywhere the
+        # score exists (its fallback chain makes it near-universal)
+        ec = scope["complete_population_evaluation"]["regression_derived_warning"]
+        assert ec["n_native_score"] >= e["n"], (key, ec["n_native_score"], e["n"])
+
+
 def test_classification_prediction_table_is_written(cfg, obs, examples, split_result):
     import pathlib
 

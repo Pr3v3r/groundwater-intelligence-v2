@@ -16,7 +16,7 @@ Restrictions honored in this phase:
 
 ```bash
 # test suite (hermetic synthetic fixtures)
-python -m pytest                       # 98 passed
+python -m pytest                       # 103 passed
 
 # corrected full development pipeline on the real data (never --final)
 python scripts/run_gw2.py \
@@ -25,18 +25,24 @@ python scripts/run_gw2.py \
   --stage preprocess --stage predict --stage evaluate --stage risk
 ```
 
-Last run (`outputs/run/run_metrics.json`, `outputs/run/gw25_run.log`):
+Latest run — the verification re-run that regenerated the Part-B evidence
+after the two Q1/Q2 additions (`outputs/run/run_metrics.json`,
+`outputs/run/gw25_run.log`):
 
 | | |
 |---|---|
-| wall time | **505.1 s** (8.4 min) |
-| peak RSS | **3,243.5 MB** |
+| wall time | **861.1 s** (14.4 min) |
+| peak RSS | **1,844.4 MB** (OS-reported peak; the original GW2.5 run reported 3,243.5 MB — this figure varies between runs on macOS) |
 | exit code | 0 |
-| stages | ingest 0.8 · identity 6.2 · transform 31.1 · qc 5.3 · features 68.3 · sensitivity 11.3 · splits 198.1 · preprocess 12.6 · predict 25.2 · evaluate 83.6 · risk 62.7 |
+| stages | ingest 1.3 · identity 12.9 · transform 53.3 · qc 8.8 · features 119.7 · sensitivity 19.2 · splits 338.8 · preprocess 19.4 · predict 41.6 · evaluate 140.4 · risk 105.8 |
 
-(GW2 baseline: 567 s / 1.51 GB. The increase comes from the sensitivity
-stage, per-protocol QC fitting, population reconciliation, the new
-fallback/common-support views and the Part-B label work.)
+(The original GW2.5 run was 505.1 s / 3,243.5 MB; stage times scale with
+machine load. Evidence check after this run: `risk_label_audit.json`,
+`sustained_deterioration_feasibility.json` and `risk_label_design.json` are
+**byte-identical** to the pre-change backup, all 7 manifest
+`membership_sha256` values are unchanged — `manifest_verification.json:
+ok: true, membership_unchanged: true` — and only
+`classification_baselines.json` changed, as intended.)
 
 ## 2. Audit corrections — what changed (details: `docs/GW2_HARDENING.md`)
 
@@ -188,7 +194,8 @@ validation score. `test_splits_inspected: false`.
 
 Identical populations per scope (`temporal|train` n = 442,462;
 `temporal|val` n = 52,423; plus the three fold validation splits). Metrics on
-`temporal|val`:
+`temporal|val` (common-population view — unchanged by the Q1/Q2 additions,
+verified bit-identical against the pre-change backup):
 
 | baseline | AP | ROC-AUC | Brier | F1 | balanced acc. |
 |---|---|---|---|---|---|
@@ -204,6 +211,75 @@ typed `"hard score / indicator (NOT a probability)"` and
 `calibrated_probability_claims: false` is recorded. No `|test` scope exists
 in the output. Metric code is pure NumPy and cross-checked against
 scikit-learn in the test suite.
+
+#### Q1 — population accounting: 70,309 → 52,423 fully explained
+
+Every scope now reports an **exclusive** `exclusion_breakdown` (first
+failing reason in `EXCLUSION_REASONS` order) that sums exactly to
+`n_excluded`, plus unconditional `input_availability` per input.
+`temporal|val` (details: `docs/risk_label_design.md`):
+
+| quantity | value |
+|---|---|
+| annual (h4) examples in split / complete labeled population | 70,309 / 70,309 (0 missing outcomes) |
+| common population | 52,423 |
+| excluded | 17,886 = **100 % `missing_previous_same_season_status`** |
+| ↳ all other reasons (outcome / regression score / frequency / slope) | 0 / 0 / 0 / 0 |
+| input availability | outcome 70,309 · prev status 52,423 · regression score 70,309 · decline frequency 68,667 · Theil–Sen slope 69,824 |
+
+So the entire gap is rows with no observation at `origin−4` and/or
+`origin−8` (the previous same-season change is undefined) — a
+history-availability effect, not a time effect (identical
+`origin_period` range 76–83 on both sides). The regression-derived score
+exists for **all 70,309** rows (persistence fallback chain), and
+frequency/slope are missing *only* inside the already-excluded group, so
+the stricter common-population definition changed **no membership** in any
+of the 8 protocol×split scopes.
+
+A second view, `complete_population_evaluation`, scores **every labeled
+row** with documented fallbacks (missing native score → scope training
+prevalence as ranking score, training majority class as hard label; both
+fit on that protocol's train split only). `temporal|val` (n = 70,309,
+prevalence 0.2012):
+
+| baseline | native | fallback | AP | ROC-AUC | Brier | F1 | bal. acc. |
+|---|---|---|---|---|---|---|---|
+| `train_prevalence` | 70,309 | 0 | 0.201 | 0.500 | 0.163 | 0.000 | 0.500 |
+| `majority_class` | 70,309 | 0 | — | — | — | 0.000 | 0.500 |
+| `previous_same_season_status` | 52,423 | 17,886 | 0.210 | 0.520 | — | 0.215 | 0.514 |
+| `historical_decline_frequency` | 68,667 | 1,642 | 0.216 | 0.517 | 0.290 | 0.315 | 0.509 |
+| `historical_trend_warning` | 69,824 | 485 | 0.191 | 0.436 | — | 0.245 | 0.452 |
+| `regression_derived_warning` | 70,309 | 0 | 0.359 | 0.692 | — | 0.433 | 0.653 |
+
+Every entry reports `n_native_score`, `n_fallback_score` (summing to `n`)
+and the fallback policy string, so the uninformative share is explicit.
+
+#### Q2 — the exact continuous score behind AP/ROC-AUC
+
+Every baseline entry now carries `score_definition` + `score_range`. The
+score behind `regression_derived_warning` is
+
+```
+score = pred_historical_trend − depth_current     (metres; positive = predicted decline)
+```
+
+the historical-trend baseline's OLS depth~period prediction extrapolated to
+`origin+4` from origin-available observations (seasonal-median →
+persistence fallback chain) minus the origin depth. Both inputs are
+**float32** in the pipeline, widened to float64 before subtraction; this
+expression reproduces the stored score column **bit-for-bit on all 669,186
+scored rows** across the five scopes (artifacts read with
+`float_precision="round_trip"`), and AP/ROC recomputed from that column
+match the JSON to the last bit (`0.36803758783580737` / `0.7028289578448728`,
+`temporal|val` common population). Float32 storage precision (~1e-5 m) is
+five orders of magnitude below the 1.0 m threshold.
+
+Constant-score identities, verified on the real output for **all five
+scopes in both views**: `train_prevalence` AP == observed prevalence
+**exactly** (delta 0.0; e.g. 0.20027468859088568 on the common population),
+ROC-AUC exactly 0.5, and Brier == the analytic `p² − 2pπ + π`
+(0.16233644411868742 vs 0.16233644411868745). Brier appears **iff** the
+score is probability-like (`PROBABILITY_LIKE_SCORES`), in both views.
 
 ### B3 — three-year same-season deterioration feasibility
 
@@ -224,13 +300,13 @@ deterioration / storage depletion / extraction-based CGWB categories, with
 
 ## 5. Tests
 
-**98 passed** (6 s) — `python -m pytest`.
+**103 passed** (~7 s) — `python -m pytest`.
 
 | suite | tests |
 |---|---|
 | original GW2 suites | 62 |
 | `tests/test_hardening.py` (A1–A7) | 24 |
-| `tests/test_risk_labels.py` (Part B + metric cross-check) | 12 |
+| `tests/test_risk_labels.py` (Part B + metric cross-check + Q1/Q2 verification) | 17 |
 
 New coverage includes: fold-median and fold-preprocessing perturbation
 invariance, scope-mask exclusivity, per-scope QC fit invariance under
@@ -239,7 +315,14 @@ reference verification, lock tamper refusal, membership-vs-original
 comparison, quarantine-sensitivity accounting, warning-free R², reconciliation
 sums, source-row accounting, label sign/monotonicity, unknown-not-negative
 outcomes, training-only audit, identical baseline populations, feasibility
-logic, and AP/ROC-AUC/Brier vs scikit-learn.
+logic, and AP/ROC-AUC/Brier vs scikit-learn. Plus the two final
+verification questions: exclusive exclusion-breakdown reconciliation for
+every scope, complete-population evaluation with documented fallbacks,
+constant-score AP == prevalence / ROC == 0.5 exactly and Brier == the
+analytic `p² − 2pπ + π` (both at the metric level and through the real
+`classification_baselines` code path), and the explicit continuous
+`pred_historical_trend − depth_current` score definition behind
+`regression_derived_warning`.
 
 ## 6. Limitations
 
@@ -259,7 +342,11 @@ logic, and AP/ROC-AUC/Brier vs scikit-learn.
    and are reported rather than imputed.
 5. **B2 baselines are deliberately weak, non-learned rules** on a common
    population; AP/ROC-AUC near 0.5 for most of them is the honest floor a
-   later model must beat, not a claim of predictability.
+   later model must beat, not a claim of predictability. The
+   complete-population view makes the trade-off explicit: covering every
+   labeled row costs uninformative fallback rows (e.g. 17,886 of 70,309 on
+   `temporal|val` for `previous_same_season_status`), which is why the
+   identical-common-population view remains the primary comparison.
 6. **B3 is feasibility only** — the 3-year target is defined and counted,
    never trained or evaluated.
 7. **A5 is structural accounting**: the cell-level quarantine variant is a

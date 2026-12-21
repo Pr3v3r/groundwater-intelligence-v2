@@ -200,4 +200,4 @@ its cost.
 
 `tests/test_hardening.py` (24 tests) covers A1–A7 hermetically on the
 synthetic fixtures — no real data is required. Together with
-`tests/test_risk_labels.py` (12 tests) the suite is 98 tests, all passing.
+`tests/test_risk_labels.py` (17 tests) the suite is 103 tests, all passing.

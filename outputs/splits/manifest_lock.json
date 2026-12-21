@@ -50,9 +50,9 @@
       "frozen_before_model_development": true,
       "membership_sha256": "eada908cb90ff358efbc012e0f085c0ff13eea330fd8142b372322502b5acd82",
       "path": "outputs/splits/manifest_fold_fold1.csv.gz",
-      "previous_sha256": "cd47956df159926a5d2cb8b745fba3f933c16bb5fb81c4780751ab23dd348252",
+      "previous_sha256": "dfeb1ad4925977aa924054224519f5c0d8fe89669a1f0684ad5f91689293cdb3",
       "rows": 1472820,
-      "sha256": "dfeb1ad4925977aa924054224519f5c0d8fe89669a1f0684ad5f91689293cdb3"
+      "sha256": "1c7b5c841f395b6e280ca7423bb3998df1ad1b59c942bcb9f7a9facf2a5f5948"
     },
     "fold_fold2": {
       "annotation_columns": [
@@ -62,9 +62,9 @@
       "frozen_before_model_development": true,
       "membership_sha256": "1ba205bba149d974444ccdbad3952c104c901af887b006b3737f1fc3befe6735",
       "path": "outputs/splits/manifest_fold_fold2.csv.gz",
-      "previous_sha256": "af2485b3df6afbdc4d6795e4d1c049a5ace5d3f977ee2a3c4ea0946422c9773c",
+      "previous_sha256": "1969c8221c19c595f5a96ec919f9eb0effc8d9d75f01fae58b6c162194234d14",
       "rows": 1937632,
-      "sha256": "1969c8221c19c595f5a96ec919f9eb0effc8d9d75f01fae58b6c162194234d14"
+      "sha256": "85a411b93f6557f1c9e506f2f96ca66245475efceefddcb11863377fbd0e4618"
     },
     "fold_fold3": {
       "annotation_columns": [
@@ -74,9 +74,9 @@
       "frozen_before_model_development": true,
       "membership_sha256": "6576c01bb4a2d86c4a37e690c24c5bf32e8f55fa36d3bbf59b6b6cc9f5a14748",
       "path": "outputs/splits/manifest_fold_fold3.csv.gz",
-      "previous_sha256": "2863a5578e811ca7753076272edf7e721869b3fc81660faf41a60b905100ec5f",
+      "previous_sha256": "f059553910cf45886cba2fb8243c00952603d69d1ce290d2abfecd66855532f5",
       "rows": 2257814,
-      "sha256": "f059553910cf45886cba2fb8243c00952603d69d1ce290d2abfecd66855532f5"
+      "sha256": "6c3433c896b7b8884662b2d97340b8448919728aa9dcce084f51542f18442e94"
     },
     "spatial": {
       "annotation_columns": [
@@ -86,9 +86,9 @@
       "frozen_before_model_development": true,
       "membership_sha256": "91028143ca7c1d7ba45a12f29eb966f71e2e99d14667f2137d64df6692a95fa3",
       "path": "outputs/splits/manifest_spatial.csv.gz",
-      "previous_sha256": "d54619828efda22243c329b041ce520fa02686298877c1e5247772d84f831080",
+      "previous_sha256": "a71fc8023aa420880c7c0a8ee4d34d3a1c2b9a5c62bf84b530a55a11dbfedcb0",
       "rows": 1490274,
-      "sha256": "a71fc8023aa420880c7c0a8ee4d34d3a1c2b9a5c62bf84b530a55a11dbfedcb0"
+      "sha256": "64ecc52b00f33afdad93ba72e4fa408f188fa9935d9b7ce0bb5e075a67eea484"
     },
     "spatial_block": {
       "annotation_columns": [
@@ -98,9 +98,9 @@
       "frozen_before_model_development": true,
       "membership_sha256": "145f401c4eeae7236e9c7b1448685e8d7acf2f27fa31aed465247a4ee7039c49",
       "path": "outputs/splits/manifest_spatial_block.csv.gz",
-      "previous_sha256": "2e61bb84284519f21922bb7a7fb3e2b642be43532ecdd0dddaf044930e7051c8",
+      "previous_sha256": "594aa9c35442631f0cb3ab59c901802f40883c423f9efe325c7a50cafad1587a",
       "rows": 1662193,
-      "sha256": "594aa9c35442631f0cb3ab59c901802f40883c423f9efe325c7a50cafad1587a"
+      "sha256": "4cec362f334566d7653a6b41cdae3d118146429d11adbfd3efb3eb121368e484"
     },
     "spatiotemporal": {
       "annotation_columns": [
@@ -110,9 +110,9 @@
       "frozen_before_model_development": true,
       "membership_sha256": "de3190271366c7f79d33257a71ab6a32d1e9d53ba11c86f3b6cda6d6328fba9d",
       "path": "outputs/splits/manifest_spatiotemporal.csv.gz",
-      "previous_sha256": "de848c7cd588dfd9bc4a56dfd9384fb47c6882fc24edfc034501683d0de757fa",
+      "previous_sha256": "b0d78987167fb48efa161a2324fcde727250f6967817c4e6deaa5d282d67d2c7",
       "rows": 1478181,
-      "sha256": "b0d78987167fb48efa161a2324fcde727250f6967817c4e6deaa5d282d67d2c7"
+      "sha256": "7d7e2f332ee864804003bfe1e75c4f464f99a6fbd7353c6eb1ab866074f0001f"
     },
     "temporal": {
       "annotation_columns": [
@@ -122,9 +122,9 @@
       "frozen_before_model_development": true,
       "membership_sha256": "d009b57af09e92e6793632cdc0c227300178f32a9dade3380f91923168e8a9c3",
       "path": "outputs/splits/manifest_temporal.csv.gz",
-      "previous_sha256": "5040def85c64a0dd7f7d2608770af9ef4382a63afc0b475b53a54324e1fe7262",
+      "previous_sha256": "f6057b6fdf492748f4b42257675cbe2e92b75478a7870471198cbcf10ca85933",
       "rows": 2413922,
-      "sha256": "f6057b6fdf492748f4b42257675cbe2e92b75478a7870471198cbcf10ca85933"
+      "sha256": "88fa3f8eb6f1a0643115c20e5077f2ec0f87d15f4a7dbc5996610978b596d137"
     }
   },
   "membership_definition": "SHA-256 over the normalised immutable membership columns ['example_id', 'protocol', 'split', 'horizon', 'canonical_well_id', 'leakage_group', 'origin_period', 'origin_year', 'origin_season', 'target_period', 'target_year', 'target_season', 'state', 'agency', 'blind'] sorted by example_id; QC annotations (has_history, qc_clean_example) are excluded \u2014 they are mutable labels, not population",
@@ -133,13 +133,13 @@
     "n_manifests_preserved": 7,
     "preserved_at": "outputs/splits/manifest_lock_v2.json",
     "sha256_by_manifest": {
-      "fold_fold1": "cd47956df159926a5d2cb8b745fba3f933c16bb5fb81c4780751ab23dd348252",
-      "fold_fold2": "af2485b3df6afbdc4d6795e4d1c049a5ace5d3f977ee2a3c4ea0946422c9773c",
-      "fold_fold3": "2863a5578e811ca7753076272edf7e721869b3fc81660faf41a60b905100ec5f",
-      "spatial": "d54619828efda22243c329b041ce520fa02686298877c1e5247772d84f831080",
-      "spatial_block": "2e61bb84284519f21922bb7a7fb3e2b642be43532ecdd0dddaf044930e7051c8",
-      "spatiotemporal": "de848c7cd588dfd9bc4a56dfd9384fb47c6882fc24edfc034501683d0de757fa",
-      "temporal": "5040def85c64a0dd7f7d2608770af9ef4382a63afc0b475b53a54324e1fe7262"
+      "fold_fold1": "dfeb1ad4925977aa924054224519f5c0d8fe89669a1f0684ad5f91689293cdb3",
+      "fold_fold2": "1969c8221c19c595f5a96ec919f9eb0effc8d9d75f01fae58b6c162194234d14",
+      "fold_fold3": "f059553910cf45886cba2fb8243c00952603d69d1ce290d2abfecd66855532f5",
+      "spatial": "a71fc8023aa420880c7c0a8ee4d34d3a1c2b9a5c62bf84b530a55a11dbfedcb0",
+      "spatial_block": "594aa9c35442631f0cb3ab59c901802f40883c423f9efe325c7a50cafad1587a",
+      "spatiotemporal": "b0d78987167fb48efa161a2324fcde727250f6967817c4e6deaa5d282d67d2c7",
+      "temporal": "f6057b6fdf492748f4b42257675cbe2e92b75478a7870471198cbcf10ca85933"
     },
     "version": 2
   },

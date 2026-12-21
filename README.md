@@ -58,7 +58,7 @@ python scripts/run_gw2.py \
   --stage features --stage sensitivity --stage splits \
   --stage preprocess --stage predict --stage evaluate --stage risk
 
-# 2. Test suite (hermetic synthetic data; no real data needed; 98 tests, ~7 s)
+# 2. Test suite (hermetic synthetic data; no real data needed; 103 tests, ~7 s)
 python -m pytest
 
 # 3. FINAL locked test evaluation — single-shot, refuses re-runs.
