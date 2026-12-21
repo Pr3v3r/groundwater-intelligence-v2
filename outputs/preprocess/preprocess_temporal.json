@@ -73,6 +73,7 @@
     }
   },
   "fit_on": "training split examples only",
+  "fit_scope": "temporal",
   "n_train_examples": 2029316,
   "numeric": {
     "chg_prev_season": {

@@ -133,6 +133,11 @@ class SplitConfig:
     #       measure pure spatial transfer; this is documented as a limitation
     #       for GW3 model selection.
     strict_test_embargo_protocols: tuple[str, ...] = ("temporal", "spatiotemporal")
+    # GW2.5 A4: refuse (default) any change to the frozen example membership.
+    # An intentional population revision must be opted into explicitly AND is
+    # still recorded as a versioned replacement (previous lock + manifests
+    # preserved) before any model training.
+    allow_membership_change: bool = False
 
 
 @dataclass
@@ -152,6 +157,37 @@ class BaselineConfig:
 
 
 @dataclass
+class RiskLabelConfig:
+    """GW2.5 Part B — experimental groundwater *decline-event* labels.
+
+    These are physical decline-event thresholds defined for this project.
+    They are **not** official CGWB resource/extraction classifications and
+    must never be reported as such.
+    """
+    # label name -> threshold in metres of same-season (four-season) annual
+    # depth change; positive change = increasing depth = water-level decline
+    label_thresholds_m: tuple[tuple[str, float], ...] = (
+        ("annual_decline_05m", 0.5),
+        ("annual_decline_10m", 1.0),
+        ("annual_decline_20m", 2.0),
+    )
+    primary_label: str = "annual_decline_10m"
+    primary_threshold_m: float = 1.0
+    # historical decline frequency: minimum aligned same-season annual changes
+    # required before the frequency is used (otherwise train prevalence)
+    min_annual_changes_for_frequency: int = 1
+    # Theil-Sen trend warning: minimum same-season observations at the origin
+    min_points_for_trend: int = 2
+    # B3 secondary target: three-year same-season deterioration
+    sustained_window_seasons: int = 12          # 3 years x 4 seasons
+    sustained_cumulative_threshold_m: float = 1.0
+    disclaimer: str = (
+        "Experimental physical decline-event thresholds for this project; "
+        "NOT official CGWB classifications."
+    )
+
+
+@dataclass
 class FeatureConfig:
     # Trailing window measured in seasonal periods for the rolling features.
     trailing_window: int = 4
@@ -167,6 +203,7 @@ class Config:
     baselines: BaselineConfig = field(default_factory=BaselineConfig)
     features: FeatureConfig = field(default_factory=FeatureConfig)
     subgroups: SubgroupConfig = field(default_factory=SubgroupConfig)
+    risk: RiskLabelConfig = field(default_factory=RiskLabelConfig)
 
     # ------------------------------------------------------------------ util
     @property

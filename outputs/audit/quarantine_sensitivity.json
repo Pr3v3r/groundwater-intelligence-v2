@@ -1,0 +1,103 @@
+{
+  "cell_level_variant": {
+    "gained_targets_by_window": {
+      "h1": {
+        "test_window": 59,
+        "train_window": 377,
+        "val_window": 32
+      },
+      "h2": {
+        "test_window": 56,
+        "train_window": 361,
+        "val_window": 33
+      },
+      "h4": {
+        "test_window": 47,
+        "train_window": 331,
+        "val_window": 33
+      }
+    },
+    "n_gained_targets_by_horizon": {
+      "h1": 468,
+      "h2": 450,
+      "h4": 411
+    },
+    "n_primary_targets_by_horizon": {
+      "h1": 855082,
+      "h2": 861610,
+      "h4": 885158
+    },
+    "n_variant_observations": 1125127,
+    "n_variant_targets_by_horizon": {
+      "h1": 855550,
+      "h2": 862060,
+      "h4": 885569
+    },
+    "n_variant_wells": 32048,
+    "primary_population_changed": false,
+    "retrained_or_recomputed": false,
+    "variant": "cell-level conflict quarantine: only the genuinely conflicting (well, period) cells are removed; every other cell of a quarantined row is retained"
+  },
+  "limitations": [
+    "The cell-level variant is a structural upper bound on recoverable development data; it is never used to train, tune or evaluate any model.",
+    "Wells that were fully quarantined under the whole-row rule re-enter the variant without registry metadata (state, agency, well depth, leakage group), so a leakage-safe spatial split over the variant would need an identity re-resolution that is deliberately not done here.",
+    "Conflicting cells are excluded from the variant entirely (not adjudicated): no source record is trusted over another, so no measurement is fabricated or averaged.",
+    "Only counts and window placement are compared. No metric, manifest or evaluation population is altered, and no conclusion about forecast accuracy is drawn from the variant.",
+    "Retrospective: the quarantine decision uses the full source file; the accounting therefore describes the whole dataset, not an origin-available rule."
+  ],
+  "primary_population_unchanged": true,
+  "purpose": "GW2.5 A5: quantify the retrospective whole-row quarantine effect and investigate cell-level conflict quarantine as a sensitivity only",
+  "stage": "sensitivity",
+  "whole_row_quarantine_accounting": {
+    "collateral_cells_by_year": {
+      "2000": 32,
+      "2001": 30,
+      "2002": 31,
+      "2003": 20,
+      "2004": 6,
+      "2005": 21,
+      "2006": 23,
+      "2007": 23,
+      "2008": 20,
+      "2009": 22,
+      "2010": 23,
+      "2011": 23,
+      "2012": 17,
+      "2013": 29,
+      "2014": 31,
+      "2015": 32,
+      "2016": 24,
+      "2017": 32,
+      "2018": 25,
+      "2019": 24,
+      "2020": 10,
+      "2021": 17,
+      "2022": 24,
+      "2023": 33,
+      "2024": 20
+    },
+    "collateral_share_of_quarantined_cells": 0.7437185929648241,
+    "conflicting_well_periods": 101,
+    "n_collateral_cells_removed_by_whole_row_rule": 592,
+    "n_genuinely_conflicting_cells_in_quarantined_rows": 204,
+    "n_kept_rows": 32258,
+    "n_quarantined_rows": 37,
+    "n_raw_source_rows": 32299,
+    "n_seasonal_cells_in_kept_rows": 1124541,
+    "n_seasonal_cells_in_quarantined_rows": 796,
+    "n_wells_fully_quarantined": 18,
+    "n_wells_partially_quarantined": 0,
+    "n_wells_touching_quarantine": 18,
+    "note": "Structural accounting only: whole-row quarantine is retained as the primary rule because a conflicting pair means the two source records disagree about the well's history, so the record as a whole is untrustworthy for that period. The collateral loss is quantified here and bounded by the cell-level variant below.",
+    "quarantined_rows_by_state": {
+      "Haryana": 2,
+      "Jharkhand": 2,
+      "Rajasthan": 10,
+      "Tamil nadu": 11,
+      "Telangana": 2,
+      "Uttarakhand": 4,
+      "West bengal": 6
+    },
+    "rule": "R3 whole-row conflict quarantine: every raw record holding a conflicting (canonical well, seasonal period) pair is quarantined"
+  }
+}

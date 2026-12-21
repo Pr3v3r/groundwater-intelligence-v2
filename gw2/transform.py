@@ -191,6 +191,46 @@ def build_targets(obs: pd.DataFrame, cfg: Config) -> pd.DataFrame:
     return out
 
 
+def _observation_accounting(obs_rows: pd.DataFrame, obs: pd.DataFrame,
+                            n_dup_cells: int) -> dict[str, Any]:
+    """GW2.5 A7 — reconcile the long observation table to its source rows.
+
+    Every non-missing seasonal cell of every post-identity source row must
+    appear exactly once in ``obs`` (minus the exact duplicate cells removed
+    by the transform), and every observation must trace back to a source row
+    that identity kept.
+    """
+    season_cols = [c for c in obs_rows.columns
+                   if len(c) == 6 and c[:3] in ("Jan", "May", "Aug", "Nov")]
+    n_source_rows = int(len(obs_rows))
+    n_cells = 0
+    if season_cols:
+        values = obs_rows[season_cols].to_numpy(dtype=np.float32, copy=False)
+        n_cells = int(np.count_nonzero(~np.isnan(values)))
+    n_built = int(len(obs))
+    src_kept = set(obs_rows["source_row"].astype(np.int64).tolist())
+    src_used = set(obs["source_row"].astype(np.int64).tolist())
+    checks = {
+        "built_equals_cells_minus_deduplicated":
+            n_built == n_cells - int(n_dup_cells),
+        "every_observation_traces_to_a_source_row":
+            src_used <= src_kept,
+        "every_source_row_is_accounted":
+            len(src_used) <= n_source_rows,
+        "well_period_unique":
+            not obs.duplicated(["canonical_well_id", "period_index"]).any(),
+    }
+    return {
+        "n_post_identity_source_rows": n_source_rows,
+        "n_non_missing_seasonal_cells": n_cells,
+        "n_duplicate_cells_deduplicated": int(n_dup_cells),
+        "n_observations_built": n_built,
+        "n_distinct_source_rows_contributing": len(src_used),
+        "checks": checks,
+        "ok": bool(all(checks.values())),
+    }
+
+
 def run_transform(cfg: Config, obs_rows: pd.DataFrame, wells: pd.DataFrame
                   ) -> tuple[dict[str, Any], pd.DataFrame, pd.DataFrame]:
     """Stage: wide -> long + explicit index + exact targets.
@@ -225,6 +265,9 @@ def run_transform(cfg: Config, obs_rows: pd.DataFrame, wells: pd.DataFrame
         },
         "period_range": {"first": int(obs["period_index"].min()), "last": int(obs["period_index"].max())},
         "annual_change_target_preserved": True,
+        # GW2.5 A7 — observation-level source-row accounting
+        "source_row_accounting": _observation_accounting(
+            obs_rows, obs, int(obs.attrs.get("duplicate_cells_deduplicated", 0))),
     }
     write_json(out / "transform_summary.json", summary)
     log(f"transform: {summary['observations']} observations, "

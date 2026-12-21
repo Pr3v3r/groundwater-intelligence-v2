@@ -73,6 +73,7 @@
     }
   },
   "fit_on": "training split examples only",
+  "fit_scope": "spatial_block",
   "n_train_examples": 1611468,
   "numeric": {
     "chg_prev_season": {

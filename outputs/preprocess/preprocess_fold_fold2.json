@@ -1,0 +1,200 @@
+{
+  "categorical": {
+    "agency": {
+      "frequencies": {
+        "Andhra pradesh gw": 0.004464416560809046,
+        "Cgwb": 0.9327057332737163,
+        "Chhattisgarh gw": 0.020823550467737904,
+        "Gujarat sw gw": 0.0009834313334817523,
+        "Nagaland": 9.291773537652574e-05,
+        "Rajasthan gw": 0.013551022749878553,
+        "Telangana gw": 0.027378927878999905
+      },
+      "n_categories": 7,
+      "unseen_value_frequency": 0.0
+    },
+    "aquifer_type": {
+      "frequencies": {
+        "-": 0.18681079517002386,
+        "Confined": 0.009824335591421386,
+        "Not available": 0.05208319691887284,
+        "Semi-confined": 0.03433403863506965,
+        "Unconfined": 0.7169476336846122
+      },
+      "n_categories": 5,
+      "unseen_value_frequency": 0.0
+    },
+    "state": {
+      "frequencies": {
+        "Andhra pradesh": 0.06053933444709894,
+        "Arunachal pradesh": 0.00048579138159941977,
+        "Assam": 0.010622555063112346,
+        "Bihar": 0.024065069853557906,
+        "Chhattisgarh": 0.05903830767494258,
+        "Delhi": 0.009095336714541127,
+        "Goa": 0.0029565300900678423,
+        "Gujarat": 0.0695604616951313,
+        "Haryana": 0.027320932245509858,
+        "Himachal pradesh": 0.0072575611027651445,
+        "Jammu & kashmir": 0.012517079090453857,
+        "Jharkhand": 0.015056414784770721,
+        "Karnataka": 0.09212575199445737,
+        "Kerala": 0.042629908659995296,
+        "Madhya pradesh": 0.0982938682401568,
+        "Maharashtra": 0.09533484371423992,
+        "Meghalaya": 0.0010807143315940879,
+        "Nagaland": 0.00015714945848915762,
+        "Odisha": 0.049556333403801146,
+        "Punjab": 0.020821056031888868,
+        "Rajasthan": 0.06313666577490586,
+        "Tamil nadu": 0.06138494819992155,
+        "Telangana": 0.06292588594566245,
+        "Tripura": 0.0008462373617848687,
+        "Uttar pradesh": 0.07338318463377629,
+        "Uttarakhand": 0.0033450384735549264,
+        "West bengal": 0.036463039632220376
+      },
+      "n_categories": 27,
+      "unseen_value_frequency": 0.0
+    },
+    "well_type": {
+      "frequencies": {
+        "-": 0.0004253013122603393,
+        "Bore well": 0.13457855570917124,
+        "Dug cum bore well": 0.0013600911466859237,
+        "Dug well": 0.7914464547518691,
+        "Piezometer": 0.004720096235335056,
+        "Slim hole": 2.1826313679049668e-05,
+        "Tube well": 0.06744767453099929
+      },
+      "n_categories": 7,
+      "unseen_value_frequency": 0.0
+    }
+  },
+  "fit_on": "training split examples only",
+  "fit_scope": "fold_fold2",
+  "n_train_examples": 1603569,
+  "numeric": {
+    "chg_prev_season": {
+      "mean": 0.03775613614018689,
+      "n": 1124389,
+      "std": 3.550946681893055
+    },
+    "chg_same_season_yoy": {
+      "mean": -0.00218225019639601,
+      "n": 1023576,
+      "std": 3.005476353459591
+    },
+    "chg_since_prev_obs": {
+      "mean": -0.03315397103512077,
+      "n": 1548906,
+      "std": 3.734460612272168
+    },
+    "depth_current": {
+      "mean": 7.631129524025496,
+      "n": 1603569,
+      "std": 9.791172247398332
+    },
+    "hist_mean": {
+      "mean": 7.63260976397703,
+      "n": 1548906,
+      "std": 9.084336253678575
+    },
+    "hist_missing_frac": {
+      "mean": 0.13893416478478743,
+      "n": 1548906,
+      "std": 0.15489166199576782
+    },
+    "hist_std": {
+      "mean": 2.096949088240551,
+      "n": 1493012,
+      "std": 1.8273489887744576
+    },
+    "lag1": {
+      "mean": 7.448093178474806,
+      "n": 1315723,
+      "std": 9.300913821641458
+    },
+    "lag2": {
+      "mean": 7.6608711855960205,
+      "n": 1312800,
+      "std": 9.622685277670055
+    },
+    "lag3": {
+      "mean": 7.434056891666686,
+      "n": 1253745,
+      "std": 9.038689871890854
+    },
+    "lag4": {
+      "mean": 7.416985142850146,
+      "n": 1280304,
+      "std": 9.290052102047014
+    },
+    "lag8": {
+      "mean": 7.345306643882777,
+      "n": 1118774,
+      "std": 8.990126798714995
+    },
+    "latitude": {
+      "mean": 20.932168400320805,
+      "n": 1603569,
+      "std": 5.6535929775453235
+    },
+    "longitude": {
+      "mean": 78.65898118396831,
+      "n": 1603569,
+      "std": 4.4054684004509514
+    },
+    "n_hist_obs": {
+      "mean": 21.626756316691083,
+      "n": 1603569,
+      "std": 15.711935601308927
+    },
+    "periods_since_prev_obs": {
+      "mean": 1.2223143302434105,
+      "n": 1548906,
+      "std": 0.8998448715101981
+    },
+    "prev_obs_depth": {
+      "mean": 7.632554644574156,
+      "n": 1548906,
+      "std": 9.662163011644674
+    },
+    "season_cos": {
+      "mean": 0.003257726490369941,
+      "n": 1603569,
+      "std": 0.7170729672466805
+    },
+    "season_sin": {
+      "mean": -0.03567482023810729,
+      "n": 1603569,
+      "std": 0.696076902406003
+    },
+    "trailing4_mean": {
+      "mean": 7.601539022064698,
+      "n": 1538836,
+      "std": 9.35840272635052
+    },
+    "trailing4_std": {
+      "mean": 1.5521684261461943,
+      "n": 1455653,
+      "std": 1.6065728501418737
+    },
+    "well_depth_m": {
+      "mean": 23.933327263643353,
+      "n": 1598289,
+      "std": 35.37368570990713
+    }
+  },
+  "thresholds": {
+    "deep_depth_fitted_on": "origin depths of TRAIN examples",
+    "deep_depth_quantile": 0.95,
+    "deep_depth_threshold_m": 21.8799991607666,
+    "large_decline_fitted_on": "annual (horizon-4) signed change targets of TRAIN examples",
+    "large_decline_quantile": 0.95,
+    "large_decline_sign_convention": "change_target = future_depth - current_depth; positive = increasing depth = decline",
+    "large_decline_threshold_m": 4.079999923706055,
+    "sparse_history_basis": "documented criterion: fewer than one seasonal year (4 periods) of prior observations",
+    "sparse_history_max_obs": 4
+  }
+}

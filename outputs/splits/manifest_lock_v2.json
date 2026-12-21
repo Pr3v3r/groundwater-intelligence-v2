@@ -1,0 +1,214 @@
+{
+  "config_fingerprint_inputs": {
+    "folds": [
+      {
+        "name": "fold1",
+        "train_max_year": 2012,
+        "val_max_year": 2015,
+        "val_min_year": 2013
+      },
+      {
+        "name": "fold2",
+        "train_max_year": 2015,
+        "val_max_year": 2018,
+        "val_min_year": 2016
+      },
+      {
+        "name": "fold3",
+        "train_max_year": 2018,
+        "val_max_year": 2021,
+        "val_min_year": 2019
+      }
+    ],
+    "horizons": [
+      1,
+      2,
+      4
+    ],
+    "seed": 20261220,
+    "strict_test_embargo_protocols": [
+      "spatiotemporal",
+      "temporal"
+    ],
+    "test_window": [
+      2022,
+      2024
+    ],
+    "train_max_year": 2018,
+    "val_window": [
+      2019,
+      2021
+    ]
+  },
+  "lock_version": 2,
+  "manifests": {
+    "fold_fold1": {
+      "annotation_columns": [
+        "has_history",
+        "qc_clean_example"
+      ],
+      "frozen_before_model_development": true,
+      "membership_sha256": "eada908cb90ff358efbc012e0f085c0ff13eea330fd8142b372322502b5acd82",
+      "path": "outputs/splits/manifest_fold_fold1.csv.gz",
+      "previous_sha256": "381de43a3cb6b2e8582ebf7dd2630d48b681e7eae4217de6d3fe6fee1151f49d",
+      "rows": 1472820,
+      "sha256": "386a9bcb5736778457e1233d7c38c7458cc67992b96fc3a27882f55795cf0d7b"
+    },
+    "fold_fold2": {
+      "annotation_columns": [
+        "has_history",
+        "qc_clean_example"
+      ],
+      "frozen_before_model_development": true,
+      "membership_sha256": "1ba205bba149d974444ccdbad3952c104c901af887b006b3737f1fc3befe6735",
+      "path": "outputs/splits/manifest_fold_fold2.csv.gz",
+      "previous_sha256": "575aa471091f5af5d9d06e4cf0b6c7a3943e4a90707b5e34201cbaed443ea59b",
+      "rows": 1937632,
+      "sha256": "75de8de0d46c6cb7a39ef0145a243093421590b91047acc5bd813f9f33fa2e07"
+    },
+    "fold_fold3": {
+      "annotation_columns": [
+        "has_history",
+        "qc_clean_example"
+      ],
+      "frozen_before_model_development": true,
+      "membership_sha256": "6576c01bb4a2d86c4a37e690c24c5bf32e8f55fa36d3bbf59b6b6cc9f5a14748",
+      "path": "outputs/splits/manifest_fold_fold3.csv.gz",
+      "previous_sha256": "cb65b710ede5659d58beaf06e752aaa4fa989aa8c1f246fb17f017160dc44c57",
+      "rows": 2257814,
+      "sha256": "1df1ce50f2c59b03a8be072d494c33043e7ddd4026be3034b6ea8c1ecfd4e10e"
+    },
+    "spatial": {
+      "annotation_columns": [
+        "has_history",
+        "qc_clean_example"
+      ],
+      "frozen_before_model_development": true,
+      "membership_sha256": "91028143ca7c1d7ba45a12f29eb966f71e2e99d14667f2137d64df6692a95fa3",
+      "path": "outputs/splits/manifest_spatial.csv.gz",
+      "previous_sha256": "bfe13dc5e759c098c262a4a0e15c3240fd79ff18e9d3c7fa41c42a2d9445a0e7",
+      "rows": 1490274,
+      "sha256": "b936754361ec1687b041b117adb752dfdc50b083c92ef65ba4bcfe9182c89457"
+    },
+    "spatial_block": {
+      "annotation_columns": [
+        "has_history",
+        "qc_clean_example"
+      ],
+      "frozen_before_model_development": true,
+      "membership_sha256": "145f401c4eeae7236e9c7b1448685e8d7acf2f27fa31aed465247a4ee7039c49",
+      "path": "outputs/splits/manifest_spatial_block.csv.gz",
+      "previous_sha256": "51b5726e8010acae4d184785ba87f1985ecf9839c6eca3f1bfe30b655e9f1949",
+      "rows": 1662193,
+      "sha256": "59781817a8fdacfe2a95e85998a310ccd281007d00778dcdab74a5aaeb873427"
+    },
+    "spatiotemporal": {
+      "annotation_columns": [
+        "has_history",
+        "qc_clean_example"
+      ],
+      "frozen_before_model_development": true,
+      "membership_sha256": "de3190271366c7f79d33257a71ab6a32d1e9d53ba11c86f3b6cda6d6328fba9d",
+      "path": "outputs/splits/manifest_spatiotemporal.csv.gz",
+      "previous_sha256": "87faa5f15a0e9f01cec0c86146fdb7b8ee20a301dab99e0c1314b0f03e8c6f34",
+      "rows": 1478181,
+      "sha256": "e84eecb4b3ba28cac3e46eb235be3e491bad30f18f191470f0c98bf094ce4df5"
+    },
+    "temporal": {
+      "annotation_columns": [
+        "has_history",
+        "qc_clean_example"
+      ],
+      "frozen_before_model_development": true,
+      "membership_sha256": "d009b57af09e92e6793632cdc0c227300178f32a9dade3380f91923168e8a9c3",
+      "path": "outputs/splits/manifest_temporal.csv.gz",
+      "previous_sha256": "1e8b81bb4cb96ff62ed2880acd883b43a9128acca359052ebb45d8f2cc970c57",
+      "rows": 2413922,
+      "sha256": "301140dfd122720ae471e92fb4cee51e8aea2fc34bdaf7d28e6d21adb5950715"
+    }
+  },
+  "membership_definition": "SHA-256 over the normalised immutable membership columns ['example_id', 'protocol', 'split', 'horizon', 'canonical_well_id', 'leakage_group', 'origin_period', 'origin_year', 'origin_season', 'target_period', 'target_year', 'target_season', 'state', 'agency', 'blind'] sorted by example_id; QC annotations (has_history, qc_clean_example) are excluded \u2014 they are mutable labels, not population",
+  "previous_lock": {
+    "manifests_preserved_at": "outputs/splits/v1",
+    "n_manifests_preserved": 7,
+    "preserved_at": "outputs/splits/manifest_lock_v1.json",
+    "sha256_by_manifest": {
+      "fold_fold1": "381de43a3cb6b2e8582ebf7dd2630d48b681e7eae4217de6d3fe6fee1151f49d",
+      "fold_fold2": "575aa471091f5af5d9d06e4cf0b6c7a3943e4a90707b5e34201cbaed443ea59b",
+      "fold_fold3": "cb65b710ede5659d58beaf06e752aaa4fa989aa8c1f246fb17f017160dc44c57",
+      "spatial": "bfe13dc5e759c098c262a4a0e15c3240fd79ff18e9d3c7fa41c42a2d9445a0e7",
+      "spatial_block": "51b5726e8010acae4d184785ba87f1985ecf9839c6eca3f1bfe30b655e9f1949",
+      "spatiotemporal": "87faa5f15a0e9f01cec0c86146fdb7b8ee20a301dab99e0c1314b0f03e8c6f34",
+      "temporal": "1e8b81bb4cb96ff62ed2880acd883b43a9128acca359052ebb45d8f2cc970c57"
+    },
+    "version": 1
+  },
+  "revision": {
+    "annotation_columns_changed": [
+      "fold_fold1",
+      "fold_fold2",
+      "fold_fold3",
+      "spatial",
+      "spatial_block",
+      "spatiotemporal",
+      "temporal"
+    ],
+    "evaluation_population_replaced": false,
+    "membership_unchanged": true,
+    "reason": "GW2.5 A2 QC scope separation: qc_clean_example is now built only from protocol-independent physical + origin-safe per-well flags (no shared statistical thresholds fitted on held-out wells). The example membership is unchanged."
+  },
+  "verification": {
+    "current_membership_sha256": {
+      "fold_fold1": "eada908cb90ff358efbc012e0f085c0ff13eea330fd8142b372322502b5acd82",
+      "fold_fold2": "1ba205bba149d974444ccdbad3952c104c901af887b006b3737f1fc3befe6735",
+      "fold_fold3": "6576c01bb4a2d86c4a37e690c24c5bf32e8f55fa36d3bbf59b6b6cc9f5a14748",
+      "spatial": "91028143ca7c1d7ba45a12f29eb966f71e2e99d14667f2137d64df6692a95fa3",
+      "spatial_block": "145f401c4eeae7236e9c7b1448685e8d7acf2f27fa31aed465247a4ee7039c49",
+      "spatiotemporal": "de3190271366c7f79d33257a71ab6a32d1e9d53ba11c86f3b6cda6d6328fba9d",
+      "temporal": "d009b57af09e92e6793632cdc0c227300178f32a9dade3380f91923168e8a9c3"
+    },
+    "file_sha256_changed": [
+      "fold_fold1",
+      "fold_fold2",
+      "fold_fold3",
+      "spatial",
+      "spatial_block",
+      "spatiotemporal",
+      "temporal"
+    ],
+    "frozen_file_mismatches": [],
+    "frozen_files_verified": 7,
+    "frozen_membership_sha256": {
+      "fold_fold1": "eada908cb90ff358efbc012e0f085c0ff13eea330fd8142b372322502b5acd82",
+      "fold_fold2": "1ba205bba149d974444ccdbad3952c104c901af887b006b3737f1fc3befe6735",
+      "fold_fold3": "6576c01bb4a2d86c4a37e690c24c5bf32e8f55fa36d3bbf59b6b6cc9f5a14748",
+      "spatial": "91028143ca7c1d7ba45a12f29eb966f71e2e99d14667f2137d64df6692a95fa3",
+      "spatial_block": "145f401c4eeae7236e9c7b1448685e8d7acf2f27fa31aed465247a4ee7039c49",
+      "spatiotemporal": "de3190271366c7f79d33257a71ab6a32d1e9d53ba11c86f3b6cda6d6328fba9d",
+      "temporal": "d009b57af09e92e6793632cdc0c227300178f32a9dade3380f91923168e8a9c3"
+    },
+    "membership_fingerprints": {
+      "fold_fold1": "eada908cb90ff358efbc012e0f085c0ff13eea330fd8142b372322502b5acd82",
+      "fold_fold2": "1ba205bba149d974444ccdbad3952c104c901af887b006b3737f1fc3befe6735",
+      "fold_fold3": "6576c01bb4a2d86c4a37e690c24c5bf32e8f55fa36d3bbf59b6b6cc9f5a14748",
+      "spatial": "91028143ca7c1d7ba45a12f29eb966f71e2e99d14667f2137d64df6692a95fa3",
+      "spatial_block": "145f401c4eeae7236e9c7b1448685e8d7acf2f27fa31aed465247a4ee7039c49",
+      "spatiotemporal": "de3190271366c7f79d33257a71ab6a32d1e9d53ba11c86f3b6cda6d6328fba9d",
+      "temporal": "d009b57af09e92e6793632cdc0c227300178f32a9dade3380f91923168e8a9c3"
+    },
+    "membership_fingerprints_established_from": [
+      "fold_fold1",
+      "fold_fold2",
+      "fold_fold3",
+      "spatial",
+      "spatial_block",
+      "spatiotemporal",
+      "temporal"
+    ],
+    "membership_mismatches": {},
+    "membership_unchanged": true,
+    "ok": true,
+    "previous_lock_present": true,
+    "previous_lock_version": 1
+  }
+}

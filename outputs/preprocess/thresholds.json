@@ -1,4 +1,37 @@
 {
+  "fold_fold1": {
+    "deep_depth_fitted_on": "origin depths of TRAIN examples",
+    "deep_depth_quantile": 0.95,
+    "deep_depth_threshold_m": 21.0,
+    "large_decline_fitted_on": "annual (horizon-4) signed change targets of TRAIN examples",
+    "large_decline_quantile": 0.95,
+    "large_decline_sign_convention": "change_target = future_depth - current_depth; positive = increasing depth = decline",
+    "large_decline_threshold_m": 3.8400001525878906,
+    "sparse_history_basis": "documented criterion: fewer than one seasonal year (4 periods) of prior observations",
+    "sparse_history_max_obs": 4
+  },
+  "fold_fold2": {
+    "deep_depth_fitted_on": "origin depths of TRAIN examples",
+    "deep_depth_quantile": 0.95,
+    "deep_depth_threshold_m": 21.8799991607666,
+    "large_decline_fitted_on": "annual (horizon-4) signed change targets of TRAIN examples",
+    "large_decline_quantile": 0.95,
+    "large_decline_sign_convention": "change_target = future_depth - current_depth; positive = increasing depth = decline",
+    "large_decline_threshold_m": 4.079999923706055,
+    "sparse_history_basis": "documented criterion: fewer than one seasonal year (4 periods) of prior observations",
+    "sparse_history_max_obs": 4
+  },
+  "fold_fold3": {
+    "deep_depth_fitted_on": "origin depths of TRAIN examples",
+    "deep_depth_quantile": 0.95,
+    "deep_depth_threshold_m": 22.579999923706055,
+    "large_decline_fitted_on": "annual (horizon-4) signed change targets of TRAIN examples",
+    "large_decline_quantile": 0.95,
+    "large_decline_sign_convention": "change_target = future_depth - current_depth; positive = increasing depth = decline",
+    "large_decline_threshold_m": 4.210000038146973,
+    "sparse_history_basis": "documented criterion: fewer than one seasonal year (4 periods) of prior observations",
+    "sparse_history_max_obs": 4
+  },
   "spatial": {
     "deep_depth_fitted_on": "origin depths of TRAIN examples",
     "deep_depth_quantile": 0.95,

@@ -1,0 +1,57 @@
+{
+  "prediction_availability_missingness": {
+    "by_horizon": {
+      "h1": {
+        "denominator_definition": "examples whose exact-period target exists (no nearest-observation substitution)",
+        "denominator_n_eligible_examples_with_exact_target": 855082,
+        "note": "native baseline coverage uses this denominator; see development_metrics.json -> baselines.<name>.native.coverage"
+      },
+      "h2": {
+        "denominator_definition": "examples whose exact-period target exists (no nearest-observation substitution)",
+        "denominator_n_eligible_examples_with_exact_target": 861610,
+        "note": "native baseline coverage uses this denominator; see development_metrics.json -> baselines.<name>.native.coverage"
+      },
+      "h4": {
+        "denominator_definition": "examples whose exact-period target exists (no nearest-observation substitution)",
+        "denominator_n_eligible_examples_with_exact_target": 885158,
+        "note": "native baseline coverage uses this denominator; see development_metrics.json -> baselines.<name>.native.coverage"
+      }
+    },
+    "denominator": "eligible examples with an exact-period target, per horizon"
+  },
+  "structural_seasonal_missingness": {
+    "by_target_season": {
+      "Aug": {
+        "missing_fraction": 0.3008484229447211,
+        "n_expected_slots_within_well_spans": 399447,
+        "n_missing": 120173,
+        "n_observed": 279274
+      },
+      "Jan": {
+        "missing_fraction": 0.25460153659443213,
+        "n_expected_slots_within_well_spans": 406223,
+        "n_missing": 103425,
+        "n_observed": 302798
+      },
+      "May": {
+        "missing_fraction": 0.4244169891832887,
+        "n_expected_slots_within_well_spans": 403080,
+        "n_missing": 171074,
+        "n_observed": 232006
+      },
+      "Nov": {
+        "missing_fraction": 0.21879057502038188,
+        "n_expected_slots_within_well_spans": 397412,
+        "n_missing": 86950,
+        "n_observed": 310462
+      }
+    },
+    "denominator": "seasonal slots inside each well's own observed span (= rows of the explicit timeseries index)",
+    "missing_fraction": 0.29985891834074024,
+    "n_expected_slots": 1606162,
+    "n_missing": 481622,
+    "n_observed": 1124540,
+    "n_wells": 32032,
+    "note": "missing seasons are preserved as missing (never back-filled, never interpolated); a well's span starts at its first and ends at its last observation, so short records have small denominators"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "accounting_identity": "32299 raw rows = 32258 kept + 4 exact duplicates + 37 quarantined",
+  "checks": {
+    "decision_counts": {
+      "deduplicated_exact_duplicate": 4,
+      "kept": 32258,
+      "quarantined_conflicting_measurement": 37
+    },
+    "decisions_sum_to_raw_rows": true,
+    "every_raw_row_exactly_once": true,
+    "every_well_has_leakage_group": true,
+    "n_canonical_wells": 32237,
+    "n_leakage_groups": 21823,
+    "n_mapping_rows": 32299,
+    "n_non_missing_cells_in_kept_rows": 1124541,
+    "n_raw_rows": 32299,
+    "n_wells_fully_quarantined": 18,
+    "n_wells_partially_quarantined": 0,
+    "observation_rows_equal_kept_rows": true,
+    "partitions_disjoint": true,
+    "partitions_exhaustive": true,
+    "registry_matches_kept_wells": true
+  },
+  "errors": [],
+  "note": "identity-level accounting; the transform stage adds observation-level cell accounting in transform_summary.json",
+  "ok": true
+}

@@ -4,14 +4,26 @@ Groundwater 2.0 — reproducible ML data/evaluation foundation. This report
 records what was built, the decisions taken (including the GW2 addendum),
 verified numbers with their evidence sources, and limitations.
 
+> **GW2.5 note.** This document describes the original GW2 build. The GW2.5
+> revision (independent-audit hardening A1–A7 + experimental same-season
+> decline labels, Part B) is documented separately in
+> `docs/GW2_HARDENING.md`, `docs/risk_label_design.md` and
+> `docs/GW2_5_REPORT.md`. Where this report mentions QC layer structure or
+> subgroup names, the GW2.5 versions supersede it: QC now has four disjoint
+> layers with per-protocol/fold statistical fits, and
+> `cold_start_unmonitored` is now `no_prior_history`. All native baseline
+> metrics below remain valid and unchanged (except the fold1/fold2
+> `train_regional_median` values, corrected in GW2.5 A1).
+
 ## 1. Scope delivered
 
 Tasks 1–10 of the GW2 spec:
 
 1. **Repo preservation + v2 package** — `legacy/mlproj.zip` untouched (SHA
    recorded in `outputs/audit/dataset_audit.json`); new `gw2/` package with
-   12 modules (config, schema, ingest, identity, transform, qc, features,
-   splits, metrics, preprocess, baselines, utils) + `scripts/run_gw2.py`.
+   14 modules (config, schema, ingest, identity, transform, qc, features,
+   sensitivity, splits, metrics, preprocess, baselines, risk_labels, utils)
+   + `scripts/run_gw2.py`.
 2. **Reproducible ingestion + dataset audit** — declared schema validation
    (100 seasonal columns, Jan/May/Aug/Nov cadence, metres), SHA-256
    fingerprints, full-distribution audit.
@@ -82,7 +94,8 @@ inspection.
   inherit group disjointness (validated: `spatial_block` ok).
 - **Final test locked behind `evaluate-final`** (run via `--final`, which
   appends it to the full chain) with a lock file
-  that refuses re-runs.
+  that refuses re-runs. **Reserved for GW6** — never run during GW3/GW2.5
+  development (GW2.5 restriction: no test inspection).
 
 ## 4. GW2 addendum — decisions
 
@@ -100,8 +113,10 @@ inspection.
    criterion), seasons, 27 states, 6 agencies, QC populations — thresholds
    in `outputs/preprocess/thresholds.json` with fit-on documentation.
 5. **Unseen-well distinction**: `has_history` splits `with_history` vs
-   `cold_start_unmonitored` in subgroup metrics (spatial val: 300
-   cold-start examples).
+   `no_prior_history` in subgroup metrics (GW2.5 A6 renamed this group from
+   `cold_start_unmonitored`: the observation at the origin is always
+   available, so these are examples without *prior* history, not predictions
+   at unmonitored locations; spatial val: 300 such examples).
 6. **Annual signed-change target preserved**: `change_target =
    target_depth − current_depth` (positive = decline) kept for all horizons
    and used for the large-decline subgroup.

@@ -2,9 +2,8 @@
   "flag_counts": {
     "flag_above_documented_max": 1,
     "flag_below_documented_min": 1,
-    "flag_extreme_train_range": 2729,
     "flag_negative": 1429,
-    "flag_well_robust_outlier": 26012,
+    "flag_well_history_outlier": 42314,
     "flag_zero": 15060
   },
   "layers": {
@@ -18,7 +17,7 @@
       "errors": [],
       "status": "passed"
     },
-    "2_documented_physical": {
+    "2_physical": {
       "documented_convention": "Groundwater depth below ground surface in metres; increasing positive depth indicates groundwater level decline.",
       "extreme_examples_top20": [
         {
@@ -206,6 +205,7 @@
       },
       "negative_wells": 925,
       "policy": "flag-only; no automatic removal of negative/zero/extreme values",
+      "scope": "per observation; identical for every protocol and fold; no fitting",
       "zero_by_year": {
         "2006": 2,
         "2007": 942,
@@ -241,32 +241,42 @@
       },
       "zero_wells": 1829
     },
-    "3_training_fitted_statistical": {
-      "documented_bounds_flag_only": {
-        "max_depth_m": 1000.0,
-        "min_depth_m": -5.0
-      },
-      "fitted_on": "observations with period_index <= 75 (target periods through 2018)",
-      "global_quantile_high": 110.21383990478594,
-      "global_quantile_low": 0.0,
-      "global_quantile_probs": [
-        0.001,
-        0.999
-      ],
-      "min_train_obs_for_well_z": 5,
-      "n_train_observations": 853309,
-      "n_wells_with_robust_rule": 24080,
-      "note": "Rules are fitted on training periods only; validation/test periods never influence thresholds.",
-      "robust_z_threshold": 6.0
+    "3_origin_safe_per_well_historical": {
+      "invariant": "changing an observation after period p can never change the flag at period p (tested)",
+      "n_flagged": 42314,
+      "n_wells_with_flag": 14189,
+      "policy": "flag-only",
+      "rule": "deviation of the observation from its own well's prefix median, scaled by the prefix median absolute deviation; min observations = 5, robust z threshold = 6.0",
+      "scope": "per well, prefix statistics only: the flag at period p reads observations of that well at periods <= p and nothing else (no cross-well thresholds, no future data)"
     },
-    "4_feature_eligibility": {
+    "4_protocol_training_fitted_statistical": {
+      "exclusions": "spatial protocols never fit on their held-out validation/test leakage groups or blocks; folds never fit on observations after their own training cutoff",
+      "fit_location": "splits stage -> outputs/audit/qc_protocol_rules.json",
+      "policy": "flag-only; fitted per protocol and per fold",
+      "rule": "global quantile bounds + per-well robust z-scores computed only from that scope's training observations",
+      "scopes": [
+        "temporal",
+        "spatial",
+        "spatial_block",
+        "spatiotemporal",
+        "fold_fold1",
+        "fold_fold2",
+        "fold_fold3"
+      ],
+      "shared_thresholds_across_scopes": false
+    },
+    "5_target_side_evaluation_only": {
+      "note": "target-side well history may extend beyond the forecast origin by construction; that is why it is evaluation-only and never an input",
+      "policy": "target-period flags exist only to label the sensitivity population (qc_clean_example); never model features"
+    },
+    "6_feature_eligibility": {
       "n_observations_that_are_a_wells_first": 32032,
       "note": "first observations simply carry NaN history features at that origin",
       "policy": "wells are never excluded for future or sparse history"
     }
   },
   "n_observations": 1124540,
-  "n_qc_clean_observations": 1082490,
-  "removal_policy": "No observation is removed by QC. Identity quarantines are handled separately in the identity stage. A quality-filtered sensitivity population (qc_clean at origin AND target) must be reported separately from the complete eligible evaluation population.",
+  "n_qc_clean_observations": 1067342,
+  "removal_policy": "No observation is removed by QC. Identity quarantines are handled separately in the identity stage. The QC-clean sensitivity population (protocol-independent physical + origin-safe flags at origin AND target, optionally combined with the scope's statistical flags at evaluation time) must always be reported separately from the complete eligible evaluation population.",
   "researchers_filtering_not_applied": "The archive's retrospective Output/ filtered subsets were not used; primary data = raw research CSV."
 }

@@ -1,5 +1,31 @@
 {
-  "n_trend_unavailable": 66884,
-  "to_persistence": 43544,
-  "to_seasonal_median": 23340
+  "regional_median_fits": {
+    "pred_train_regional_median": {
+      "n_training_observations": 853309
+    },
+    "pred_train_regional_median_blocks": {
+      "n_training_observations": 675530
+    },
+    "pred_train_regional_median_fold_fold1": {
+      "n_training_observations": 489087
+    },
+    "pred_train_regional_median_fold_fold2": {
+      "n_training_observations": 673874
+    },
+    "pred_train_regional_median_fold_fold3": {
+      "n_training_observations": 853309
+    },
+    "pred_train_regional_median_groups": {
+      "n_training_observations": 595537
+    }
+  },
+  "seasonal_fallback_counts": {
+    "seasonal_median": 106364,
+    "seasonal_persistence": 106364
+  },
+  "trend_fallbacks": {
+    "n_trend_unavailable": 66884,
+    "to_persistence": 43544,
+    "to_seasonal_median": 23340
+  }
 }

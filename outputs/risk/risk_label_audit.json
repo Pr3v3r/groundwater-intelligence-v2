@@ -1,0 +1,1904 @@
+{
+  "extreme_observation_contribution": {
+    "annual_decline_05m": {
+      "largest_changes_m": [
+        270.3499755859375,
+        186.4600067138672,
+        177.0500030517578,
+        176.25999450683594,
+        140.25,
+        130.0,
+        129.33999633789062,
+        128.48001098632812,
+        126.41000366210938,
+        126.19999694824219
+      ],
+      "n_after_dropping_top1pct": 672996,
+      "n_positive": 236948,
+      "n_positive_from_top10_largest_changes": 10,
+      "prevalence_after_dropping_top1pct_changes": 0.34197825841461166,
+      "share_of_positives_from_top10": 4.220335263433327e-05,
+      "smallest_changes_m": [
+        -250.49998474121094,
+        -175.0,
+        -164.95999145507812,
+        -132.67999267578125,
+        -124.69000244140625
+      ],
+      "threshold_m": 0.5
+    },
+    "annual_decline_10m": {
+      "largest_changes_m": [
+        270.3499755859375,
+        186.4600067138672,
+        177.0500030517578,
+        176.25999450683594,
+        140.25,
+        130.0,
+        129.33999633789062,
+        128.48001098632812,
+        126.41000366210938,
+        126.19999694824219
+      ],
+      "n_after_dropping_top1pct": 672996,
+      "n_positive": 167825,
+      "n_positive_from_top10_largest_changes": 10,
+      "prevalence_after_dropping_top1pct_changes": 0.23926888124149326,
+      "share_of_positives_from_top10": 5.958587814687919e-05,
+      "smallest_changes_m": [
+        -250.49998474121094,
+        -175.0,
+        -164.95999145507812,
+        -132.67999267578125,
+        -124.69000244140625
+      ],
+      "threshold_m": 1.0
+    },
+    "annual_decline_20m": {
+      "largest_changes_m": [
+        270.3499755859375,
+        186.4600067138672,
+        177.0500030517578,
+        176.25999450683594,
+        140.25,
+        130.0,
+        129.33999633789062,
+        128.48001098632812,
+        126.41000366210938,
+        126.19999694824219
+      ],
+      "n_after_dropping_top1pct": 672996,
+      "n_positive": 92845,
+      "n_positive_from_top10_largest_changes": 10,
+      "prevalence_after_dropping_top1pct_changes": 0.12785662916272905,
+      "share_of_positives_from_top10": 0.00010770639237438742,
+      "smallest_changes_m": [
+        -250.49998474121094,
+        -175.0,
+        -164.95999145507812,
+        -132.67999267578125,
+        -124.69000244140625
+      ],
+      "threshold_m": 2.0
+    }
+  },
+  "label_definition": {
+    "annual_change_m": "future_depth_m (origin + 4 periods) - current_depth_m (origin); positive = increasing depth = decline",
+    "missing_outcome": "unknown (NaN) \u2014 never the negative class",
+    "primary_label": "annual_decline_10m",
+    "status": "Experimental physical decline-event thresholds for this project; NOT official CGWB classifications.",
+    "thresholds_m": {
+      "annual_decline_05m": 0.5,
+      "annual_decline_10m": 1.0,
+      "annual_decline_20m": 2.0
+    }
+  },
+  "missing_outcomes_full_origin_population": {
+    "by_origin_season": {
+      "Aug": {
+        "missing_rate": 0.23732248616054485,
+        "n_origins": 279274,
+        "n_with_outcome": 212996
+      },
+      "Jan": {
+        "missing_rate": 0.1948757917819801,
+        "n_origins": 302798,
+        "n_with_outcome": 243790
+      },
+      "May": {
+        "missing_rate": 0.22883459910519555,
+        "n_origins": 232006,
+        "n_with_outcome": 178915
+      },
+      "Nov": {
+        "missing_rate": 0.19649747795221317,
+        "n_origins": 310462,
+        "n_with_outcome": 249457
+      }
+    },
+    "by_origin_year": {
+      "2000": {
+        "missing_rate": 0.12373301082699839,
+        "n_origins": 34728,
+        "n_with_outcome": 30431
+      },
+      "2001": {
+        "missing_rate": 0.11313782991202348,
+        "n_origins": 34100,
+        "n_with_outcome": 30242
+      },
+      "2002": {
+        "missing_rate": 0.1490438037312124,
+        "n_origins": 34198,
+        "n_with_outcome": 29101
+      },
+      "2003": {
+        "missing_rate": 0.17561983471074383,
+        "n_origins": 32912,
+        "n_with_outcome": 27132
+      },
+      "2004": {
+        "missing_rate": 0.09025465385469189,
+        "n_origins": 31533,
+        "n_with_outcome": 28687
+      },
+      "2005": {
+        "missing_rate": 0.08818708057988833,
+        "n_origins": 39042,
+        "n_with_outcome": 35599
+      },
+      "2006": {
+        "missing_rate": 0.08634314371105822,
+        "n_origins": 39482,
+        "n_with_outcome": 36073
+      },
+      "2007": {
+        "missing_rate": 0.07942044539844384,
+        "n_origins": 40997,
+        "n_with_outcome": 37741
+      },
+      "2008": {
+        "missing_rate": 0.09528024304475757,
+        "n_origins": 41803,
+        "n_with_outcome": 37820
+      },
+      "2009": {
+        "missing_rate": 0.10231830186833613,
+        "n_origins": 40892,
+        "n_with_outcome": 36708
+      },
+      "2010": {
+        "missing_rate": 0.1042920375988462,
+        "n_origins": 40214,
+        "n_with_outcome": 36020
+      },
+      "2011": {
+        "missing_rate": 0.3065104888642455,
+        "n_origins": 43284,
+        "n_with_outcome": 30017
+      },
+      "2012": {
+        "missing_rate": 0.1216645312238872,
+        "n_origins": 35902,
+        "n_with_outcome": 31534
+      },
+      "2013": {
+        "missing_rate": 0.13997312968462738,
+        "n_origins": 56568,
+        "n_with_outcome": 48650
+      },
+      "2014": {
+        "missing_rate": 0.10464363200673554,
+        "n_origins": 61762,
+        "n_with_outcome": 55299
+      },
+      "2015": {
+        "missing_rate": 0.27605820304858786,
+        "n_origins": 66457,
+        "n_with_outcome": 48111
+      },
+      "2016": {
+        "missing_rate": 0.12160602891861683,
+        "n_origins": 55466,
+        "n_with_outcome": 48721
+      },
+      "2017": {
+        "missing_rate": 0.204133574560731,
+        "n_origins": 65222,
+        "n_with_outcome": 51908
+      },
+      "2018": {
+        "missing_rate": 0.13663676443052408,
+        "n_origins": 58747,
+        "n_with_outcome": 50720
+      },
+      "2019": {
+        "missing_rate": 0.42415452974574175,
+        "n_origins": 64816,
+        "n_with_outcome": 37324
+      },
+      "2020": {
+        "missing_rate": 0.1395888673510901,
+        "n_origins": 41787,
+        "n_with_outcome": 35954
+      },
+      "2021": {
+        "missing_rate": 0.13847306905422652,
+        "n_origins": 49367,
+        "n_with_outcome": 42531
+      },
+      "2022": {
+        "missing_rate": 0.5413802007682127,
+        "n_origins": 61962,
+        "n_with_outcome": 28417
+      },
+      "2023": {
+        "missing_rate": 0.739308860696144,
+        "n_origins": 39963,
+        "n_with_outcome": 10418
+      },
+      "2024": {
+        "missing_rate": 1.0,
+        "n_origins": 13336,
+        "n_with_outcome": 0
+      }
+    },
+    "by_state": {
+      "Andhra pradesh": {
+        "missing_rate": 0.1880679752817157,
+        "n_origins": 66024,
+        "n_with_outcome": 53607
+      },
+      "Arunachal pradesh": {
+        "missing_rate": 0.203125,
+        "n_origins": 640,
+        "n_with_outcome": 510
+      },
+      "Assam": {
+        "missing_rate": 0.23349575605155615,
+        "n_origins": 12724,
+        "n_with_outcome": 9753
+      },
+      "Bihar": {
+        "missing_rate": 0.28178223844282235,
+        "n_origins": 32880,
+        "n_with_outcome": 23615
+      },
+      "Chhattisgarh": {
+        "missing_rate": 0.21211446386816613,
+        "n_origins": 62867,
+        "n_with_outcome": 49532
+      },
+      "Delhi": {
+        "missing_rate": 0.18795089229211492,
+        "n_origins": 7901,
+        "n_with_outcome": 6416
+      },
+      "Goa": {
+        "missing_rate": 0.25888077858880776,
+        "n_origins": 4110,
+        "n_with_outcome": 3046
+      },
+      "Gujarat": {
+        "missing_rate": 0.2070521191974356,
+        "n_origins": 67384,
+        "n_with_outcome": 53432
+      },
+      "Haryana": {
+        "missing_rate": 0.30427730173842515,
+        "n_origins": 28359,
+        "n_with_outcome": 19730
+      },
+      "Himachal pradesh": {
+        "missing_rate": 0.1515151515151515,
+        "n_origins": 7062,
+        "n_with_outcome": 5992
+      },
+      "Jammu & kashmir": {
+        "missing_rate": 0.2203175076395617,
+        "n_origins": 13417,
+        "n_with_outcome": 10461
+      },
+      "Jharkhand": {
+        "missing_rate": 0.2886832363828662,
+        "n_origins": 18910,
+        "n_with_outcome": 13451
+      },
+      "Karnataka": {
+        "missing_rate": 0.20094188474049623,
+        "n_origins": 102985,
+        "n_with_outcome": 82291
+      },
+      "Kerala": {
+        "missing_rate": 0.203406516134073,
+        "n_origins": 63995,
+        "n_with_outcome": 50978
+      },
+      "Madhya pradesh": {
+        "missing_rate": 0.14295880525207982,
+        "n_origins": 99770,
+        "n_with_outcome": 85507
+      },
+      "Maharashtra": {
+        "missing_rate": 0.21993189833394133,
+        "n_origins": 98676,
+        "n_with_outcome": 76974
+      },
+      "Manipur": {
+        "missing_rate": 1.0,
+        "n_origins": 1,
+        "n_with_outcome": 0
+      },
+      "Meghalaya": {
+        "missing_rate": 0.2563359884141926,
+        "n_origins": 1381,
+        "n_with_outcome": 1027
+      },
+      "Nagaland": {
+        "missing_rate": 0.5891238670694864,
+        "n_origins": 331,
+        "n_with_outcome": 136
+      },
+      "Odisha": {
+        "missing_rate": 0.19442595556059084,
+        "n_origins": 70613,
+        "n_with_outcome": 56884
+      },
+      "Punjab": {
+        "missing_rate": 0.31311814766541435,
+        "n_origins": 26086,
+        "n_with_outcome": 17918
+      },
+      "Rajasthan": {
+        "missing_rate": 0.20416325192591378,
+        "n_origins": 91515,
+        "n_with_outcome": 72831
+      },
+      "Tamil nadu": {
+        "missing_rate": 0.2648200507979106,
+        "n_origins": 62601,
+        "n_with_outcome": 46023
+      },
+      "Telangana": {
+        "missing_rate": 0.17047546842846317,
+        "n_origins": 64631,
+        "n_with_outcome": 53613
+      },
+      "Tripura": {
+        "missing_rate": 0.2721791559000861,
+        "n_origins": 1161,
+        "n_with_outcome": 845
+      },
+      "Uttar pradesh": {
+        "missing_rate": 0.19812456726572147,
+        "n_origins": 66438,
+        "n_with_outcome": 53275
+      },
+      "Uttarakhand": {
+        "missing_rate": 0.3369670542635659,
+        "n_origins": 4128,
+        "n_with_outcome": 2737
+      },
+      "West bengal": {
+        "missing_rate": 0.27895724713242964,
+        "n_origins": 47950,
+        "n_with_outcome": 34574
+      }
+    },
+    "denominator": "full eligible origin population = every observation row (each observation is a forecast origin)",
+    "missing_rate": 0.2128710406032689,
+    "n_missing_annual_outcome": 239382,
+    "n_origins": 1124540,
+    "n_with_annual_outcome": 885158,
+    "policy": "a missing outcome is UNKNOWN and is excluded from every prevalence denominator; it is never encoded as the negative class"
+  },
+  "part": "B1 label audit",
+  "prevalence_by": {
+    "agency": {
+      "Andhra pradesh gw": {
+        "annual_decline_05m": {
+          "n_labeled": 3481,
+          "n_negative": 1896,
+          "n_positive": 1585,
+          "prevalence": 0.4553289284688308
+        },
+        "annual_decline_10m": {
+          "n_labeled": 3481,
+          "n_negative": 2260,
+          "n_positive": 1221,
+          "prevalence": 0.35076127549554725
+        },
+        "annual_decline_20m": {
+          "n_labeled": 3481,
+          "n_negative": 2790,
+          "n_positive": 691,
+          "prevalence": 0.19850617638609594
+        }
+      },
+      "Cgwb": {
+        "annual_decline_05m": {
+          "n_labeled": 625011,
+          "n_negative": 405188,
+          "n_positive": 219823,
+          "prevalence": 0.35171060989326586
+        },
+        "annual_decline_10m": {
+          "n_labeled": 625011,
+          "n_negative": 470507,
+          "n_positive": 154504,
+          "prevalence": 0.2472020492439333
+        },
+        "annual_decline_20m": {
+          "n_labeled": 625011,
+          "n_negative": 540566,
+          "n_positive": 84445,
+          "prevalence": 0.13510962207065155
+        }
+      },
+      "Chhattisgarh gw": {
+        "annual_decline_05m": {
+          "n_labeled": 12779,
+          "n_negative": 9619,
+          "n_positive": 3160,
+          "prevalence": 0.247280694890054
+        },
+        "annual_decline_10m": {
+          "n_labeled": 12779,
+          "n_negative": 10869,
+          "n_positive": 1910,
+          "prevalence": 0.1494639643164567
+        },
+        "annual_decline_20m": {
+          "n_labeled": 12779,
+          "n_negative": 11962,
+          "n_positive": 817,
+          "prevalence": 0.0639330151029032
+        }
+      },
+      "Gujarat sw gw": {
+        "annual_decline_05m": {
+          "n_labeled": 1560,
+          "n_negative": 955,
+          "n_positive": 605,
+          "prevalence": 0.38782051282051283
+        },
+        "annual_decline_10m": {
+          "n_labeled": 1560,
+          "n_negative": 1098,
+          "n_positive": 462,
+          "prevalence": 0.29615384615384616
+        },
+        "annual_decline_20m": {
+          "n_labeled": 1560,
+          "n_negative": 1304,
+          "n_positive": 256,
+          "prevalence": 0.1641025641025641
+        }
+      },
+      "Nagaland": {
+        "annual_decline_05m": {
+          "n_labeled": 74,
+          "n_negative": 65,
+          "n_positive": 9,
+          "prevalence": 0.12162162162162163
+        },
+        "annual_decline_10m": {
+          "n_labeled": 74,
+          "n_negative": 69,
+          "n_positive": 5,
+          "prevalence": 0.06756756756756757
+        },
+        "annual_decline_20m": {
+          "n_labeled": 74,
+          "n_negative": 74,
+          "n_positive": 0,
+          "prevalence": 0.0
+        }
+      },
+      "Punjab gw": {
+        "annual_decline_05m": {
+          "n_labeled": 6,
+          "n_negative": 1,
+          "n_positive": 5,
+          "prevalence": 0.8333333333333334
+        },
+        "annual_decline_10m": {
+          "n_labeled": 6,
+          "n_negative": 1,
+          "n_positive": 5,
+          "prevalence": 0.8333333333333334
+        },
+        "annual_decline_20m": {
+          "n_labeled": 6,
+          "n_negative": 3,
+          "n_positive": 3,
+          "prevalence": 0.5
+        }
+      },
+      "Rajasthan gw": {
+        "annual_decline_05m": {
+          "n_labeled": 18408,
+          "n_negative": 11091,
+          "n_positive": 7317,
+          "prevalence": 0.39749022164276404
+        },
+        "annual_decline_10m": {
+          "n_labeled": 18408,
+          "n_negative": 12550,
+          "n_positive": 5858,
+          "prevalence": 0.31823120382442416
+        },
+        "annual_decline_20m": {
+          "n_labeled": 18408,
+          "n_negative": 14736,
+          "n_positive": 3672,
+          "prevalence": 0.19947848761408082
+        }
+      },
+      "Telangana gw": {
+        "annual_decline_05m": {
+          "n_labeled": 18475,
+          "n_negative": 14031,
+          "n_positive": 4444,
+          "prevalence": 0.24054127198917455
+        },
+        "annual_decline_10m": {
+          "n_labeled": 18475,
+          "n_negative": 14615,
+          "n_positive": 3860,
+          "prevalence": 0.20893098782138025
+        },
+        "annual_decline_20m": {
+          "n_labeled": 18475,
+          "n_negative": 15514,
+          "n_positive": 2961,
+          "prevalence": 0.16027063599458727
+        }
+      }
+    },
+    "history_at_origin": {
+      "adequate_history(>=4 obs)": {
+        "annual_decline_05m": {
+          "n_labeled": 594974,
+          "n_negative": 387761,
+          "n_positive": 207213,
+          "prevalence": 0.34827236148134205
+        },
+        "annual_decline_10m": {
+          "n_labeled": 594974,
+          "n_negative": 447906,
+          "n_positive": 147068,
+          "prevalence": 0.24718391055743613
+        },
+        "annual_decline_20m": {
+          "n_labeled": 594974,
+          "n_negative": 513089,
+          "n_positive": 81885,
+          "prevalence": 0.1376278627301361
+        }
+      },
+      "sparse_history(<4 obs)": {
+        "annual_decline_05m": {
+          "n_labeled": 84820,
+          "n_negative": 55085,
+          "n_positive": 29735,
+          "prevalence": 0.35056590426786133
+        },
+        "annual_decline_10m": {
+          "n_labeled": 84820,
+          "n_negative": 64063,
+          "n_positive": 20757,
+          "prevalence": 0.24471822683329403
+        },
+        "annual_decline_20m": {
+          "n_labeled": 84820,
+          "n_negative": 73860,
+          "n_positive": 10960,
+          "prevalence": 0.12921480782834238
+        }
+      }
+    },
+    "qc_population": {
+      "qc_clean": {
+        "annual_decline_05m": {
+          "n_labeled": 622342,
+          "n_negative": 407523,
+          "n_positive": 214819,
+          "prevalence": 0.34517837459146256
+        },
+        "annual_decline_10m": {
+          "n_labeled": 622342,
+          "n_negative": 473895,
+          "n_positive": 148447,
+          "prevalence": 0.2385296187626739
+        },
+        "annual_decline_20m": {
+          "n_labeled": 622342,
+          "n_negative": 544309,
+          "n_positive": 78033,
+          "prevalence": 0.12538604175839008
+        }
+      },
+      "qc_flagged": {
+        "annual_decline_05m": {
+          "n_labeled": 57452,
+          "n_negative": 35323,
+          "n_positive": 22129,
+          "prevalence": 0.38517371022766833
+        },
+        "annual_decline_10m": {
+          "n_labeled": 57452,
+          "n_negative": 38074,
+          "n_positive": 19378,
+          "prevalence": 0.3372902596950498
+        },
+        "annual_decline_20m": {
+          "n_labeled": 57452,
+          "n_negative": 42640,
+          "n_positive": 14812,
+          "prevalence": 0.25781521966163057
+        }
+      }
+    },
+    "state": {
+      "Andhra pradesh": {
+        "annual_decline_05m": {
+          "n_labeled": 41018,
+          "n_negative": 25988,
+          "n_positive": 15030,
+          "prevalence": 0.36642449656248477
+        },
+        "annual_decline_10m": {
+          "n_labeled": 41018,
+          "n_negative": 29931,
+          "n_positive": 11087,
+          "prevalence": 0.27029596762396996
+        },
+        "annual_decline_20m": {
+          "n_labeled": 41018,
+          "n_negative": 34550,
+          "n_positive": 6468,
+          "prevalence": 0.15768686917938465
+        }
+      },
+      "Arunachal pradesh": {
+        "annual_decline_05m": {
+          "n_labeled": 402,
+          "n_negative": 299,
+          "n_positive": 103,
+          "prevalence": 0.2562189054726368
+        },
+        "annual_decline_10m": {
+          "n_labeled": 402,
+          "n_negative": 341,
+          "n_positive": 61,
+          "prevalence": 0.1517412935323383
+        },
+        "annual_decline_20m": {
+          "n_labeled": 402,
+          "n_negative": 379,
+          "n_positive": 23,
+          "prevalence": 0.05721393034825871
+        }
+      },
+      "Assam": {
+        "annual_decline_05m": {
+          "n_labeled": 8052,
+          "n_negative": 6210,
+          "n_positive": 1842,
+          "prevalence": 0.22876304023845007
+        },
+        "annual_decline_10m": {
+          "n_labeled": 8052,
+          "n_negative": 7095,
+          "n_positive": 957,
+          "prevalence": 0.11885245901639344
+        },
+        "annual_decline_20m": {
+          "n_labeled": 8052,
+          "n_negative": 7707,
+          "n_positive": 345,
+          "prevalence": 0.042846497764530554
+        }
+      },
+      "Bihar": {
+        "annual_decline_05m": {
+          "n_labeled": 17338,
+          "n_negative": 11600,
+          "n_positive": 5738,
+          "prevalence": 0.3309493597877495
+        },
+        "annual_decline_10m": {
+          "n_labeled": 17338,
+          "n_negative": 13737,
+          "n_positive": 3601,
+          "prevalence": 0.20769408236244088
+        },
+        "annual_decline_20m": {
+          "n_labeled": 17338,
+          "n_negative": 15875,
+          "n_positive": 1463,
+          "prevalence": 0.08438112815780367
+        }
+      },
+      "Chhattisgarh": {
+        "annual_decline_05m": {
+          "n_labeled": 38291,
+          "n_negative": 26390,
+          "n_positive": 11901,
+          "prevalence": 0.3108041054033585
+        },
+        "annual_decline_10m": {
+          "n_labeled": 38291,
+          "n_negative": 30642,
+          "n_positive": 7649,
+          "prevalence": 0.19975973466349795
+        },
+        "annual_decline_20m": {
+          "n_labeled": 38291,
+          "n_negative": 34670,
+          "n_positive": 3621,
+          "prevalence": 0.09456530255151341
+        }
+      },
+      "Delhi": {
+        "annual_decline_05m": {
+          "n_labeled": 5477,
+          "n_negative": 3278,
+          "n_positive": 2199,
+          "prevalence": 0.40149716998356766
+        },
+        "annual_decline_10m": {
+          "n_labeled": 5477,
+          "n_negative": 4041,
+          "n_positive": 1436,
+          "prevalence": 0.2621873288296513
+        },
+        "annual_decline_20m": {
+          "n_labeled": 5477,
+          "n_negative": 4912,
+          "n_positive": 565,
+          "prevalence": 0.1031586635019171
+        }
+      },
+      "Goa": {
+        "annual_decline_05m": {
+          "n_labeled": 2021,
+          "n_negative": 1580,
+          "n_positive": 441,
+          "prevalence": 0.2182088075210292
+        },
+        "annual_decline_10m": {
+          "n_labeled": 2021,
+          "n_negative": 1768,
+          "n_positive": 253,
+          "prevalence": 0.1251855517070757
+        },
+        "annual_decline_20m": {
+          "n_labeled": 2021,
+          "n_negative": 1920,
+          "n_positive": 101,
+          "prevalence": 0.0499752597723899
+        }
+      },
+      "Gujarat": {
+        "annual_decline_05m": {
+          "n_labeled": 43989,
+          "n_negative": 28192,
+          "n_positive": 15797,
+          "prevalence": 0.359112505399077
+        },
+        "annual_decline_10m": {
+          "n_labeled": 43989,
+          "n_negative": 31646,
+          "n_positive": 12343,
+          "prevalence": 0.28059287549160017
+        },
+        "annual_decline_20m": {
+          "n_labeled": 43989,
+          "n_negative": 36074,
+          "n_positive": 7915,
+          "prevalence": 0.1799313464729819
+        }
+      },
+      "Haryana": {
+        "annual_decline_05m": {
+          "n_labeled": 16038,
+          "n_negative": 9984,
+          "n_positive": 6054,
+          "prevalence": 0.3774784885895997
+        },
+        "annual_decline_10m": {
+          "n_labeled": 16038,
+          "n_negative": 12381,
+          "n_positive": 3657,
+          "prevalence": 0.22802095024317245
+        },
+        "annual_decline_20m": {
+          "n_labeled": 16038,
+          "n_negative": 14609,
+          "n_positive": 1429,
+          "prevalence": 0.0891008853971817
+        }
+      },
+      "Himachal pradesh": {
+        "annual_decline_05m": {
+          "n_labeled": 4594,
+          "n_negative": 3228,
+          "n_positive": 1366,
+          "prevalence": 0.29734436221158034
+        },
+        "annual_decline_10m": {
+          "n_labeled": 4594,
+          "n_negative": 3737,
+          "n_positive": 857,
+          "prevalence": 0.18654767087505442
+        },
+        "annual_decline_20m": {
+          "n_labeled": 4594,
+          "n_negative": 4170,
+          "n_positive": 424,
+          "prevalence": 0.09229429690901175
+        }
+      },
+      "Jammu & kashmir": {
+        "annual_decline_05m": {
+          "n_labeled": 8204,
+          "n_negative": 6037,
+          "n_positive": 2167,
+          "prevalence": 0.2641394441735739
+        },
+        "annual_decline_10m": {
+          "n_labeled": 8204,
+          "n_negative": 6876,
+          "n_positive": 1328,
+          "prevalence": 0.16187225743539738
+        },
+        "annual_decline_20m": {
+          "n_labeled": 8204,
+          "n_negative": 7618,
+          "n_positive": 586,
+          "prevalence": 0.07142857142857142
+        }
+      },
+      "Jharkhand": {
+        "annual_decline_05m": {
+          "n_labeled": 9243,
+          "n_negative": 5757,
+          "n_positive": 3486,
+          "prevalence": 0.3771502758844531
+        },
+        "annual_decline_10m": {
+          "n_labeled": 9243,
+          "n_negative": 6802,
+          "n_positive": 2441,
+          "prevalence": 0.2640917451044033
+        },
+        "annual_decline_20m": {
+          "n_labeled": 9243,
+          "n_negative": 8081,
+          "n_positive": 1162,
+          "prevalence": 0.12571675862815104
+        }
+      },
+      "Karnataka": {
+        "annual_decline_05m": {
+          "n_labeled": 61566,
+          "n_negative": 40431,
+          "n_positive": 21135,
+          "prevalence": 0.34329012766786865
+        },
+        "annual_decline_10m": {
+          "n_labeled": 61566,
+          "n_negative": 45905,
+          "n_positive": 15661,
+          "prevalence": 0.25437741610629244
+        },
+        "annual_decline_20m": {
+          "n_labeled": 61566,
+          "n_negative": 52246,
+          "n_positive": 9320,
+          "prevalence": 0.151382256440243
+        }
+      },
+      "Kerala": {
+        "annual_decline_05m": {
+          "n_labeled": 39217,
+          "n_negative": 29291,
+          "n_positive": 9926,
+          "prevalence": 0.2531045209985465
+        },
+        "annual_decline_10m": {
+          "n_labeled": 39217,
+          "n_negative": 33525,
+          "n_positive": 5692,
+          "prevalence": 0.14514113777188464
+        },
+        "annual_decline_20m": {
+          "n_labeled": 39217,
+          "n_negative": 36884,
+          "n_positive": 2333,
+          "prevalence": 0.0594895071015121
+        }
+      },
+      "Madhya pradesh": {
+        "annual_decline_05m": {
+          "n_labeled": 64793,
+          "n_negative": 39257,
+          "n_positive": 25536,
+          "prevalence": 0.3941166484033769
+        },
+        "annual_decline_10m": {
+          "n_labeled": 64793,
+          "n_negative": 45414,
+          "n_positive": 19379,
+          "prevalence": 0.29909095118299817
+        },
+        "annual_decline_20m": {
+          "n_labeled": 64793,
+          "n_negative": 52967,
+          "n_positive": 11826,
+          "prevalence": 0.18251971663605637
+        }
+      },
+      "Maharashtra": {
+        "annual_decline_05m": {
+          "n_labeled": 61867,
+          "n_negative": 38908,
+          "n_positive": 22959,
+          "prevalence": 0.37110252638725005
+        },
+        "annual_decline_10m": {
+          "n_labeled": 61867,
+          "n_negative": 45470,
+          "n_positive": 16397,
+          "prevalence": 0.2650362875200026
+        },
+        "annual_decline_20m": {
+          "n_labeled": 61867,
+          "n_negative": 52972,
+          "n_positive": 8895,
+          "prevalence": 0.143776164999111
+        }
+      },
+      "Meghalaya": {
+        "annual_decline_05m": {
+          "n_labeled": 816,
+          "n_negative": 663,
+          "n_positive": 153,
+          "prevalence": 0.1875
+        },
+        "annual_decline_10m": {
+          "n_labeled": 816,
+          "n_negative": 735,
+          "n_positive": 81,
+          "prevalence": 0.09926470588235294
+        },
+        "annual_decline_20m": {
+          "n_labeled": 816,
+          "n_negative": 793,
+          "n_positive": 23,
+          "prevalence": 0.028186274509803922
+        }
+      },
+      "Nagaland": {
+        "annual_decline_05m": {
+          "n_labeled": 121,
+          "n_negative": 95,
+          "n_positive": 26,
+          "prevalence": 0.21487603305785125
+        },
+        "annual_decline_10m": {
+          "n_labeled": 121,
+          "n_negative": 106,
+          "n_positive": 15,
+          "prevalence": 0.12396694214876033
+        },
+        "annual_decline_20m": {
+          "n_labeled": 121,
+          "n_negative": 119,
+          "n_positive": 2,
+          "prevalence": 0.01652892561983471
+        }
+      },
+      "Odisha": {
+        "annual_decline_05m": {
+          "n_labeled": 41105,
+          "n_negative": 30094,
+          "n_positive": 11011,
+          "prevalence": 0.2678749543851113
+        },
+        "annual_decline_10m": {
+          "n_labeled": 41105,
+          "n_negative": 34761,
+          "n_positive": 6344,
+          "prevalence": 0.15433645541904878
+        },
+        "annual_decline_20m": {
+          "n_labeled": 41105,
+          "n_negative": 38601,
+          "n_positive": 2504,
+          "prevalence": 0.0609171633621214
+        }
+      },
+      "Punjab": {
+        "annual_decline_05m": {
+          "n_labeled": 14084,
+          "n_negative": 8056,
+          "n_positive": 6028,
+          "prevalence": 0.42800340812269244
+        },
+        "annual_decline_10m": {
+          "n_labeled": 14084,
+          "n_negative": 10379,
+          "n_positive": 3705,
+          "prevalence": 0.26306447032093155
+        },
+        "annual_decline_20m": {
+          "n_labeled": 14084,
+          "n_negative": 12763,
+          "n_positive": 1321,
+          "prevalence": 0.09379437659755752
+        }
+      },
+      "Rajasthan": {
+        "annual_decline_05m": {
+          "n_labeled": 48061,
+          "n_negative": 28228,
+          "n_positive": 19833,
+          "prevalence": 0.41266307401011215
+        },
+        "annual_decline_10m": {
+          "n_labeled": 48061,
+          "n_negative": 32447,
+          "n_positive": 15614,
+          "prevalence": 0.32487879985851315
+        },
+        "annual_decline_20m": {
+          "n_labeled": 48061,
+          "n_negative": 38275,
+          "n_positive": 9786,
+          "prevalence": 0.20361623769792556
+        }
+      },
+      "Tamil nadu": {
+        "annual_decline_05m": {
+          "n_labeled": 36082,
+          "n_negative": 21795,
+          "n_positive": 14287,
+          "prevalence": 0.39595920403525303
+        },
+        "annual_decline_10m": {
+          "n_labeled": 36082,
+          "n_negative": 24923,
+          "n_positive": 11159,
+          "prevalence": 0.3092677789479519
+        },
+        "annual_decline_20m": {
+          "n_labeled": 36082,
+          "n_negative": 28986,
+          "n_positive": 7096,
+          "prevalence": 0.1966631561443379
+        }
+      },
+      "Telangana": {
+        "annual_decline_05m": {
+          "n_labeled": 42859,
+          "n_negative": 28205,
+          "n_positive": 14654,
+          "prevalence": 0.34191185048647893
+        },
+        "annual_decline_10m": {
+          "n_labeled": 42859,
+          "n_negative": 30711,
+          "n_positive": 12148,
+          "prevalence": 0.28344105088779487
+        },
+        "annual_decline_20m": {
+          "n_labeled": 42859,
+          "n_negative": 34290,
+          "n_positive": 8569,
+          "prevalence": 0.1999346694976551
+        }
+      },
+      "Tripura": {
+        "annual_decline_05m": {
+          "n_labeled": 671,
+          "n_negative": 556,
+          "n_positive": 115,
+          "prevalence": 0.17138599105812222
+        },
+        "annual_decline_10m": {
+          "n_labeled": 671,
+          "n_negative": 611,
+          "n_positive": 60,
+          "prevalence": 0.08941877794336811
+        },
+        "annual_decline_20m": {
+          "n_labeled": 671,
+          "n_negative": 662,
+          "n_positive": 9,
+          "prevalence": 0.013412816691505217
+        }
+      },
+      "Uttar pradesh": {
+        "annual_decline_05m": {
+          "n_labeled": 44681,
+          "n_negative": 29200,
+          "n_positive": 15481,
+          "prevalence": 0.34647836888162753
+        },
+        "annual_decline_10m": {
+          "n_labeled": 44681,
+          "n_negative": 35094,
+          "n_positive": 9587,
+          "prevalence": 0.21456547525793962
+        },
+        "annual_decline_20m": {
+          "n_labeled": 44681,
+          "n_negative": 40692,
+          "n_positive": 3989,
+          "prevalence": 0.08927732145654753
+        }
+      },
+      "Uttarakhand": {
+        "annual_decline_05m": {
+          "n_labeled": 2018,
+          "n_negative": 1367,
+          "n_positive": 651,
+          "prevalence": 0.3225966303270565
+        },
+        "annual_decline_10m": {
+          "n_labeled": 2018,
+          "n_negative": 1577,
+          "n_positive": 441,
+          "prevalence": 0.21853320118929634
+        },
+        "annual_decline_20m": {
+          "n_labeled": 2018,
+          "n_negative": 1786,
+          "n_positive": 232,
+          "prevalence": 0.11496531219028741
+        }
+      },
+      "West bengal": {
+        "annual_decline_05m": {
+          "n_labeled": 27186,
+          "n_negative": 18157,
+          "n_positive": 9029,
+          "prevalence": 0.3321194732582947
+        },
+        "annual_decline_10m": {
+          "n_labeled": 27186,
+          "n_negative": 21314,
+          "n_positive": 5872,
+          "prevalence": 0.2159935260795998
+        },
+        "annual_decline_20m": {
+          "n_labeled": 27186,
+          "n_negative": 24348,
+          "n_positive": 2838,
+          "prevalence": 0.10439196645332156
+        }
+      }
+    },
+    "target_season": {
+      "Aug": {
+        "annual_decline_05m": {
+          "n_labeled": 163376,
+          "n_negative": 106457,
+          "n_positive": 56919,
+          "prevalence": 0.34839266477328373
+        },
+        "annual_decline_10m": {
+          "n_labeled": 163376,
+          "n_negative": 122369,
+          "n_positive": 41007,
+          "prevalence": 0.25099769856037607
+        },
+        "annual_decline_20m": {
+          "n_labeled": 163376,
+          "n_negative": 140055,
+          "n_positive": 23321,
+          "prevalence": 0.14274434433454117
+        }
+      },
+      "Jan": {
+        "annual_decline_05m": {
+          "n_labeled": 173438,
+          "n_negative": 115153,
+          "n_positive": 58285,
+          "prevalence": 0.3360566888455817
+        },
+        "annual_decline_10m": {
+          "n_labeled": 173438,
+          "n_negative": 133076,
+          "n_positive": 40362,
+          "prevalence": 0.2327171669415007
+        },
+        "annual_decline_20m": {
+          "n_labeled": 173438,
+          "n_negative": 151663,
+          "n_positive": 21775,
+          "prevalence": 0.12554918760594563
+        }
+      },
+      "May": {
+        "annual_decline_05m": {
+          "n_labeled": 151169,
+          "n_negative": 96855,
+          "n_positive": 54314,
+          "prevalence": 0.35929324133916346
+        },
+        "annual_decline_10m": {
+          "n_labeled": 151169,
+          "n_negative": 112188,
+          "n_positive": 38981,
+          "prevalence": 0.25786371544430403
+        },
+        "annual_decline_20m": {
+          "n_labeled": 151169,
+          "n_negative": 129240,
+          "n_positive": 21929,
+          "prevalence": 0.14506281049686112
+        }
+      },
+      "Nov": {
+        "annual_decline_05m": {
+          "n_labeled": 191811,
+          "n_negative": 124381,
+          "n_positive": 67430,
+          "prevalence": 0.35154396775993035
+        },
+        "annual_decline_10m": {
+          "n_labeled": 191811,
+          "n_negative": 144336,
+          "n_positive": 47475,
+          "prevalence": 0.2475092669346388
+        },
+        "annual_decline_20m": {
+          "n_labeled": 191811,
+          "n_negative": 165991,
+          "n_positive": 25820,
+          "prevalence": 0.13461167503427854
+        }
+      }
+    },
+    "target_year": {
+      "2001": {
+        "annual_decline_05m": {
+          "n_labeled": 30431,
+          "n_negative": 19228,
+          "n_positive": 11203,
+          "prevalence": 0.36814432650915185
+        },
+        "annual_decline_10m": {
+          "n_labeled": 30431,
+          "n_negative": 22606,
+          "n_positive": 7825,
+          "prevalence": 0.2571391015740528
+        },
+        "annual_decline_20m": {
+          "n_labeled": 30431,
+          "n_negative": 26366,
+          "n_positive": 4065,
+          "prevalence": 0.13358088791035458
+        }
+      },
+      "2002": {
+        "annual_decline_05m": {
+          "n_labeled": 30242,
+          "n_negative": 17988,
+          "n_positive": 12254,
+          "prevalence": 0.4051980689107863
+        },
+        "annual_decline_10m": {
+          "n_labeled": 30242,
+          "n_negative": 21383,
+          "n_positive": 8859,
+          "prevalence": 0.29293697506778654
+        },
+        "annual_decline_20m": {
+          "n_labeled": 30242,
+          "n_negative": 25315,
+          "n_positive": 4927,
+          "prevalence": 0.16291911910587925
+        }
+      },
+      "2003": {
+        "annual_decline_05m": {
+          "n_labeled": 29101,
+          "n_negative": 18572,
+          "n_positive": 10529,
+          "prevalence": 0.3618088725473351
+        },
+        "annual_decline_10m": {
+          "n_labeled": 29101,
+          "n_negative": 21680,
+          "n_positive": 7421,
+          "prevalence": 0.2550084189546751
+        },
+        "annual_decline_20m": {
+          "n_labeled": 29101,
+          "n_negative": 25164,
+          "n_positive": 3937,
+          "prevalence": 0.13528744716676402
+        }
+      },
+      "2004": {
+        "annual_decline_05m": {
+          "n_labeled": 27132,
+          "n_negative": 19059,
+          "n_positive": 8073,
+          "prevalence": 0.2975453339230429
+        },
+        "annual_decline_10m": {
+          "n_labeled": 27132,
+          "n_negative": 21687,
+          "n_positive": 5445,
+          "prevalence": 0.20068553737284386
+        },
+        "annual_decline_20m": {
+          "n_labeled": 27132,
+          "n_negative": 24305,
+          "n_positive": 2827,
+          "prevalence": 0.10419430930266843
+        }
+      },
+      "2005": {
+        "annual_decline_05m": {
+          "n_labeled": 28687,
+          "n_negative": 18715,
+          "n_positive": 9972,
+          "prevalence": 0.3476139017673511
+        },
+        "annual_decline_10m": {
+          "n_labeled": 28687,
+          "n_negative": 22011,
+          "n_positive": 6676,
+          "prevalence": 0.23271865304841916
+        },
+        "annual_decline_20m": {
+          "n_labeled": 28687,
+          "n_negative": 25231,
+          "n_positive": 3456,
+          "prevalence": 0.1204726879771325
+        }
+      },
+      "2006": {
+        "annual_decline_05m": {
+          "n_labeled": 35599,
+          "n_negative": 25782,
+          "n_positive": 9817,
+          "prevalence": 0.27576617320711255
+        },
+        "annual_decline_10m": {
+          "n_labeled": 35599,
+          "n_negative": 29163,
+          "n_positive": 6436,
+          "prevalence": 0.18079159526953004
+        },
+        "annual_decline_20m": {
+          "n_labeled": 35599,
+          "n_negative": 32484,
+          "n_positive": 3115,
+          "prevalence": 0.08750245793421163
+        }
+      },
+      "2007": {
+        "annual_decline_05m": {
+          "n_labeled": 36073,
+          "n_negative": 23370,
+          "n_positive": 12703,
+          "prevalence": 0.35214703517866547
+        },
+        "annual_decline_10m": {
+          "n_labeled": 36073,
+          "n_negative": 27294,
+          "n_positive": 8779,
+          "prevalence": 0.24336761566822832
+        },
+        "annual_decline_20m": {
+          "n_labeled": 36073,
+          "n_negative": 31318,
+          "n_positive": 4755,
+          "prevalence": 0.1318160396972805
+        }
+      },
+      "2008": {
+        "annual_decline_05m": {
+          "n_labeled": 37741,
+          "n_negative": 25860,
+          "n_positive": 11881,
+          "prevalence": 0.31480352931824807
+        },
+        "annual_decline_10m": {
+          "n_labeled": 37741,
+          "n_negative": 29694,
+          "n_positive": 8047,
+          "prevalence": 0.2132163959619512
+        },
+        "annual_decline_20m": {
+          "n_labeled": 37741,
+          "n_negative": 33534,
+          "n_positive": 4207,
+          "prevalence": 0.1114702843061922
+        }
+      },
+      "2009": {
+        "annual_decline_05m": {
+          "n_labeled": 37820,
+          "n_negative": 22831,
+          "n_positive": 14989,
+          "prevalence": 0.3963246959280804
+        },
+        "annual_decline_10m": {
+          "n_labeled": 37820,
+          "n_negative": 26923,
+          "n_positive": 10897,
+          "prevalence": 0.288127974616605
+        },
+        "annual_decline_20m": {
+          "n_labeled": 37820,
+          "n_negative": 31635,
+          "n_positive": 6185,
+          "prevalence": 0.16353781068217874
+        }
+      },
+      "2010": {
+        "annual_decline_05m": {
+          "n_labeled": 36708,
+          "n_negative": 24817,
+          "n_positive": 11891,
+          "prevalence": 0.32393483709273185
+        },
+        "annual_decline_10m": {
+          "n_labeled": 36708,
+          "n_negative": 28450,
+          "n_positive": 8258,
+          "prevalence": 0.2249645853764847
+        },
+        "annual_decline_20m": {
+          "n_labeled": 36708,
+          "n_negative": 32245,
+          "n_positive": 4463,
+          "prevalence": 0.12158112672986815
+        }
+      },
+      "2011": {
+        "annual_decline_05m": {
+          "n_labeled": 36020,
+          "n_negative": 26384,
+          "n_positive": 9636,
+          "prevalence": 0.267518045530261
+        },
+        "annual_decline_10m": {
+          "n_labeled": 36020,
+          "n_negative": 29491,
+          "n_positive": 6529,
+          "prevalence": 0.18126041088284287
+        },
+        "annual_decline_20m": {
+          "n_labeled": 36020,
+          "n_negative": 32632,
+          "n_positive": 3388,
+          "prevalence": 0.094058856191005
+        }
+      },
+      "2012": {
+        "annual_decline_05m": {
+          "n_labeled": 30017,
+          "n_negative": 18760,
+          "n_positive": 11257,
+          "prevalence": 0.3750208215344638
+        },
+        "annual_decline_10m": {
+          "n_labeled": 30017,
+          "n_negative": 21852,
+          "n_positive": 8165,
+          "prevalence": 0.27201252623513344
+        },
+        "annual_decline_20m": {
+          "n_labeled": 30017,
+          "n_negative": 25448,
+          "n_positive": 4569,
+          "prevalence": 0.15221374554419162
+        }
+      },
+      "2013": {
+        "annual_decline_05m": {
+          "n_labeled": 31534,
+          "n_negative": 21552,
+          "n_positive": 9982,
+          "prevalence": 0.3165472188748652
+        },
+        "annual_decline_10m": {
+          "n_labeled": 31534,
+          "n_negative": 24478,
+          "n_positive": 7056,
+          "prevalence": 0.2237584829073381
+        },
+        "annual_decline_20m": {
+          "n_labeled": 31534,
+          "n_negative": 27609,
+          "n_positive": 3925,
+          "prevalence": 0.12446882729752014
+        }
+      },
+      "2014": {
+        "annual_decline_05m": {
+          "n_labeled": 48650,
+          "n_negative": 33282,
+          "n_positive": 15368,
+          "prevalence": 0.3158890030832477
+        },
+        "annual_decline_10m": {
+          "n_labeled": 48650,
+          "n_negative": 37368,
+          "n_positive": 11282,
+          "prevalence": 0.23190133607399793
+        },
+        "annual_decline_20m": {
+          "n_labeled": 48650,
+          "n_negative": 42112,
+          "n_positive": 6538,
+          "prevalence": 0.13438848920863308
+        }
+      },
+      "2015": {
+        "annual_decline_05m": {
+          "n_labeled": 55299,
+          "n_negative": 31176,
+          "n_positive": 24123,
+          "prevalence": 0.43622850322790646
+        },
+        "annual_decline_10m": {
+          "n_labeled": 55299,
+          "n_negative": 37603,
+          "n_positive": 17696,
+          "prevalence": 0.3200057867230872
+        },
+        "annual_decline_20m": {
+          "n_labeled": 55299,
+          "n_negative": 44988,
+          "n_positive": 10311,
+          "prevalence": 0.18645906797591277
+        }
+      },
+      "2016": {
+        "annual_decline_05m": {
+          "n_labeled": 48111,
+          "n_negative": 29473,
+          "n_positive": 18638,
+          "prevalence": 0.38739581384714517
+        },
+        "annual_decline_10m": {
+          "n_labeled": 48111,
+          "n_negative": 34696,
+          "n_positive": 13415,
+          "prevalence": 0.27883436220406976
+        },
+        "annual_decline_20m": {
+          "n_labeled": 48111,
+          "n_negative": 40457,
+          "n_positive": 7654,
+          "prevalence": 0.15909043669846812
+        }
+      },
+      "2017": {
+        "annual_decline_05m": {
+          "n_labeled": 48721,
+          "n_negative": 31917,
+          "n_positive": 16804,
+          "prevalence": 0.34490260873134787
+        },
+        "annual_decline_10m": {
+          "n_labeled": 48721,
+          "n_negative": 36410,
+          "n_positive": 12311,
+          "prevalence": 0.25268364770838037
+        },
+        "annual_decline_20m": {
+          "n_labeled": 48721,
+          "n_negative": 41323,
+          "n_positive": 7398,
+          "prevalence": 0.1518441739701566
+        }
+      },
+      "2018": {
+        "annual_decline_05m": {
+          "n_labeled": 51908,
+          "n_negative": 34080,
+          "n_positive": 17828,
+          "prevalence": 0.34345380288202204
+        },
+        "annual_decline_10m": {
+          "n_labeled": 51908,
+          "n_negative": 39180,
+          "n_positive": 12728,
+          "prevalence": 0.24520305155274716
+        },
+        "annual_decline_20m": {
+          "n_labeled": 51908,
+          "n_negative": 44783,
+          "n_positive": 7125,
+          "prevalence": 0.13726207906295754
+        }
+      }
+    }
+  },
+  "primary_distribution": {
+    "max": 270.3499755859375,
+    "mean": 0.07854443513444452,
+    "min": -250.49998474121094,
+    "n": 679794,
+    "q1": -9.319999694824219,
+    "q25": -0.7900002002716064,
+    "q5": -4.029999732971191,
+    "q50": 0.029999971389770508,
+    "q75": 0.9700002670288086,
+    "q95": 4.210000038146973,
+    "q99": 9.520000457763672,
+    "std": 3.588269135930578
+  },
+  "primary_scope": "temporal|train",
+  "recommendation": {
+    "candidates": {
+      "annual_decline_05m": {
+        "coverage_in_band_1pct_to_25pct": false,
+        "interpretable_round_threshold": true,
+        "prevalence": 0.34855853390880176,
+        "threshold_m": 0.5
+      },
+      "annual_decline_10m": {
+        "coverage_in_band_1pct_to_25pct": true,
+        "interpretable_round_threshold": true,
+        "prevalence": 0.24687625957275292,
+        "threshold_m": 1.0
+      },
+      "annual_decline_20m": {
+        "coverage_in_band_1pct_to_25pct": true,
+        "interpretable_round_threshold": true,
+        "prevalence": 0.13657813984824815,
+        "threshold_m": 2.0
+      }
+    },
+    "coverage_band": [
+      0.01,
+      0.25
+    ],
+    "rationale": "round, physically legible metre thresholds (0.5 / 1 / 2 m) are compared; the primary label must sit inside the 1%-25% prevalence band on TRAINING data so both classes are well represented, and 1.0 m is the most interpretable round-metre decline event. Interpretability and coverage, not validation performance, drive this choice.",
+    "recommended_primary_label": "annual_decline_10m",
+    "threshold_m": 1.0
+  },
+  "scopes": {
+    "fold_fold1|train": {
+      "annual_change_m_distribution": {
+        "max": 270.3499755859375,
+        "mean": 0.033987245966072055,
+        "min": -250.49998474121094,
+        "n": 395571,
+        "q1": -8.672999858856198,
+        "q25": -0.7899999618530273,
+        "q5": -3.869999885559082,
+        "q50": 0.019999980926513672,
+        "q75": 0.9000005722045898,
+        "q95": 3.8400001525878906,
+        "q99": 8.450000762939453,
+        "std": 3.126372453291353
+      },
+      "by_threshold": {
+        "annual_decline_05m": {
+          "n_labeled": 395571,
+          "n_negative": 261366,
+          "n_positive": 134205,
+          "prevalence": 0.3392690566295305
+        },
+        "annual_decline_10m": {
+          "n_labeled": 395571,
+          "n_negative": 302234,
+          "n_positive": 93337,
+          "prevalence": 0.2359551129885659
+        },
+        "annual_decline_20m": {
+          "n_labeled": 395571,
+          "n_negative": 345677,
+          "n_positive": 49894,
+          "prevalence": 0.12613159205300692
+        }
+      },
+      "n_examples": 395571,
+      "n_wells": 14946,
+      "role": "training_only_reference"
+    },
+    "fold_fold2|train": {
+      "annual_change_m_distribution": {
+        "max": 270.3499755859375,
+        "mean": 0.09171928097568884,
+        "min": -250.49998474121094,
+        "n": 531054,
+        "q1": -8.799999685287476,
+        "q25": -0.7600001990795135,
+        "q5": -3.8600001335144043,
+        "q50": 0.029999971389770508,
+        "q75": 0.9500000476837158,
+        "q95": 4.079999923706055,
+        "q99": 9.140000343322754,
+        "std": 3.3544608656054558
+      },
+      "by_threshold": {
+        "annual_decline_05m": {
+          "n_labeled": 531054,
+          "n_negative": 347376,
+          "n_positive": 183678,
+          "prevalence": 0.34587443084884023
+        },
+        "annual_decline_10m": {
+          "n_labeled": 531054,
+          "n_negative": 401683,
+          "n_positive": 129371,
+          "prevalence": 0.243611760762559
+        },
+        "annual_decline_20m": {
+          "n_labeled": 531054,
+          "n_negative": 460386,
+          "n_positive": 70668,
+          "prevalence": 0.1330712130969732
+        }
+      },
+      "n_examples": 531054,
+      "n_wells": 22078,
+      "role": "training_only_reference"
+    },
+    "fold_fold3|train": {
+      "annual_change_m_distribution": {
+        "max": 270.3499755859375,
+        "mean": 0.07854443513444452,
+        "min": -250.49998474121094,
+        "n": 679794,
+        "q1": -9.319999694824219,
+        "q25": -0.7900002002716064,
+        "q5": -4.029999732971191,
+        "q50": 0.029999971389770508,
+        "q75": 0.9700002670288086,
+        "q95": 4.210000038146973,
+        "q99": 9.520000457763672,
+        "std": 3.588269135930578
+      },
+      "by_threshold": {
+        "annual_decline_05m": {
+          "n_labeled": 679794,
+          "n_negative": 442846,
+          "n_positive": 236948,
+          "prevalence": 0.34855853390880176
+        },
+        "annual_decline_10m": {
+          "n_labeled": 679794,
+          "n_negative": 511969,
+          "n_positive": 167825,
+          "prevalence": 0.24687625957275292
+        },
+        "annual_decline_20m": {
+          "n_labeled": 679794,
+          "n_negative": 586949,
+          "n_positive": 92845,
+          "prevalence": 0.13657813984824815
+        }
+      },
+      "n_examples": 679794,
+      "n_wells": 24766,
+      "role": "training_only_reference"
+    },
+    "temporal|train": {
+      "annual_change_m_distribution": {
+        "max": 270.3499755859375,
+        "mean": 0.07854443513444452,
+        "min": -250.49998474121094,
+        "n": 679794,
+        "q1": -9.319999694824219,
+        "q25": -0.7900002002716064,
+        "q5": -4.029999732971191,
+        "q50": 0.029999971389770508,
+        "q75": 0.9700002670288086,
+        "q95": 4.210000038146973,
+        "q99": 9.520000457763672,
+        "std": 3.588269135930578
+      },
+      "by_threshold": {
+        "annual_decline_05m": {
+          "n_labeled": 679794,
+          "n_negative": 442846,
+          "n_positive": 236948,
+          "prevalence": 0.34855853390880176
+        },
+        "annual_decline_10m": {
+          "n_labeled": 679794,
+          "n_negative": 511969,
+          "n_positive": 167825,
+          "prevalence": 0.24687625957275292
+        },
+        "annual_decline_20m": {
+          "n_labeled": 679794,
+          "n_negative": 586949,
+          "n_positive": 92845,
+          "prevalence": 0.13657813984824815
+        }
+      },
+      "n_examples": 679794,
+      "n_wells": 24766,
+      "role": "primary"
+    },
+    "temporal|val": {
+      "annual_change_m_distribution": {
+        "max": 173.89999389648438,
+        "mean": -0.37733363944220477,
+        "min": -160.0,
+        "n": 70309,
+        "q1": -12.399999618530273,
+        "q25": -1.1199989318847656,
+        "q5": -5.170000076293945,
+        "q50": -0.08000016212463379,
+        "q75": 0.7000000476837158,
+        "q95": 3.7200002670288086,
+        "q99": 9.347600326538034,
+        "std": 4.624407963570933
+      },
+      "by_threshold": {
+        "annual_decline_05m": {
+          "n_labeled": 70309,
+          "n_negative": 49535,
+          "n_positive": 20774,
+          "prevalence": 0.29546715214268443
+        },
+        "annual_decline_10m": {
+          "n_labeled": 70309,
+          "n_negative": 56161,
+          "n_positive": 14148,
+          "prevalence": 0.20122601658393663
+        },
+        "annual_decline_20m": {
+          "n_labeled": 70309,
+          "n_negative": 62594,
+          "n_positive": 7715,
+          "prevalence": 0.10972990655534853
+        }
+      },
+      "n_examples": 70309,
+      "n_wells": 18116,
+      "note": "predefined robustness check only: prevalence is compared against the training scope; no threshold is chosen from validation and the test splits are never inspected",
+      "role": "predefined_robustness_check"
+    }
+  },
+  "stage": "risk_labels",
+  "test_splits_inspected": false,
+  "threshold_sensitivity": {
+    "annual_decline_05m": {
+      "n_labeled": 679794,
+      "n_negative": 442846,
+      "n_positive": 236948,
+      "n_within_0.10m_of_threshold": 34394,
+      "prevalence": 0.34855853390880176,
+      "share_within_0.10m": 0.050594738994460084,
+      "threshold_m": 0.5
+    },
+    "annual_decline_10m": {
+      "n_labeled": 679794,
+      "n_negative": 511969,
+      "n_positive": 167825,
+      "n_within_0.10m_of_threshold": 22345,
+      "prevalence": 0.24687625957275292,
+      "share_within_0.10m": 0.032870251870419566,
+      "threshold_m": 1.0
+    },
+    "annual_decline_20m": {
+      "n_labeled": 679794,
+      "n_negative": 586949,
+      "n_positive": 92845,
+      "n_within_0.10m_of_threshold": 10077,
+      "prevalence": 0.13657813984824815,
+      "share_within_0.10m": 0.01482360832840537,
+      "threshold_m": 2.0
+    }
+  },
+  "training_only": true
+}

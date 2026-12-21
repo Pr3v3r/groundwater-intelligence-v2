@@ -39,7 +39,31 @@
     "robust_z_threshold": 6.0,
     "train_max_year": 2018
   },
+  "risk": {
+    "disclaimer": "Experimental physical decline-event thresholds for this project; NOT official CGWB classifications.",
+    "label_thresholds_m": [
+      [
+        "annual_decline_05m",
+        0.5
+      ],
+      [
+        "annual_decline_10m",
+        1.0
+      ],
+      [
+        "annual_decline_20m",
+        2.0
+      ]
+    ],
+    "min_annual_changes_for_frequency": 1,
+    "min_points_for_trend": 2,
+    "primary_label": "annual_decline_10m",
+    "primary_threshold_m": 1.0,
+    "sustained_cumulative_threshold_m": 1.0,
+    "sustained_window_seasons": 12
+  },
   "splits": {
+    "allow_membership_change": false,
     "blind_frac": 0.25,
     "block_size_deg": 2.0,
     "folds": [

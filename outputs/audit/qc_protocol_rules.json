@@ -1,0 +1,119 @@
+{
+  "n_scopes": 7,
+  "perturbation_guarantee": "changing observations outside a scope's training mask cannot change that scope's fitted thresholds (tests/test_hardening.py)",
+  "policy": "one statistical QC fit per protocol/fold scope; no shared thresholds across scopes; held-out wells never contribute",
+  "scopes": {
+    "fold_fold1": {
+      "fitted_on": "489087 training observations of scope 'fold_fold1'",
+      "global_quantile_high": 104.44655752563436,
+      "global_quantile_low": -0.07000000029802322,
+      "global_quantile_probs": [
+        0.001,
+        0.999
+      ],
+      "held_out_wells_excluded": true,
+      "min_train_obs_for_well_z": 5,
+      "n_train_observations": 489087,
+      "n_wells_with_robust_rule": 13174,
+      "note": "Scope-local fit: observations outside this scope (other partitions / later periods) never influence these thresholds.",
+      "robust_z_threshold": 6.0,
+      "scope": "fold_fold1"
+    },
+    "fold_fold2": {
+      "fitted_on": "673874 training observations of scope 'fold_fold2'",
+      "global_quantile_high": 108.66143106078908,
+      "global_quantile_low": -0.05000000074505806,
+      "global_quantile_probs": [
+        0.001,
+        0.999
+      ],
+      "held_out_wells_excluded": true,
+      "min_train_obs_for_well_z": 5,
+      "n_train_observations": 673874,
+      "n_wells_with_robust_rule": 21349,
+      "note": "Scope-local fit: observations outside this scope (other partitions / later periods) never influence these thresholds.",
+      "robust_z_threshold": 6.0,
+      "scope": "fold_fold2"
+    },
+    "fold_fold3": {
+      "fitted_on": "853309 training observations of scope 'fold_fold3'",
+      "global_quantile_high": 110.21383990478594,
+      "global_quantile_low": 0.0,
+      "global_quantile_probs": [
+        0.001,
+        0.999
+      ],
+      "held_out_wells_excluded": true,
+      "min_train_obs_for_well_z": 5,
+      "n_train_observations": 853309,
+      "n_wells_with_robust_rule": 24080,
+      "note": "Scope-local fit: observations outside this scope (other partitions / later periods) never influence these thresholds.",
+      "robust_z_threshold": 6.0,
+      "scope": "fold_fold3"
+    },
+    "spatial": {
+      "fitted_on": "595537 training observations of scope 'spatial'",
+      "global_quantile_high": 109.2092789306648,
+      "global_quantile_low": 0.0,
+      "global_quantile_probs": [
+        0.001,
+        0.999
+      ],
+      "held_out_wells_excluded": true,
+      "min_train_obs_for_well_z": 5,
+      "n_train_observations": 595537,
+      "n_wells_with_robust_rule": 16798,
+      "note": "Scope-local fit: observations outside this scope (other partitions / later periods) never influence these thresholds.",
+      "robust_z_threshold": 6.0,
+      "scope": "spatial"
+    },
+    "spatial_block": {
+      "fitted_on": "675530 training observations of scope 'spatial_block'",
+      "global_quantile_high": 112.35883676910478,
+      "global_quantile_low": 0.0,
+      "global_quantile_probs": [
+        0.001,
+        0.999
+      ],
+      "held_out_wells_excluded": true,
+      "min_train_obs_for_well_z": 5,
+      "n_train_observations": 675530,
+      "n_wells_with_robust_rule": 18846,
+      "note": "Scope-local fit: observations outside this scope (other partitions / later periods) never influence these thresholds.",
+      "robust_z_threshold": 6.0,
+      "scope": "spatial_block"
+    },
+    "spatiotemporal": {
+      "fitted_on": "595537 training observations of scope 'spatiotemporal'",
+      "global_quantile_high": 109.2092789306648,
+      "global_quantile_low": 0.0,
+      "global_quantile_probs": [
+        0.001,
+        0.999
+      ],
+      "held_out_wells_excluded": true,
+      "min_train_obs_for_well_z": 5,
+      "n_train_observations": 595537,
+      "n_wells_with_robust_rule": 16798,
+      "note": "Scope-local fit: observations outside this scope (other partitions / later periods) never influence these thresholds.",
+      "robust_z_threshold": 6.0,
+      "scope": "spatiotemporal"
+    },
+    "temporal": {
+      "fitted_on": "853309 training observations of scope 'temporal'",
+      "global_quantile_high": 110.21383990478594,
+      "global_quantile_low": 0.0,
+      "global_quantile_probs": [
+        0.001,
+        0.999
+      ],
+      "held_out_wells_excluded": true,
+      "min_train_obs_for_well_z": 5,
+      "n_train_observations": 853309,
+      "n_wells_with_robust_rule": 24080,
+      "note": "Scope-local fit: observations outside this scope (other partitions / later periods) never influence these thresholds.",
+      "robust_z_threshold": 6.0,
+      "scope": "temporal"
+    }
+  }
+}

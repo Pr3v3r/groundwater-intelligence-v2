@@ -8,6 +8,10 @@ All metrics are reported two ways where meaningful (GW2 addendum #3):
 
 Metrics: MAE (m), RMSE (m), median absolute error (m), R², mean signed error
 (m; positive = prediction above actual depth), sample/well coverage.
+
+GW2.5 adds pure-numpy binary-classification metrics (average precision,
+ROC-AUC, Brier score, precision/recall/F1/balanced accuracy/confusion
+matrix) used by the development-only risk-label evaluation.
 """
 
 from __future__ import annotations
@@ -16,6 +20,20 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+
+
+def _r2_array(sse: np.ndarray, sst: np.ndarray) -> np.ndarray:
+    """R² = 1 - SSE/SST with an *undefined* marker (NaN) where SST == 0.
+
+    The denominator is sanitised **before** the division, so neither
+    divide-by-zero nor invalid-division warnings are ever emitted, and every
+    entry with SST > 0 returns bit-identical values to a plain division
+    (GW2.5 A6 — warnings fixed without changing valid metric results).
+    """
+    sse = np.asarray(sse, dtype=np.float64)
+    sst = np.asarray(sst, dtype=np.float64)
+    denom = np.where(sst > 0.0, sst, np.nan)
+    return 1.0 - sse / denom
 
 
 def regression_metrics(y: np.ndarray, p: np.ndarray) -> dict[str, float]:
@@ -67,10 +85,13 @@ def well_weighted_metrics(df: pd.DataFrame, y_col: str, p_col: str,
         "median_ae": g["ae"].median(),
         "mse_signed": g["err"].mean(),
     })
-    sst = g["y_dev2"].sum()
-    sse = g["se"].sum()
-    r2 = np.where(sst > 0, 1.0 - sse.to_numpy() / sst.to_numpy(), np.nan)
-    per_well["r2"] = r2
+    sst = g["y_dev2"].sum().to_numpy(dtype=np.float64)
+    sse = g["se"].sum().to_numpy(dtype=np.float64)
+    # R² is undefined when a well has no target variance (sst == 0).  The
+    # denominator is replaced by NaN *before* the division so no division-by-
+    # zero / invalid-division warning is ever raised, and every well with
+    # sst > 0 keeps the exact same value as before (GW2.5 A6).
+    per_well["r2"] = _r2_array(sse, sst)
     valid_r2 = per_well["r2"].dropna()
     return {
         "n_wells": int(len(per_well)),
@@ -104,7 +125,11 @@ def per_well_metrics(df: pd.DataFrame, y_col: str, p_col: str,
     }).reset_index()
     sst = g["y_dev2"].sum().reindex(out[well_col]).to_numpy()
     sse = g["se"].sum().reindex(out[well_col]).to_numpy()
-    out["r2"] = np.where(sst > 0, 1.0 - sse / np.maximum(sst, 1e-12), np.nan)
+    # Preserve the historical denominator floor (max(sst, 1e-12)) for wells
+    # with SST > 0 while returning NaN (never dividing) for zero-variance
+    # wells — identical values, no division warnings (GW2.5 A6).
+    denom = np.where(sst > 0, np.maximum(sst, 1e-12), np.nan)
+    out["r2"] = 1.0 - sse / denom
     return out
 
 
@@ -147,3 +172,118 @@ def evaluate_prediction_frame(df: pd.DataFrame, pred_cols: dict[str, str],
         }
     out["n_any_prediction"] = int(any_pred.sum())
     return out
+
+
+# ---------------------------------------------------------------------------
+# Binary classification metrics (GW2.5 Part B — development-only evaluation)
+#
+# Pure-numpy implementations so the risk-label stage has no extra
+# dependencies.  Ranking metrics (average precision, ROC-AUC) handle tied
+# scores the same way as scikit-learn's non-interpolated variants; the test
+# suite cross-checks them against scikit-learn when it is importable.
+# ---------------------------------------------------------------------------
+def average_precision(y_true: np.ndarray, score: np.ndarray) -> float | None:
+    """Non-interpolated average precision (area under the PR curve).
+
+    Returns ``None`` when the positive class is absent (undefined).
+    """
+    y = np.asarray(y_true, dtype=np.int64)
+    s = np.asarray(score, dtype=np.float64)
+    n = len(y)
+    n_pos = int(y.sum())
+    if n == 0 or n_pos == 0:
+        return None
+    order = np.argsort(-s, kind="stable")
+    ys, ss = y[order], s[order]
+    # cumulative counts at the last position of each distinct score
+    last = np.flatnonzero(np.diff(ss))          # boundaries between scores
+    idx = np.concatenate((last, [n - 1]))
+    tp = np.cumsum(ys)[idx]
+    precision = tp / (idx + 1)
+    recall = tp / n_pos
+    prev_recall = np.concatenate(([0.0], recall[:-1]))
+    return float(np.sum((recall - prev_recall) * precision))
+
+
+def roc_auc(y_true: np.ndarray, score: np.ndarray) -> float | None:
+    """ROC-AUC via the rank statistic (average ranks for tied scores).
+
+    Returns ``None`` when either class is absent (undefined).
+    """
+    y = np.asarray(y_true, dtype=np.int64)
+    s = np.asarray(score, dtype=np.float64)
+    n_pos = int(y.sum())
+    n_neg = int(len(y) - n_pos)
+    if n_pos == 0 or n_neg == 0:
+        return None
+    order = np.argsort(s, kind="stable")
+    ranks = np.empty(len(s), dtype=np.float64)
+    ranks[order] = np.arange(1, len(s) + 1, dtype=np.float64)
+    # average ranks within tied score groups
+    sorted_s = s[order]
+    starts = np.concatenate(([0], np.flatnonzero(np.diff(sorted_s)) + 1))
+    ends = np.concatenate((starts[1:], [len(s)]))
+    for a, b in zip(starts, ends):
+        if b - a > 1:
+            avg = (a + 1 + b) / 2.0
+            ranks[order[a:b]] = avg
+    sum_pos_ranks = float(ranks[y == 1].sum())
+    auc = (sum_pos_ranks - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
+    return float(auc)
+
+
+def brier_score(y_true: np.ndarray, prob: np.ndarray) -> float | None:
+    """Brier score (mean squared error of a probability forecast)."""
+    y = np.asarray(y_true, dtype=np.float64)
+    p = np.asarray(prob, dtype=np.float64)
+    if len(y) == 0:
+        return None
+    return float(np.mean((p - y) ** 2))
+
+
+def binary_classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, Any]:
+    """Thresholded binary metrics + confusion matrix (rows=true, cols=pred).
+
+    Undefined ratios (no predicted/actual positives) are reported as 0.0 and
+    explicitly counted in ``n_undefined_ratios`` rather than being hidden.
+    """
+    y = np.asarray(y_true, dtype=np.int64)
+    p = np.asarray(y_pred, dtype=np.int64)
+    tp = int(((y == 1) & (p == 1)).sum())
+    fp = int(((y == 0) & (p == 1)).sum())
+    fn = int(((y == 1) & (p == 0)).sum())
+    tn = int(((y == 0) & (p == 0)).sum())
+    n = int(len(y))
+    n_undef = 0
+    if tp + fp > 0:
+        precision = tp / (tp + fp)
+    else:
+        precision, n_undef = 0.0, n_undef + 1
+    if tp + fn > 0:
+        recall = tp / (tp + fn)
+    else:
+        recall, n_undef = 0.0, n_undef + 1
+    if precision + recall > 0:
+        f1 = 2 * precision * recall / (precision + recall)
+    else:
+        f1 = 0.0
+    recalls = []
+    if tp + fn > 0:
+        recalls.append(recall)                      # sensitivity
+    if tn + fp > 0:
+        recalls.append(tn / (tn + fp))              # specificity
+    balanced = float(np.mean(recalls)) if recalls else float("nan")
+    return {
+        "n": n,
+        "n_positive": int((y == 1).sum()),
+        "n_negative": int((y == 0).sum()),
+        "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+        "confusion_matrix": [[tn, fp], [fn,tp]],
+        "precision": float(precision),
+        "recall": float(recall),
+        "f1": float(f1),
+        "balanced_accuracy": balanced,
+        "accuracy": float((tp + tn) / n) if n else float("nan"),
+        "n_undefined_ratios": n_undef,
+        "undefined_ratio_policy": "reported as 0.0 (never silently dropped)",
+    }

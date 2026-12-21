@@ -1,0 +1,13 @@
+{
+  "concepts": {
+    "annual_decline_event": "A single same-season year-over-year increase in groundwater depth at or above a physical threshold (0.5 / 1.0 / 2.0 m). It describes one observed change, not a trend and not a cause.",
+    "extraction_based_cgwb_categories": "Official CGWB classifications are derived from extraction (category / stage of groundwater development, extraction vs recharge, long-term monitoring assessment). They require abstraction and recharge data that this repository does not hold, so no CGWB category is computed, predicted or validated here.",
+    "relationship": "The experimental labels are decline-event indicators derived from observed water-level changes. They may be *consistent with* deterioration or with extraction pressure but they are neither necessary nor sufficient for any of the concepts above.",
+    "storage_depletion": "A long-run reduction of aquifer storage. It is a physical, multi-year, spatially aggregated quantity that this dataset cannot measure directly: seasonal depths at scattered wells with no specific-yield, abstraction or recharge terms are not a storage measurement. Nothing in GW2/GW2.5 estimates storage depletion.",
+    "sustained_deterioration": "A multi-year same-season deterioration: cumulative depth increase over a complete three-year window plus a positive Theil-Sen slope. Distinguished from a single-year decline event because it requires persistence across three observations of the same season."
+  },
+  "disclaimer": "Experimental physical decline-event thresholds for this project; NOT official CGWB classifications.",
+  "part": "B4 concept definitions",
+  "stage": "risk_labels",
+  "validation_statement": "No external or fabricated validation was performed: no CGWB report figures, no district rankings and no official thresholds were reproduced, approximated or claimed. Any future comparison to official categories must use independently obtained official data and be labelled as such."
+}

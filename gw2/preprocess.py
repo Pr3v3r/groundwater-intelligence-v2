@@ -80,19 +80,28 @@ def fit_protocol_preprocessing(cfg: Config, train_examples: pd.DataFrame) -> dic
 
 
 def run_preprocess(cfg: Config, examples: pd.DataFrame,
-                   manifests: dict[str, pd.DataFrame]) -> dict[str, Any]:
-    """Stage: fit training-only preprocessing artifacts (one per protocol)."""
+                   manifests: dict[str, Any]) -> dict[str, Any]:
+    """Stage: fit training-only preprocessing artifacts (one per protocol/fold).
+
+    GW2.5 A1: every expanding fold gets its OWN artifacts (numeric/categorical
+    statistics and subgroup thresholds fitted on that fold's training split
+    only), so a fold's thresholds can never be influenced by observations
+    after that fold's training cutoff.
+    """
     out = cfg.output_dir / "preprocess"
     out.mkdir(parents=True, exist_ok=True)
+    scopes = list(cfg.splits.protocols) + [f"fold_{f['name']}" for f in cfg.splits.folds]
     artifacts: dict[str, Any] = {}
-    for protocol in cfg.splits.protocols:
+    for protocol in scopes:
         man = manifests[protocol]
         train_ids = man.loc[man["split"] == "train", "example_id"]
         train_ex = examples[examples["example_id"].isin(train_ids)]
         art = fit_protocol_preprocessing(cfg, train_ex)
+        art["fit_scope"] = protocol
         artifacts[protocol] = art
         write_json(out / f"preprocess_{protocol}.json", art)
     write_json(out / "thresholds.json", {
         p: a["thresholds"] for p, a in artifacts.items()})
-    log(f"preprocess: fitted training-only artifacts for {len(artifacts)} protocols")
+    log(f"preprocess: fitted training-only artifacts for {len(artifacts)} scopes "
+        f"({', '.join(scopes)})")
     return artifacts

@@ -13,7 +13,8 @@ proposed windows were **locked unchanged**:
 - train: target years ≤ 2018 (origins ≤ period 75, Nov-2018)
 - validation: 2019–2021 (origins ≥ 76)
 - test: 2022–2024 — **locked**, evaluated once via `--final`
-  (full chain + `evaluate-final`)
+  (full chain + `evaluate-final`) — **reserved for GW6**, never run during
+  development (GW2.5: no test inspection)
 
 ## Protocols (7 manifests)
 
@@ -74,9 +75,32 @@ years, blind counts, history/QC-clean counts):
 
 Manifests carry `has_history`: an example with `has_history=false` in a
 spatial split is an **unseen well with no training history**
-(`cold_start_unmonitored` in subgroup metrics), distinct from wells that
-simply lack a season. Temporal splits have history for ~97–100 % of
-examples (train h1: 658,802 / 676,616 with history).
+(`no_prior_history` in subgroup metrics — renamed from
+`cold_start_unmonitored` in GW2.5 A6: the observation at the origin is
+always available, so these examples lack *prior* history rather than being
+predictions at unmonitored locations), distinct from wells that simply lack
+a season. Temporal splits have history for ~97–100 % of examples
+(train h1: 658,802 / 676,616 with history).
+
+## Lock, annotations and reconciliation (GW2.5 A4/A7)
+
+- `manifest_lock.json` is **versioned** (`lock_version: 2`) and records two
+  fingerprints per manifest: `sha256` (file bytes) and `membership_sha256`
+  (over the immutable `MANIFEST_COLUMNS` only). Mutable QC annotations
+  (`has_history`, `qc_clean_example`) are excluded from the membership
+  fingerprint, so an annotation-only change is a *versioned replacement*
+  that preserves the prior lock and manifests (`manifest_lock_v1.json`,
+  `outputs/splits/v1/`), while a **membership** change hard-fails unless
+  `splits.allow_membership_change` is set.
+- `manifest_verification.json` compares the on-disk manifests against the
+  frozen GW2 lock before anything is written; a mismatch raises `SplitError`.
+- `population_reconciliation.json` (+ `.csv`) assigns **every** example of
+  each protocol exactly one category (train / validation / test /
+  embargoed / excluded_*), checks the categories sum to the total, that the
+  manifest row count is reproduced, and that `excluded_other == 0`.
+- `missingness_denominators.json` states the denominator of every
+  seasonal-missingness figure (expected seasonal slots vs eligible
+  examples with an exact target).
 
 ## Determinism
 

@@ -14,11 +14,24 @@ Baselines (no learned models — advanced ML is deferred to GW3):
 5. ``train_regional_median``      state median (fallback: global median) over
                                  TRAINING-period observations of the
                                  protocol's training partition only.
+                                 **Every expanding fold fits its own
+                                 regional/global medians on its own
+                                 permitted training observations** (GW2.5 A1)
+                                 — fold predictions never read observations
+                                 after that fold's training cutoff.
 
 Every baseline uses only information available at the forecast origin; exact
 target alignment comes from the manifest (never "next available observation").
 Predictions are computed once for all examples; evaluation joins them with a
 frozen manifest.
+
+GW2.5 A3 — coverage: ``seasonal_persistence`` and ``seasonal_median`` are
+reported three ways: on their **native support** (unchanged), on the
+**common support** shared by all native baselines, and on the **full
+eligible population** through an explicit persistence fallback
+(``pred_seasonal_persistence_fallback`` / ``pred_seasonal_median_fallback``).
+Native predictions and native coverage metrics are preserved untouched;
+fallback counts are reported per protocol and horizon.
 """
 
 from __future__ import annotations
@@ -29,9 +42,10 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from gw2.config import Config
+from gw2.config import Config, period_index, SEASONS
 from gw2.metrics import (evaluate_prediction_frame, per_well_metrics,
                          regression_metrics, well_weighted_metrics)
+from gw2.qc import statistical_flags
 from gw2.utils import log, write_csv_gz, write_json
 
 PRED_COLS = {
@@ -46,6 +60,26 @@ GMEDIAN_COLS = {
     "spatial_block": "pred_train_regional_median_blocks",
     "spatiotemporal": "pred_train_regional_median_groups",
 }
+# Expanding folds each get their OWN regional/global median column, fitted on
+# that fold's permitted training observations only (GW2.5 A1).
+def gmedian_col(protocol: str, cfg: Config) -> str:
+    """Prediction column holding the train-only regional median of ``protocol``."""
+    if protocol in GMEDIAN_COLS:
+        return GMEDIAN_COLS[protocol]
+    # expanding folds (and any future protocol) use the uniform naming scheme
+    return f"pred_train_regional_median_{protocol}"
+
+# Full-population fallback columns (GW2.5 A3): native column -> fallback column
+FALLBACK_COLS = {
+    "seasonal_persistence": ("pred_seasonal_persistence",
+                             "pred_seasonal_persistence_fallback"),
+    "seasonal_median": ("pred_seasonal_median", "pred_seasonal_median_fallback"),
+}
+# Audit-provided full-coverage references (independent GW2 audit, temporal
+# validation split).  They are *verified* by the evaluation stage, never used
+# as an input to any metric (GW2.5 A3).
+AUDIT_FULL_COVERAGE_MAE = {"h1": 1.9759, "h2": 2.2592, "h4": 1.9621}
+AUDIT_REFERENCE_TOLERANCE = 1e-4
 
 
 # ---------------------------------------------------------------------------
@@ -159,6 +193,20 @@ def compute_predictions(cfg: Config, obs: pd.DataFrame, examples: pd.DataFrame,
     out["pred_seasonal_persistence"] = pred_sp
     out["pred_seasonal_median"] = pred_sm
 
+    # --- GW2.5 A3: explicit persistence fallback for full coverage -------
+    # Native columns above are untouched; the *_fallback columns keep the
+    # native value where it exists and substitute the persistence prediction
+    # (always available: current depth at the origin) where it does not.
+    persistence = out["pred_persistence"].to_numpy(dtype=np.float32)
+    out["pred_seasonal_persistence_fallback"] = np.where(
+        np.isnan(pred_sp), persistence, pred_sp).astype(np.float32)
+    out["pred_seasonal_median_fallback"] = np.where(
+        np.isnan(pred_sm), persistence, pred_sm).astype(np.float32)
+    out.attrs["seasonal_fallback_counts"] = {
+        "seasonal_persistence": int(np.isnan(pred_sp).sum()),
+        "seasonal_median": int(np.isnan(pred_sm).sum()),
+    }
+
     # --- historical trend (fallback: seasonal median -> persistence) ----
     trend = _trend_from_prefix(obs, examples["well_idx"].to_numpy(np.int64),
                                origins, examples["target_period"].to_numpy(np.int64),
@@ -182,7 +230,10 @@ def compute_predictions(cfg: Config, obs: pd.DataFrame, examples: pd.DataFrame,
     train_wells = set(obs.loc[obs["period_index"] <= cfg.train_cutoff_period,
                               "canonical_well_id"].astype(str).unique())
     well_str = obs["canonical_well_id"].astype(str).to_numpy()
-    is_train_well = np.isin(well_str, list(train_wells))
+    # pandas .isin(set) hashes the keys: ~0.02 s where np.isin on an object
+    # array of strings needs >5 min on this dataset (GW2.5 perf fix; identical
+    # result — see tests/test_hardening.py::test_well_membership_masks_are_fast)
+    is_train_well = obs["canonical_well_id"].isin(train_wells).to_numpy()
 
     group_part = parts["group_partition"]
     block_of = parts["well_block"]
@@ -200,12 +251,28 @@ def compute_predictions(cfg: Config, obs: pd.DataFrame, examples: pd.DataFrame,
         "pred_train_regional_median_blocks": in_train_block & (obs["period_index"].to_numpy()
                                                                <= cfg.train_cutoff_period),
     }
+    # --- GW2.5 A1: one regional/global median fit per expanding fold ----
+    # Each fold fits on ITS OWN permitted training observations (periods at
+    # or before that fold's training cutoff), so perturbing observations
+    # after an earlier fold's cutoff cannot change that fold's predictions.
+    period_arr = obs["period_index"].to_numpy()
+    for fold in cfg.splits.folds:
+        fold_cutoff = period_index(int(fold["train_max_year"]), SEASONS[-1])
+        fold_wells = set(obs.loc[period_arr <= fold_cutoff, "canonical_well_id"]
+                         .astype(str).unique())
+        fold_mask = (obs["canonical_well_id"].isin(fold_wells).to_numpy()
+                     & (period_arr <= fold_cutoff))
+        variants[gmedian_col(f"fold_{fold['name']}", cfg)] = fold_mask
+
     ex_state = examples["state"].astype("string").fillna("__MISSING__")
     for col, mask in variants.items():
         state_med, global_med = _train_regional_medians_masked(obs, mask)
         pred = ex_state.map(state_med).astype(np.float32)
         pred = pred.fillna(np.float32(global_med))
         out[col] = pred.to_numpy(dtype=np.float32)
+
+    out.attrs["regional_median_fits"] = {
+        col: {"n_training_observations": int(mask.sum())} for col, mask in variants.items()}
 
     log(f"baselines: {len(out)} example predictions "
         f"(trend unavailable: {n_trend_fallback} -> seasonal median: {n_seasonal_fallback}, "
@@ -237,8 +304,16 @@ def _join_for_evaluation(manifest: pd.DataFrame, examples: pd.DataFrame,
 
 
 def subgroup_metrics(df: pd.DataFrame, pred_cols: dict[str, str],
-                     thresholds: dict[str, Any]) -> pd.DataFrame:
-    """Addendum #4/#5: subgroup evaluation with train-fitted/documented cuts."""
+                     thresholds: dict[str, Any],
+                     qc_clean: pd.Series | None = None) -> pd.DataFrame:
+    """Addendum #4/#5: subgroup evaluation with train-fitted/documented cuts.
+
+    ``qc_clean`` (optional) is the scope-aware QC-clean mask for this
+    protocol (physical + origin-safe history + that protocol's own
+    statistical fit); it defaults to the manifest's protocol-independent
+    ``qc_clean_example`` annotation.  It only ever *labels* a sensitivity
+    subgroup — the primary population stays complete.
+    """
     rows: list[dict[str, Any]] = []
 
     dims: list[tuple[str, pd.Series]] = []
@@ -252,14 +327,19 @@ def subgroup_metrics(df: pd.DataFrame, pred_cols: dict[str, str],
     dims.append(("historical_coverage",
                  pd.Series(np.where(df["n_hist_obs"] < sparse_max,
                                     "sparse_history", "adequate_history"), index=df.index)))
+    # GW2.5 A6: the observation at the origin is always available — an
+    # example without *prior* history is simply a no-prior-history example,
+    # not a prediction at an unmonitored location.
     dims.append(("history_availability_at_origin",
                  pd.Series(np.where(df["has_history"].fillna(False).astype(bool),
-                                    "with_history", "cold_start_unmonitored"), index=df.index)))
+                                    "with_history", "no_prior_history"), index=df.index)))
     # qc_population partitions the (complete eligible) evaluation population
     # into the QC-clean sensitivity subset and the flagged remainder; the
     # complete eligible population itself is the overall (unsplit) metrics.
+    clean_mask = (qc_clean if qc_clean is not None
+                  else df["qc_clean_example"]).fillna(False).astype(bool)
     dims.append(("qc_population",
-                 pd.Series(np.where(df["qc_clean_example"].fillna(False).astype(bool),
+                 pd.Series(np.where(clean_mask,
                                     "qc_clean_sensitivity", "qc_flagged_remainder"),
                            index=df.index)))
     for col in ("target_season", "state", "agency"):
@@ -286,13 +366,55 @@ def subgroup_metrics(df: pd.DataFrame, pred_cols: dict[str, str],
     return pd.DataFrame(rows)
 
 
+def scope_qc_clean(joined: pd.DataFrame, qc_fit: dict[str, Any] | None,
+                   cfg: Config) -> pd.Series:
+    """Scope-aware QC-clean mask for one protocol's evaluation population.
+
+    = manifest annotation (documented physical + origin-safe per-well flags
+    at origin AND target) AND this protocol's own training-fitted statistical
+    rules applied at the origin and at the target.  When no scope fit is
+    supplied (hermetic unit tests) the manifest annotation alone is used.
+    """
+    base = joined["qc_clean_example"].fillna(False).astype(bool)
+    if qc_fit is None:
+        return base
+    stat_origin = np.asarray(statistical_flags(
+        joined["depth_current"].to_numpy(dtype=np.float64),
+        joined["canonical_well_id"].to_numpy(), qc_fit, cfg), dtype=bool)
+    stat_target = np.asarray(statistical_flags(
+        joined["target_depth"].to_numpy(dtype=np.float64),
+        joined["canonical_well_id"].to_numpy(), qc_fit, cfg), dtype=bool)
+    return pd.Series(base.to_numpy() & stat_origin & stat_target, index=joined.index)
+
+
 def evaluate_split(cfg: Config, joined: pd.DataFrame, pred_cols: dict[str, str],
-                   thresholds: dict[str, Any]) -> tuple[dict[str, Any], pd.DataFrame,
-                                                        pd.DataFrame, pd.DataFrame]:
+                   thresholds: dict[str, Any],
+                   qc_fit: dict[str, Any] | None = None
+                   ) -> tuple[dict[str, Any], pd.DataFrame,
+                              pd.DataFrame, pd.DataFrame]:
     """Metrics for one (protocol, split): pooled + well-weighted + subgroups."""
+    qc_clean = scope_qc_clean(joined, qc_fit, cfg)
+
     overall: dict[str, Any] = {}
     for horizon, sub in joined.groupby("horizon", observed=True):
-        overall[f"h{int(horizon)}"] = evaluate_prediction_frame(sub, pred_cols)
+        entry = evaluate_prediction_frame(sub, pred_cols)
+        # GW2.5 A3 — full-population fallback views for the seasonal baselines
+        fb_entry: dict[str, Any] = {}
+        for name, (native_col, fb_col) in FALLBACK_COLS.items():
+            n_fallback = int(sub[native_col].isna().sum())
+            fb_entry[name] = {
+                "n_predicted": int(len(sub)),
+                "n_fallback_used": n_fallback,
+                "coverage": float(len(sub) / len(sub)) if len(sub) else float("nan"),
+                "fallback_rule": "persistence (current depth at origin) where the "
+                                 "native seasonal prediction is unavailable",
+                "native_n_predicted": int(sub[native_col].notna().sum()),
+                "metrics_observation_weighted": regression_metrics(
+                    sub["target_depth"].to_numpy(), sub[fb_col].to_numpy()),
+                "metrics_well_weighted": well_weighted_metrics(sub, "target_depth", fb_col),
+            }
+        entry["full_population_fallback"] = fb_entry
+        overall[f"h{int(horizon)}"] = entry
 
     # state-level and season-level errors (observation-weighted)
     rows = []
@@ -322,18 +444,22 @@ def evaluate_split(cfg: Config, joined: pd.DataFrame, pred_cols: dict[str, str],
                 pw_frames.append(pw)
     per_well = pd.concat(pw_frames, ignore_index=True) if pw_frames else pd.DataFrame()
 
-    subgroups = subgroup_metrics(joined, pred_cols, thresholds)
+    subgroups = subgroup_metrics(joined, pred_cols, thresholds, qc_clean=qc_clean)
     return overall, state_season, per_well, subgroups
 
 
 def run_evaluation(cfg: Config, examples: pd.DataFrame, predictions: pd.DataFrame,
                    manifests: dict[str, pd.DataFrame], artifacts: dict[str, Any],
+                   qc_fits: dict[str, Any] | None = None,
                    final: bool = False) -> dict[str, Any]:
     """Stage: evaluation.
 
     Development run (``final=False``) evaluates validation splits (and the
     expanding-window folds).  ``final=True`` performs the single locked test
     evaluation; its output file is written once and guarded.
+
+    ``qc_fits`` maps protocol/fold name -> statistical QC fit for that scope
+    (fitted on that scope's training partition only; GW2.5 A2).
     """
     out = cfg.output_dir / "baselines"
     out.mkdir(parents=True, exist_ok=True)
@@ -346,8 +472,10 @@ def run_evaluation(cfg: Config, examples: pd.DataFrame, predictions: pd.DataFram
                 "re-inspect test results (GW2 restriction: no repeated test inspection). "
                 "Delete the lock only with explicit human approval.")
     all_pred_cols = dict(PRED_COLS)
+    qc_fits = qc_fits or {}
 
-    report: dict[str, Any] = {"final": final, "protocols": {}}
+    report: dict[str, Any] = {"final": final, "protocols": {},
+                              "fallback_accounting": {}}
 
     eval_specs: list[tuple[str, str]] = []
     for protocol in cfg.splits.protocols:
@@ -356,6 +484,17 @@ def run_evaluation(cfg: Config, examples: pd.DataFrame, predictions: pd.DataFram
         for fold in cfg.splits.folds:
             eval_specs.append((f"fold_{fold['name']}", "val"))
 
+    reference_check: dict[str, Any] = {
+        "reference": AUDIT_FULL_COVERAGE_MAE,
+        "tolerance_m": AUDIT_REFERENCE_TOLERANCE,
+        "provenance": "independent GW2 audit: full-coverage (persistence-fallback) "
+                      "seasonal_persistence MAE on the temporal validation split",
+        "note": "references are verification targets only; every metric below is "
+                "computed from the corrected pipeline outputs, never copied",
+        "population": "temporal|val",
+        "by_horizon": {},
+    }
+
     for protocol, split in eval_specs:
         man = manifests[protocol]
         sub_man = man[man["split"] == split]
@@ -363,20 +502,18 @@ def run_evaluation(cfg: Config, examples: pd.DataFrame, predictions: pd.DataFram
             continue
         joined = _join_for_evaluation(sub_man, examples, predictions)
 
-        # protocol-specific training-only regional median column
+        # protocol-specific training-only regional median column (each
+        # expanding fold has its own — GW2.5 A1)
         pred_cols = dict(all_pred_cols)
-        if protocol.startswith("fold_"):
-            gcol = "pred_train_regional_median"   # folds follow the temporal partition
-        else:
-            gcol = GMEDIAN_COLS[protocol]
+        gcol = gmedian_col(protocol, cfg)
         pred_cols["train_regional_median"] = gcol
 
-        thresholds = artifacts.get(
-            "temporal" if protocol.startswith("fold_") else protocol, {}
-        ).get("thresholds", {})
+        # thresholds fitted on THIS protocol's/fold's training split only
+        thresholds = (artifacts.get(protocol) or {}).get("thresholds", {})
+        qc_fit = qc_fits.get(protocol)
 
         overall, state_season, per_well, subgroups = evaluate_split(
-            cfg, joined, pred_cols, thresholds)
+            cfg, joined, pred_cols, thresholds, qc_fit=qc_fit)
 
         key = f"{protocol}|{split}"
         report["protocols"][key] = {
@@ -385,12 +522,41 @@ def run_evaluation(cfg: Config, examples: pd.DataFrame, predictions: pd.DataFram
             "blind_examples": int(joined["blind"].sum()) if "blind" in joined else 0,
             "metrics_by_horizon": overall,
             "thresholds_used": thresholds,
+            "qc_scope": {
+                "statistical_fit": protocol if qc_fit is not None else None,
+                "fit_fitted_on": (qc_fit or {}).get("rules", {}).get("fitted_on"),
+                "n_statistical_rules": (qc_fit or {}).get("rules", {}).get(
+                    "n_wells_with_robust_rule"),
+                "annotation": "qc_clean_example (physical + origin-safe per-well, "
+                              "origin AND target)",
+            },
             "population": "complete eligible evaluation population "
                           "(identity-quarantined records excluded upstream)",
         }
+        report["fallback_accounting"][key] = {
+            h: {name: v["n_fallback_used"]
+                for name, v in entry["full_population_fallback"].items()}
+            for h, entry in overall.items()
+        }
+
+        # GW2.5 A3: verify the audit's full-coverage references (temporal val)
+        if protocol == "temporal" and split == "val":
+            for h, entry in overall.items():
+                got = entry["full_population_fallback"]["seasonal_persistence"][
+                    "metrics_observation_weighted"]["mae"]
+                exp = AUDIT_FULL_COVERAGE_MAE.get(h)
+                reference_check["by_horizon"][h] = {
+                    "computed_full_coverage_mae": got,
+                    "audit_reference_mae": exp,
+                    "abs_difference": (abs(got - exp) if exp is not None else None),
+                    "within_tolerance": bool(exp is not None
+                                             and abs(got - exp) <= AUDIT_REFERENCE_TOLERANCE),
+                }
+
         write_csv_gz(joined[["example_id", "canonical_well_id", "horizon", "state", "agency",
                              "target_season", "target_depth", "change_target"]
-                            + list(pred_cols.values())],
+                            + list(pred_cols.values())
+                            + [FALLBACK_COLS[n][1] for n in FALLBACK_COLS]],
                      out / f"raw_predictions_{protocol}_{split}.csv.gz")
         state_season.to_csv(out / f"state_season_metrics_{protocol}_{split}.csv", index=False)
         per_well.to_csv(out / f"per_well_mae_{protocol}_{split}.csv.gz",
@@ -406,6 +572,10 @@ def run_evaluation(cfg: Config, examples: pd.DataFrame, predictions: pd.DataFram
         log(f"final test evaluation locked: {len(report['protocols'])} protocol/split reports")
     else:
         write_json(out / "development_metrics.json", report)
+        reference_check["all_within_tolerance"] = all(
+            v.get("within_tolerance", False) for v in reference_check["by_horizon"].values())
+        write_json(out / "coverage_reference_check.json", reference_check)
         log(f"development evaluation: {len(report['protocols'])} protocol/split reports "
-            "(validation + folds)")
+            "(validation + folds); coverage reference check "
+            f"all_within_tolerance={reference_check['all_within_tolerance']}")
     return report

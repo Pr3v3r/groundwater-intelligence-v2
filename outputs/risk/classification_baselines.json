@@ -1,0 +1,1217 @@
+{
+  "calibrated_probability_claims": false,
+  "development_only": true,
+  "metrics": {
+    "probability": [
+      "brier_score (proportion-like scores only)"
+    ],
+    "ranking": [
+      "average_precision",
+      "roc_auc"
+    ],
+    "thresholded": [
+      "precision",
+      "recall",
+      "f1",
+      "balanced_accuracy",
+      "accuracy",
+      "confusion_matrix [[tn, fp], [fn, tp]]"
+    ]
+  },
+  "note": "baselines are evaluated on identical populations per scope; AP / ROC-AUC / Brier are reported only where meaningful and hard predictions are never presented as calibrated probabilities",
+  "part": "B2 development-only classification baselines",
+  "scopes": {
+    "fold_fold1|val": {
+      "baselines": {
+        "historical_decline_frequency": {
+          "average_precision": 0.2854119563806165,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.3089697851231845,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "n": 49789,
+          "n_positive": 13463,
+          "prevalence": 0.27040109261081763,
+          "roc_auc": 0.5143879586470563,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.4443551788547671,
+            "balanced_accuracy": 0.5086036270484318,
+            "confusion_matrix": [
+              [
+                13393,
+                22933
+              ],
+              [
+                4732,
+                8731
+              ]
+            ],
+            "f1": 0.38695237884193495,
+            "fn": 4732,
+            "fp": 22933,
+            "n": 49789,
+            "n_negative": 36326,
+            "n_positive": 13463,
+            "n_undefined_ratios": 0,
+            "precision": 0.2757390096008085,
+            "recall": 0.6485181608853896,
+            "tn": 13393,
+            "tp": 8731,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.26719398202556266,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "n": 49789,
+          "n_positive": 13463,
+          "prevalence": 0.27040109261081763,
+          "roc_auc": 0.43850703739530633,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.5102733535519894,
+            "balanced_accuracy": 0.4684840438762981,
+            "confusion_matrix": [
+              [
+                20324,
+                16002
+              ],
+              [
+                8381,
+                5082
+              ]
+            ],
+            "f1": 0.2942078906996266,
+            "fn": 8381,
+            "fp": 16002,
+            "n": 49789,
+            "n_negative": 36326,
+            "n_positive": 13463,
+            "n_undefined_ratios": 0,
+            "precision": 0.2410358565737052,
+            "recall": 0.3774790165639159,
+            "tn": 20324,
+            "tp": 5082,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "n": 49789,
+          "n_positive": 13463,
+          "prevalence": 0.27040109261081763,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7295989073891823,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                36326,
+                0
+              ],
+              [
+                13463,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 13463,
+            "fp": 0,
+            "n": 49789,
+            "n_negative": 36326,
+            "n_positive": 13463,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 36326,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.2791350683317537,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "n": 49789,
+          "n_positive": 13463,
+          "prevalence": 0.27040109261081763,
+          "roc_auc": 0.5197510335698377,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.635562071943602,
+            "balanced_accuracy": 0.5197510335698377,
+            "confusion_matrix": [
+              [
+                28042,
+                8284
+              ],
+              [
+                9861,
+                3602
+              ]
+            ],
+            "f1": 0.28419267032230067,
+            "fn": 9861,
+            "fp": 8284,
+            "n": 49789,
+            "n_negative": 36326,
+            "n_positive": 13463,
+            "n_undefined_ratios": 0,
+            "precision": 0.30304559986538787,
+            "recall": 0.26754809477828123,
+            "tn": 28042,
+            "tp": 3602,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.44224377445060664,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "n": 49789,
+          "n_positive": 13463,
+          "prevalence": 0.27040109261081763,
+          "roc_auc": 0.6503365176673969,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7297395006929241,
+            "balanced_accuracy": 0.620265060016386,
+            "confusion_matrix": [
+              [
+                31192,
+                5134
+              ],
+              [
+                8322,
+                5141
+              ]
+            ],
+            "f1": 0.43314516808492715,
+            "fn": 8322,
+            "fp": 5134,
+            "n": 49789,
+            "n_negative": 36326,
+            "n_positive": 13463,
+            "n_undefined_ratios": 0,
+            "precision": 0.5003406326034063,
+            "recall": 0.38186139790537027,
+            "tn": 31192,
+            "tp": 5141,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.27040109261081763,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.19847086723783033,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "n": 49789,
+          "n_positive": 13463,
+          "prevalence": 0.27040109261081763,
+          "roc_auc": 0.5,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7295989073891823,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                36326,
+                0
+              ],
+              [
+                13463,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 13463,
+            "fp": 0,
+            "n": 49789,
+            "n_negative": 36326,
+            "n_positive": 13463,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 36326,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
+      "label": "annual_decline_10m",
+      "population": {
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "n_common_population": 49789,
+        "n_examples_in_split": 83245,
+        "n_excluded": 33456,
+        "n_wells": 12825
+      },
+      "role": "development_evaluation",
+      "threshold_m": 1.0,
+      "train_prevalence": 0.2359551129885659,
+      "train_prevalence_fitted_on": "fold_fold1|train"
+    },
+    "fold_fold2|val": {
+      "baselines": {
+        "historical_decline_frequency": {
+          "average_precision": 0.26750009210674763,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.32226882532343054,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "n": 72089,
+          "n_positive": 18108,
+          "prevalence": 0.2511895018657493,
+          "roc_auc": 0.523251870313597,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.4110474552289531,
+            "balanced_accuracy": 0.5120390430634751,
+            "confusion_matrix": [
+              [
+                16685,
+                37296
+              ],
+              [
+                5161,
+                12947
+              ]
+            ],
+            "f1": 0.3788386417170195,
+            "fn": 5161,
+            "fp": 37296,
+            "n": 72089,
+            "n_negative": 53981,
+            "n_positive": 18108,
+            "n_undefined_ratios": 0,
+            "precision": 0.25768763807893635,
+            "recall": 0.7149878506737354,
+            "tn": 16685,
+            "tp": 12947,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.2285281424014059,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "n": 72089,
+          "n_positive": 18108,
+          "prevalence": 0.2511895018657493,
+          "roc_auc": 0.42688295733340337,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.41864916977624883,
+            "balanced_accuracy": 0.4387621672241835,
+            "confusion_matrix": [
+              [
+                21503,
+                32478
+              ],
+              [
+                9431,
+                8677
+              ]
+            ],
+            "f1": 0.2928302650895162,
+            "fn": 9431,
+            "fp": 32478,
+            "n": 72089,
+            "n_negative": 53981,
+            "n_positive": 18108,
+            "n_undefined_ratios": 0,
+            "precision": 0.21083707933422427,
+            "recall": 0.47918047271924014,
+            "tn": 21503,
+            "tp": 8677,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "n": 72089,
+          "n_positive": 18108,
+          "prevalence": 0.2511895018657493,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7488104981342507,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                53981,
+                0
+              ],
+              [
+                18108,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 18108,
+            "fp": 0,
+            "n": 72089,
+            "n_negative": 53981,
+            "n_positive": 18108,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 53981,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.26600773429994057,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "n": 72089,
+          "n_positive": 18108,
+          "prevalence": 0.2511895018657493,
+          "roc_auc": 0.5338788412355955,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6191097116064864,
+            "balanced_accuracy": 0.5338788412355955,
+            "confusion_matrix": [
+              [
+                38065,
+                15916
+              ],
+              [
+                11542,
+                6566
+              ]
+            ],
+            "f1": 0.3235279625523528,
+            "fn": 11542,
+            "fp": 15916,
+            "n": 72089,
+            "n_negative": 53981,
+            "n_positive": 18108,
+            "n_undefined_ratios": 0,
+            "precision": 0.2920558669157548,
+            "recall": 0.3626021647890435,
+            "tn": 38065,
+            "tp": 6566,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.40543155351197074,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "n": 72089,
+          "n_positive": 18108,
+          "prevalence": 0.2511895018657493,
+          "roc_auc": 0.6454658303367644,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6945165004369599,
+            "balanced_accuracy": 0.6194794470243432,
+            "confusion_matrix": [
+              [
+                41580,
+                12401
+              ],
+              [
+                9621,
+                8487
+              ]
+            ],
+            "f1": 0.4352754128628577,
+            "fn": 9621,
+            "fp": 12401,
+            "n": 72089,
+            "n_negative": 53981,
+            "n_positive": 18108,
+            "n_undefined_ratios": 0,
+            "precision": 0.40630984297204137,
+            "recall": 0.4686878727634195,
+            "tn": 41580,
+            "tp": 8487,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.2511895018657493,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.18815075817841304,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "n": 72089,
+          "n_positive": 18108,
+          "prevalence": 0.2511895018657493,
+          "roc_auc": 0.5,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7488104981342507,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                53981,
+                0
+              ],
+              [
+                18108,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 18108,
+            "fp": 0,
+            "n": 72089,
+            "n_negative": 53981,
+            "n_positive": 18108,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 53981,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
+      "label": "annual_decline_10m",
+      "population": {
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "n_common_population": 72089,
+        "n_examples_in_split": 96217,
+        "n_excluded": 24128,
+        "n_wells": 16692
+      },
+      "role": "development_evaluation",
+      "threshold_m": 1.0,
+      "train_prevalence": 0.243611760762559,
+      "train_prevalence_fitted_on": "fold_fold2|train"
+    },
+    "fold_fold3|val": {
+      "baselines": {
+        "historical_decline_frequency": {
+          "average_precision": 0.21747930954312328,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.2917906647381208,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.5197303332890192,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.4049749155904851,
+            "balanced_accuracy": 0.5132149581871664,
+            "confusion_matrix": [
+              [
+                13946,
+                27978
+              ],
+              [
+                3215,
+                7284
+              ]
+            ],
+            "f1": 0.3183496864141955,
+            "fn": 3215,
+            "fp": 27978,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 0,
+            "precision": 0.20656797685894163,
+            "recall": 0.693780360034289,
+            "tn": 13946,
+            "tp": 7284,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.19394881137604775,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.44310229194889544,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.4585201152166034,
+            "balanced_accuracy": 0.45705643235121574,
+            "confusion_matrix": [
+              [
+                19264,
+                22660
+              ],
+              [
+                5726,
+                4773
+              ]
+            ],
+            "f1": 0.2516608668142993,
+            "fn": 5726,
+            "fp": 22660,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 0,
+            "precision": 0.1739875332628586,
+            "recall": 0.4546147252119249,
+            "tn": 19264,
+            "tp": 4773,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7997253114091143,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                41924,
+                0
+              ],
+              [
+                10499,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 10499,
+            "fp": 0,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 41924,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.20758574989585768,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.5201462422048473,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6672834442897202,
+            "balanced_accuracy": 0.5201462422048473,
+            "confusion_matrix": [
+              [
+                32097,
+                9827
+              ],
+              [
+                7615,
+                2884
+              ]
+            ],
+            "f1": 0.24851357173632055,
+            "fn": 7615,
+            "fp": 9827,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 0,
+            "precision": 0.2268900951931398,
+            "recall": 0.2746928278883703,
+            "tn": 32097,
+            "tp": 2884,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.36803758783580737,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.7028289578448728,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6873891230948248,
+            "balanced_accuracy": 0.6614765533619182,
+            "confusion_matrix": [
+              [
+                29544,
+                12380
+              ],
+              [
+                4008,
+                6491
+              ]
+            ],
+            "f1": 0.44201566224038136,
+            "fn": 4008,
+            "fp": 12380,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 0,
+            "precision": 0.34396693338985745,
+            "recall": 0.6182493570816269,
+            "tn": 29544,
+            "tp": 6491,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.20027468859088568,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.16233644411868742,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.5,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7997253114091143,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                41924,
+                0
+              ],
+              [
+                10499,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 10499,
+            "fp": 0,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 41924,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
+      "label": "annual_decline_10m",
+      "population": {
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "n_common_population": 52423,
+        "n_examples_in_split": 70309,
+        "n_excluded": 17886,
+        "n_wells": 16044
+      },
+      "role": "development_evaluation",
+      "threshold_m": 1.0,
+      "train_prevalence": 0.24687625957275292,
+      "train_prevalence_fitted_on": "fold_fold3|train"
+    },
+    "temporal|train": {
+      "baselines": {
+        "historical_decline_frequency": {
+          "average_precision": 0.24763289329405133,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.31392912758081687,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "n": 442462,
+          "n_positive": 105744,
+          "prevalence": 0.23899001496173683,
+          "roc_auc": 0.511192557211321,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.4275983022270839,
+            "balanced_accuracy": 0.5056462733071129,
+            "confusion_matrix": [
+              [
+                119917,
+                216801
+              ],
+              [
+                36465,
+                69279
+              ]
+            ],
+            "f1": 0.3536230552492956,
+            "fn": 36465,
+            "fp": 216801,
+            "n": 442462,
+            "n_negative": 336718,
+            "n_positive": 105744,
+            "n_undefined_ratios": 0,
+            "precision": 0.24216652684563758,
+            "recall": 0.6551577394462097,
+            "tn": 119917,
+            "tp": 69279,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.21720451825344314,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "n": 442462,
+          "n_positive": 105744,
+          "prevalence": 0.23899001496173683,
+          "roc_auc": 0.4160084342920389,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.459121913294249,
+            "balanced_accuracy": 0.4433249155135046,
+            "confusion_matrix": [
+              [
+                159465,
+                177253
+              ],
+              [
+                62065,
+                43679
+              ]
+            ],
+            "f1": 0.26741480855649025,
+            "fn": 62065,
+            "fp": 177253,
+            "n": 442462,
+            "n_negative": 336718,
+            "n_positive": 105744,
+            "n_undefined_ratios": 0,
+            "precision": 0.1977033657414951,
+            "recall": 0.4130636253593585,
+            "tn": 159465,
+            "tp": 43679,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "n": 442462,
+          "n_positive": 105744,
+          "prevalence": 0.23899001496173683,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7610099850382632,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                336718,
+                0
+              ],
+              [
+                105744,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 105744,
+            "fp": 0,
+            "n": 442462,
+            "n_negative": 336718,
+            "n_positive": 105744,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 336718,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.25236674629319855,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "n": 442462,
+          "n_positive": 105744,
+          "prevalence": 0.23899001496173683,
+          "roc_auc": 0.5308337637697631,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6562959078971754,
+            "balanced_accuracy": 0.5308337637697631,
+            "confusion_matrix": [
+              [
+                259668,
+                77050
+              ],
+              [
+                75026,
+                30718
+              ]
+            ],
+            "f1": 0.28774026752594706,
+            "fn": 75026,
+            "fp": 77050,
+            "n": 442462,
+            "n_negative": 336718,
+            "n_positive": 105744,
+            "n_undefined_ratios": 0,
+            "precision": 0.2850382302724371,
+            "recall": 0.2904940233015585,
+            "tn": 259668,
+            "tp": 30718,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.3696460816957908,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "n": 442462,
+          "n_positive": 105744,
+          "prevalence": 0.23899001496173683,
+          "roc_auc": 0.6216081159944367,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7079206801940053,
+            "balanced_accuracy": 0.60588614955894,
+            "confusion_matrix": [
+              [
+                269828,
+                66890
+              ],
+              [
+                62344,
+                43400
+              ]
+            ],
+            "f1": 0.40178860734884325,
+            "fn": 62344,
+            "fp": 66890,
+            "n": 442462,
+            "n_negative": 336718,
+            "n_positive": 105744,
+            "n_undefined_ratios": 0,
+            "precision": 0.3935080242995739,
+            "recall": 0.410425177787865,
+            "tn": 269828,
+            "tp": 43400,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.23899001496173683,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.18193598056439036,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "n": 442462,
+          "n_positive": 105744,
+          "prevalence": 0.23899001496173683,
+          "roc_auc": 0.5,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7610099850382632,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                336718,
+                0
+              ],
+              [
+                105744,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 105744,
+            "fp": 0,
+            "n": 442462,
+            "n_negative": 336718,
+            "n_positive": 105744,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 336718,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
+      "label": "annual_decline_10m",
+      "population": {
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "n_common_population": 442462,
+        "n_examples_in_split": 679794,
+        "n_excluded": 237332,
+        "n_wells": 21188
+      },
+      "role": "in_sample_reference",
+      "threshold_m": 1.0,
+      "train_prevalence": 0.24687625957275292,
+      "train_prevalence_fitted_on": "temporal|train"
+    },
+    "temporal|val": {
+      "baselines": {
+        "historical_decline_frequency": {
+          "average_precision": 0.21747930954312328,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.2917906647381208,
+          "decision_rule": "predict decline when the well's historical same-season decline frequency >= 0.5",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.5197303332890192,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.4049749155904851,
+            "balanced_accuracy": 0.5132149581871664,
+            "confusion_matrix": [
+              [
+                13946,
+                27978
+              ],
+              [
+                3215,
+                7284
+              ]
+            ],
+            "f1": 0.3183496864141955,
+            "fn": 3215,
+            "fp": 27978,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 0,
+            "precision": 0.20656797685894163,
+            "recall": 0.693780360034289,
+            "tn": 13946,
+            "tp": 7284,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "historical_trend_warning": {
+          "average_precision": 0.19394881137604775,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the origin-available Theil-Sen slope of same-season depths is > 0 (deepening)",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.44310229194889544,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.4585201152166034,
+            "balanced_accuracy": 0.45705643235121574,
+            "confusion_matrix": [
+              [
+                19264,
+                22660
+              ],
+              [
+                5726,
+                4773
+              ]
+            ],
+            "f1": 0.2516608668142993,
+            "fn": 5726,
+            "fp": 22660,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 0,
+            "precision": 0.1739875332628586,
+            "recall": 0.4546147252119249,
+            "tn": 19264,
+            "tp": 4773,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "majority_class": {
+          "average_precision": null,
+          "brier_score": null,
+          "decision_rule": "predict the majority training class",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "ranking_metrics_note": "not defined for a constant hard class label",
+          "roc_auc": null,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.7997253114091143,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                41924,
+                0
+              ],
+              [
+                10499,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 10499,
+            "fp": 0,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 41924,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "previous_same_season_status": {
+          "average_precision": 0.20758574989585768,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "predict decline when the previous same-season annual change >= 1.0 m",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.5201462422048473,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6672834442897202,
+            "balanced_accuracy": 0.5201462422048473,
+            "confusion_matrix": [
+              [
+                32097,
+                9827
+              ],
+              [
+                7615,
+                2884
+              ]
+            ],
+            "f1": 0.24851357173632055,
+            "fn": 7615,
+            "fp": 9827,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 0,
+            "precision": 0.2268900951931398,
+            "recall": 0.2746928278883703,
+            "tn": 32097,
+            "tp": 2884,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "regression_derived_warning": {
+          "average_precision": 0.36803758783580737,
+          "brier_note": "not reported: the score is a hard indicator/slope, not a probability",
+          "brier_score": null,
+          "decision_rule": "warn when the regression-derived annual change (predicted target depth - origin depth) >= 1.0 m",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.7028289578448728,
+          "score_type": "hard score / indicator (NOT a probability)",
+          "thresholded": {
+            "accuracy": 0.6873891230948248,
+            "balanced_accuracy": 0.6614765533619182,
+            "confusion_matrix": [
+              [
+                29544,
+                12380
+              ],
+              [
+                4008,
+                6491
+              ]
+            ],
+            "f1": 0.44201566224038136,
+            "fn": 4008,
+            "fp": 12380,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 0,
+            "precision": 0.34396693338985745,
+            "recall": 0.6182493570816269,
+            "tn": 29544,
+            "tp": 6491,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        },
+        "train_prevalence": {
+          "average_precision": 0.20027468859088568,
+          "brier_note": "reported for proportion-like scores only; no calibration claim is made",
+          "brier_score": 0.16233644411868742,
+          "decision_rule": "predict decline when train prevalence >= 0.5",
+          "n": 52423,
+          "n_positive": 10499,
+          "prevalence": 0.20027468859088568,
+          "roc_auc": 0.5,
+          "score_type": "probability-like proportion",
+          "thresholded": {
+            "accuracy": 0.7997253114091143,
+            "balanced_accuracy": 0.5,
+            "confusion_matrix": [
+              [
+                41924,
+                0
+              ],
+              [
+                10499,
+                0
+              ]
+            ],
+            "f1": 0.0,
+            "fn": 10499,
+            "fp": 0,
+            "n": 52423,
+            "n_negative": 41924,
+            "n_positive": 10499,
+            "n_undefined_ratios": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tn": 41924,
+            "tp": 0,
+            "undefined_ratio_policy": "reported as 0.0 (never silently dropped)"
+          }
+        }
+      },
+      "label": "annual_decline_10m",
+      "population": {
+        "definition": "annual (horizon-4) examples of this split with an observed outcome, a previous same-season status and a regression-derived score \u2014 identical rows for every baseline",
+        "n_common_population": 52423,
+        "n_examples_in_split": 70309,
+        "n_excluded": 17886,
+        "n_wells": 16044
+      },
+      "role": "primary_development_evaluation",
+      "threshold_m": 1.0,
+      "train_prevalence": 0.24687625957275292,
+      "train_prevalence_fitted_on": "temporal|train"
+    }
+  },
+  "stage": "risk_labels",
+  "test_splits_inspected": false
+}

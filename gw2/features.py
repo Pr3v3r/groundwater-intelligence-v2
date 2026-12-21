@@ -39,13 +39,16 @@ import numpy as np
 import pandas as pd
 
 from gw2.config import Config, N_SEASONS_PER_YEAR, SEASONS
+from gw2.qc import BASE_FLAG_COLS, PHYSICAL_FLAG_COLS, WELL_HISTORY_FLAG_COL
 from gw2.utils import log, write_csv_gz, write_json
 
 LAG_PERIODS = (1, 2, 3, 4, 8)
 STATIC_FEATURE_COLS = ["latitude", "longitude", "well_depth_m", "state", "agency",
                        "well_type", "aquifer_type"]
-QC_FLAG_COLS = ["flag_negative", "flag_zero", "flag_extreme_train_range",
-                "flag_well_robust_outlier", "qc_clean"]
+# QC columns are *labels* joined onto examples (origin/target side); they are
+# deliberately NOT part of NUMERIC_FEATURES / CATEGORICAL_FEATURES — target QC
+# flags and qc_clean_example must never become model inputs (GW2.5 A2).
+QC_FLAG_COLS: list[str] = list(BASE_FLAG_COLS) + ["qc_clean"]
 
 # Declared feature lists (preprocessing/statistics are fit on training data only).
 NUMERIC_FEATURES: tuple[str, ...] = (
@@ -171,7 +174,13 @@ def build_examples(cfg: Config, obs: pd.DataFrame, targets: pd.DataFrame,
     if ex["example_id"].duplicated().any():
         raise FeatureError("Duplicate example_id detected — origin/horizon keys must be unique.")
 
-    # sensitivity population label (must be reported separately from primary)
+    # Sensitivity population label (always reported *alongside* the complete
+    # eligible population, never instead of it).  It combines only the
+    # protocol-independent flag families: documented physical flags and the
+    # origin-safe per-well historical rule, at the origin AND at the target.
+    # Protocol/fold statistical QC is deliberately NOT folded in here (it is
+    # scope-specific and fitted later, per protocol/fold — GW2.5 A2), and
+    # this label is never a model feature.
     origin_clean = ex["origin_qc_clean"].fillna(False)
     target_clean = ex["target_qc_clean"].fillna(False)
     ex["qc_clean_example"] = (origin_clean & target_clean).astype(bool)

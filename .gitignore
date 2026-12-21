@@ -3,6 +3,14 @@ data/raw/
 legacy/mlproj.zip
 legacy/extracted/
 
+# --- GW2.5 evidence archive (original GW2 outputs, preserved on disk) ---
+outputs/archive_gw2_original/
+# --- Preserved pre-revision manifests (GW2.5 A4 versioned replacement) ---
+outputs/splits/v1/
+outputs/splits/v2/
+# --- Risk-label prediction tables (large, regenerable) ---
+outputs/risk/risk_predictions_*
+
 # --- Large generated files / processed data ---
 outputs/processed/*
 !outputs/processed/transform_summary.json

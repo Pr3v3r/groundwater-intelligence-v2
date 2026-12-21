@@ -1,0 +1,168 @@
+{
+  "by_training_cutoff": {
+    "fold_fold1_train": {
+      "cumulative_3y_change_distribution_m": {
+        "max": 272.1199893951416,
+        "mean": 0.025382098651461776,
+        "min": -98.33999788761139,
+        "n": 309920,
+        "q1": -10.110000519752502,
+        "q25": -1.0,
+        "q5": -4.649999868869782,
+        "q50": 0.0,
+        "q75": 1.0900018215179443,
+        "q95": 4.619998955726624,
+        "q99": 9.868099160194374,
+        "std": 3.652844524711976
+      },
+      "cutoff_period": 51,
+      "n_deteriorating_ge_threshold": 81986,
+      "n_eligible_origins_with_complete_window": 309920,
+      "n_wells": 12923,
+      "prevalence": 0.26453923593185336,
+      "same_season_points_in_window_distribution": {
+        "max": 13.0,
+        "mean": 11.565926690758905,
+        "min": 2.0,
+        "n": 309920,
+        "q1": 5.0,
+        "q25": 10.0,
+        "q5": 8.0,
+        "q50": 12.0,
+        "q75": 13.0,
+        "q95": 13.0,
+        "q99": 13.0,
+        "std": 1.8025635192366602
+      }
+    },
+    "fold_fold2_train": {
+      "cumulative_3y_change_distribution_m": {
+        "max": 272.1199893951416,
+        "mean": 0.09544567179606352,
+        "min": -137.36000061035156,
+        "n": 409730,
+        "q1": -10.190000534057617,
+        "q25": -0.9899997711181641,
+        "q5": -4.660000324249268,
+        "q50": 0.0,
+        "q75": 1.1499996185302734,
+        "q95": 4.930000305175781,
+        "q99": 10.829999923706055,
+        "std": 3.9286111566917485
+      },
+      "cutoff_period": 63,
+      "n_deteriorating_ge_threshold": 111334,
+      "n_eligible_origins_with_complete_window": 409730,
+      "n_wells": 16527,
+      "prevalence": 0.2717252825031118,
+      "same_season_points_in_window_distribution": {
+        "max": 13.0,
+        "mean": 11.365601737729724,
+        "min": 2.0,
+        "n": 409730,
+        "q1": 5.0,
+        "q25": 10.0,
+        "q5": 8.0,
+        "q50": 12.0,
+        "q75": 13.0,
+        "q95": 13.0,
+        "q99": 13.0,
+        "std": 1.8693647757349692
+      }
+    },
+    "fold_fold3_train": {
+      "cumulative_3y_change_distribution_m": {
+        "max": 272.1199893951416,
+        "mean": 0.24216252088343726,
+        "min": -137.36000061035156,
+        "n": 545253,
+        "q1": -10.399999618530273,
+        "q25": -0.880000114440918,
+        "q5": -4.579999923706055,
+        "q50": 0.09999942779541016,
+        "q75": 1.3099994659423828,
+        "q95": 5.369999885559082,
+        "q99": 12.009999504089356,
+        "std": 4.32748972731325
+      },
+      "cutoff_period": 75,
+      "n_deteriorating_ge_threshold": 161150,
+      "n_eligible_origins_with_complete_window": 545253,
+      "n_wells": 22340,
+      "prevalence": 0.29555087271413455,
+      "same_season_points_in_window_distribution": {
+        "max": 13.0,
+        "mean": 11.241720815841454,
+        "min": 2.0,
+        "n": 545253,
+        "q1": 5.0,
+        "q25": 10.0,
+        "q5": 7.0,
+        "q50": 12.0,
+        "q75": 13.0,
+        "q95": 13.0,
+        "q99": 13.0,
+        "std": 1.9224665831999852
+      }
+    },
+    "temporal_train": {
+      "cumulative_3y_change_distribution_m": {
+        "max": 272.1199893951416,
+        "mean": 0.24216252088343726,
+        "min": -137.36000061035156,
+        "n": 545253,
+        "q1": -10.399999618530273,
+        "q25": -0.880000114440918,
+        "q5": -4.579999923706055,
+        "q50": 0.09999942779541016,
+        "q75": 1.3099994659423828,
+        "q95": 5.369999885559082,
+        "q99": 12.009999504089356,
+        "std": 4.32748972731325
+      },
+      "cutoff_period": 75,
+      "n_deteriorating_ge_threshold": 161150,
+      "n_eligible_origins_with_complete_window": 545253,
+      "n_wells": 22340,
+      "prevalence": 0.29555087271413455,
+      "same_season_points_in_window_distribution": {
+        "max": 13.0,
+        "mean": 11.241720815841454,
+        "min": 2.0,
+        "n": 545253,
+        "q1": 5.0,
+        "q25": 10.0,
+        "q5": 7.0,
+        "q50": 12.0,
+        "q75": 13.0,
+        "q95": 13.0,
+        "q99": 13.0,
+        "std": 1.9224665831999852
+      }
+    }
+  },
+  "coverage_of_temporal_training_origins": {
+    "adequacy_criteria": {
+      "min_eligible_origins": 5000,
+      "min_eligible_wells": 500,
+      "min_fraction_of_training_origins": 0.1
+    },
+    "adequate": true,
+    "fraction": 0.6389865804767089,
+    "n_eligible": 545253,
+    "n_training_window_origins": 853309
+  },
+  "definition": {
+    "cumulative_change_m": "depth(p) - depth(p-12) over the same season (3 years)",
+    "threshold_m": 1.0,
+    "trend": "Theil-Sen slope over the same-season observations inside the complete window",
+    "window_periods": 12
+  },
+  "n_eligible_origins": 738576,
+  "n_eligible_wells": 24979,
+  "n_origin_observations_scanned": 1124540,
+  "part": "B3 three-year same-season deterioration feasibility",
+  "recommendation": "coverage is adequate: a three-year same-season deterioration target can be defined and audited in a later phase",
+  "stage": "risk_labels",
+  "test_splits_inspected": false
+}

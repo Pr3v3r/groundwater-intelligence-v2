@@ -32,17 +32,199 @@ against every constraint above before use.
 
 from __future__ import annotations
 
+import shutil
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
 from gw2.config import Config, period_index, SEASONS, BASE_YEAR
-from gw2.utils import log, stable_hash, sha256_file, write_csv_gz, write_json
+from gw2.utils import (fingerprint_frame, log, read_json, sha256_file, stable_hash,
+                       write_csv_gz, write_json)
 
 
 class SplitError(RuntimeError):
     pass
+
+
+# ---------------------------------------------------------------------------
+# Immutable example membership (GW2.5 A4)
+# ---------------------------------------------------------------------------
+def membership_fingerprint(manifest: pd.DataFrame) -> str:
+    """SHA-256 over the *immutable example membership* columns only.
+
+    QC subgroup annotations (``has_history``, ``qc_clean_example``) are
+    deliberately excluded: they are mutable labels, never part of the locked
+    evaluation population.  Every value is rendered as a normalised string so
+    the fingerprint is identical whether it is computed from the in-memory
+    frame or from the CSV on disk.
+    """
+    missing = [c for c in MANIFEST_COLUMNS if c not in manifest.columns]
+    if missing:
+        raise SplitError(f"manifest is missing membership columns: {missing}")
+    sub = (manifest[MANIFEST_COLUMNS]
+           .sort_values("example_id", kind="mergesort")
+           .reset_index(drop=True))
+    normalised = pd.DataFrame({c: sub[c].astype("string").fillna("")
+                               for c in MANIFEST_COLUMNS})
+    return fingerprint_frame(normalised)
+
+
+ANNOTATION_COLUMNS = ["has_history", "qc_clean_example"]
+
+
+def _resolve_recorded_path(entry: dict[str, Any], cfg: Config) -> Path:
+    p = Path(str(entry["path"]))
+    return p if p.is_absolute() else (cfg.root / p)
+
+
+def verify_previous_manifest_lock(cfg: Config, out: Path) -> tuple[dict[str, Any] | None,
+                                                                  dict[str, str],
+                                                                  dict[str, Any]]:
+    """Verify the frozen manifest fingerprints BEFORE anything is overwritten.
+
+    Returns ``(previous_lock, frozen_membership_fingerprints, verification)``.
+    Raises :class:`SplitError` if a previously frozen file no longer matches
+    its recorded SHA-256 (evidence tampering / silent replacement).
+    """
+    lock_path = out / "manifest_lock.json"
+    if not lock_path.exists():
+        return None, {}, {"previous_lock_present": False,
+                          "frozen_files_verified": 0,
+                          "membership_fingerprints_established_from": []}
+
+    previous = read_json(lock_path)
+    prev_version = int(previous.get("lock_version", 1))
+    verification: dict[str, Any] = {
+        "previous_lock_present": True,
+        "previous_lock_version": prev_version,
+        "frozen_files_verified": 0,
+        "frozen_file_mismatches": [],
+        "membership_fingerprints_established_from": [],
+        "membership_fingerprints": {},
+    }
+    frozen_membership: dict[str, str] = {}
+    for name, entry in sorted(previous.get("manifests", {}).items()):
+        path = _resolve_recorded_path(entry, cfg)
+        if not path.exists():
+            verification["frozen_file_mismatches"].append(
+                {"manifest": name, "problem": "frozen file missing", "path": str(path)})
+            continue
+        actual = sha256_file(path)
+        if actual != entry["sha256"]:
+            verification["frozen_file_mismatches"].append(
+                {"manifest": name, "problem": "sha256 mismatch",
+                 "expected": entry["sha256"], "actual": actual, "path": str(path)})
+            continue
+        verification["frozen_files_verified"] += 1
+        if entry.get("membership_sha256"):
+            frozen_membership[name] = entry["membership_sha256"]
+            verification["membership_fingerprints"][name] = entry["membership_sha256"]
+        else:
+            # GW2 lock (v1) predates membership fingerprints: derive them from
+            # the frozen file itself so the evaluation population is compared
+            # against the ORIGINAL GW2 manifests.
+            old = pd.read_csv(path, keep_default_na=False)
+            frozen_membership[name] = membership_fingerprint(old)
+            verification["membership_fingerprints_established_from"].append(name)
+            verification["membership_fingerprints"][name] = frozen_membership[name]
+            del old
+
+    if verification["frozen_file_mismatches"]:
+        raise SplitError(
+            "Frozen manifest evidence does not match the recorded fingerprints — "
+            "refusing to overwrite locked evaluation populations:\n  - "
+            + "\n  - ".join(
+                f"{m['manifest']}: {m['problem']} ({m.get('expected', '')[:16]}...)"
+                for m in verification["frozen_file_mismatches"]))
+    if previous.get("manifests") and not frozen_membership:
+        raise SplitError("Could not establish frozen membership fingerprints.")
+    return previous, frozen_membership, verification
+
+
+def verify_preserved_original(cfg: Config, out: Path,
+                              current_membership: dict[str, str]) -> dict[str, Any]:
+    """GW2.5 A4 — compare the live manifests with the preserved ORIGINAL GW2
+    evidence (``outputs/splits/v1/`` + ``manifest_lock_v1.json``).
+
+    Two independent checks:
+
+    * **bytes**: every preserved manifest still matches the SHA-256 recorded
+      in the original GW2 lock (proves the original evidence was not edited);
+    * **membership**: the immutable example-membership fingerprint of each
+      preserved manifest equals the fingerprint of the manifest currently in
+      use (proves the evaluation population itself never changed — only the
+      mutable QC annotations differ).
+    """
+    orig_lock_path = out / "manifest_lock_v1.json"
+    keep = out / "v1"
+    if not orig_lock_path.exists():
+        return {"present": False,
+                "note": "no preserved original lock found (first GW2.5 run "
+                        "or output directory outside the repository)"}
+    orig = read_json(orig_lock_path)
+    if int(orig.get("lock_version", 1)) != 1:
+        return {"present": True, "original_lock_is_version_1": False,
+                "note": "preserved lock is not the original GW2 lock"}
+    bytes_ok: dict[str, bool] = {}
+    membership: dict[str, str] = {}
+    for name, entry in sorted(orig.get("manifests", {}).items()):
+        p = keep / f"manifest_{name}.csv.gz"
+        if not p.exists():
+            bytes_ok[name] = False
+            continue
+        bytes_ok[name] = sha256_file(p) == entry["sha256"]
+        df = pd.read_csv(p, keep_default_na=False)
+        membership[name] = membership_fingerprint(df)
+        del df
+    mismatches = {n: {"original_gw2": membership[n],
+                      "current": current_membership.get(n)}
+                  for n in membership
+                  if membership.get(n) != current_membership.get(n)}
+    return {
+        "present": True,
+        "original_lock": "outputs/splits/manifest_lock_v1.json",
+        "original_manifests_dir": "outputs/splits/v1",
+        "n_manifests_compared": len(membership),
+        "all_preserved_bytes_match_original_lock": bool(bytes_ok)
+        and all(bytes_ok.values()),
+        "byte_check_by_manifest": bytes_ok,
+        "membership_matches_original_by_manifest": {
+            n: membership[n] == current_membership.get(n) for n in membership},
+        "membership_mismatches_vs_original_gw2": mismatches,
+        "evaluation_population_unchanged_since_original_gw2":
+            bool(membership) and not mismatches
+            and set(membership) == set(current_membership),
+        "annotation_note": "qc_clean_example (and only it) may differ from the "
+                           "original GW2 manifests: it is a mutable QC "
+                           "annotation, excluded from the membership fingerprint",
+    }
+
+
+def preserve_previous_lock(cfg: Config, out: Path, previous: dict[str, Any],
+                           preserve_files: bool = True) -> dict[str, Any]:
+    """Versioned replacement: keep the previous lock (and, when the manifest
+    bytes actually change, the previous manifest files) before overwriting."""
+    prev_version = int(previous.get("lock_version", 1))
+    lock_copy = out / f"manifest_lock_v{prev_version}.json"
+    if not lock_copy.exists():
+        shutil.copy2(out / "manifest_lock.json", lock_copy)
+    keep_dir = out / f"v{prev_version}"
+    n_preserved = 0
+    if preserve_files:
+        keep_dir.mkdir(parents=True, exist_ok=True)
+        for name, entry in sorted(previous.get("manifests", {}).items()):
+            src = _resolve_recorded_path(entry, cfg)
+            dst = keep_dir / f"manifest_{name}.csv.gz"
+            if not dst.exists() and src.exists():
+                shutil.copy2(src, dst)
+            if dst.exists():
+                n_preserved += 1
+    return {"previous_lock_version": prev_version,
+            "previous_lock_preserved_at": str(lock_copy),
+            "previous_manifests_preserved_at": str(keep_dir) if preserve_files else None,
+            "n_manifests_preserved": n_preserved}
 
 
 # ---------------------------------------------------------------------------
@@ -348,15 +530,245 @@ def summarize_manifests(manifests: dict[str, pd.DataFrame]) -> tuple[pd.DataFram
 
 
 # ---------------------------------------------------------------------------
+# GW2.5 A7 — population reconciliation & missingness denominators
+# ---------------------------------------------------------------------------
+def reconcile_populations(cfg: Config, examples: pd.DataFrame, obs: pd.DataFrame,
+                          manifests: dict[str, pd.DataFrame],
+                          parts: dict[str, Any]) -> dict[str, Any]:
+    """Partition ALL eligible examples into train/val/test/excluded/embargoed.
+
+    Scope-eligibility predicates are recomputed independently from the
+    observation table and the frozen partitions — never from the manifest
+    being reconciled — and every example must land in exactly one category,
+    with the categories summing back to the total (both asserted).
+    """
+    sc = cfg.splits
+    train_cutoff = period_index(sc.train_max_year, SEASONS[-1])
+    val_cutoff = period_index(sc.val_max_year, SEASONS[-1])
+    strict = set(sc.strict_test_embargo_protocols)
+
+    n_total = int(len(examples))
+    ty = examples["target_year"].to_numpy()
+    tp = examples["target_period"].to_numpy()
+    orig = examples["origin_period"].to_numpy()
+    well_ids_str = examples["canonical_well_id"].astype(str)
+    group_ids_str = examples["leakage_group"].astype(str)
+    eligible_cache: dict[int, set[str]] = {}
+
+    protocols_out: dict[str, Any] = {}
+    rows: list[dict[str, Any]] = []
+    for protocol, m in manifests.items():
+        fold = next((f for f in sc.folds if f"fold_{f['name']}" == protocol), None)
+        if fold is not None:
+            f_cutoff = period_index(int(fold["train_max_year"]), SEASONS[-1])
+            val_origin_min = f_cutoff + 1
+            val_years = (int(fold["val_min_year"]), int(fold["val_max_year"]))
+            test_years: tuple[int, int] | None = None
+            test_origin_min: int | None = None
+            reason_all = "excluded_well_not_eligible"
+        else:
+            f_cutoff = train_cutoff
+            val_origin_min = train_cutoff + 1
+            val_years = (sc.val_min_year, sc.val_max_year)
+            test_years = (sc.test_min_year, sc.test_max_year)
+            test_origin_min = (val_cutoff + 1) if protocol in strict else (train_cutoff + 1)
+            reason_all = ("excluded_well_not_eligible" if protocol == "temporal"
+                          else "excluded_partition")
+
+        part = m.set_index("example_id")["split"]
+        split_of = examples["example_id"].map(part).fillna("").to_numpy(dtype=object)
+
+        # --- independent scope-eligibility predicates ---------------------
+        if protocol == "temporal" or fold is not None:
+            if f_cutoff not in eligible_cache:
+                eligible_cache[f_cutoff] = set(
+                    obs.loc[obs["period_index"] <= f_cutoff, "canonical_well_id"]
+                    .astype(str).unique())
+            ok_train = ok_val = ok_test = well_ids_str.isin(
+                eligible_cache[f_cutoff]).to_numpy()
+        else:
+            if protocol == "spatial_block":
+                block_of = parts["well_block"]
+                block_part = parts["block_partition"]
+                scope = well_ids_str.map(
+                    lambda w: block_part.get(block_of.get(w, ""), "")).to_numpy()
+            else:
+                group_part = parts["group_partition"]
+                scope = group_ids_str.map(lambda g: group_part.get(g, "")).to_numpy()
+            ok_train = scope == "train"
+            ok_val = scope == "val"
+            ok_test = scope == "test"
+
+        # --- window membership (target-side windows are disjoint) ---------
+        in_train_window = tp <= f_cutoff
+        in_val_window = (ty >= val_years[0]) & (ty <= val_years[1]) & ~in_train_window
+        in_test_window = (np.zeros(n_total, dtype=bool) if test_years is None
+                          else ((ty >= test_years[0]) & (ty <= test_years[1])
+                                & ~in_train_window & ~in_val_window))
+        outside = ~in_train_window & ~in_val_window & ~in_test_window
+
+        cat = np.full(n_total, "excluded_outside_windows", dtype=object)
+
+        def _assign(window: np.ndarray, ok: np.ndarray, cat_name: str,
+                    man_name: str, embargo: str, origin_min: int | None) -> None:
+            sel = window
+            cat[sel & (split_of == man_name)] = cat_name
+            would = sel & ok & (split_of != man_name)
+            if origin_min is not None:
+                cat[would & (orig < origin_min)] = embargo
+                cat[would & (orig >= origin_min)] = "excluded_other"
+            else:
+                cat[would] = "excluded_other"
+            cat[sel & ~ok] = reason_all
+
+        _assign(in_train_window, ok_train, "train", "train",
+                "embargoed_train_window", None)
+        _assign(in_val_window, ok_val, "validation", "val",
+                "embargoed_t1_val_window", val_origin_min)
+        if test_years is not None:
+            _assign(in_test_window, ok_test, "test", "test",
+                    "embargoed_t2_test_window", test_origin_min)
+        cat[outside] = "excluded_outside_windows"
+
+        counts = pd.Series(cat).value_counts().to_dict()
+        counts = {str(k): int(v) for k, v in counts.items()}
+        # structural check: categories must reconcile to the total
+        if sum(counts.values()) != n_total:
+            raise SplitError(f"{protocol}: reconciliation sum {sum(counts.values())} "
+                             f"!= {n_total}")
+        n_other = counts.get("excluded_other", 0)
+        if n_other:
+            raise SplitError(f"{protocol}: {n_other} examples are eligible but in no "
+                             "manifest split — selection/reconciliation disagree")
+
+        by_horizon: dict[str, dict[str, int]] = {}
+        for h in sorted(examples["horizon"].unique()):
+            sub = pd.Series(cat[examples["horizon"].to_numpy() == h])
+            by_horizon[f"h{int(h)}"] = {str(k): int(v)
+                                        for k, v in sub.value_counts().items()}
+            for k, v in sub.value_counts().items():
+                rows.append({"protocol": protocol, "horizon": int(h),
+                             "category": str(k), "n_examples": int(v)})
+
+        in_manifest = int((cat == "train").sum() + (cat == "validation").sum()
+                          + (cat == "test").sum())
+        protocols_out[protocol] = {
+            "n_examples_total": n_total,
+            "counts": counts,
+            "counts_by_horizon": by_horizon,
+            "n_in_manifest": in_manifest,
+            "n_excluded_or_embargoed": n_total - in_manifest,
+            "reconciles_to_total": True,
+        }
+
+    return {
+        "n_examples_total": n_total,
+        "rows": rows,
+        "categories": {
+            "train": "example is a training example of this protocol",
+            "validation": "example is a validation example of this protocol",
+            "test": "example is a test example of this protocol (never evaluated in GW2/GW2.5)",
+            "embargoed_t1_val_window": "validation-window target whose forecast origin is "
+                                       "too early (training labels would reach it) — T1",
+            "embargoed_t2_test_window": "test-window target whose forecast origin is too "
+                                        "early for this protocol's embargo — T2",
+            "excluded_well_not_eligible": "temporal/fold scope: the well has no observation "
+                                          "at or before the scope's training cutoff",
+            "excluded_partition": "spatial scope: the example's leakage group / block is "
+                                  "not assigned to the window's partition",
+            "excluded_outside_windows": "target year outside every window of this scope "
+                                        "(folds only: later development/test years)",
+            "excluded_other": "eligible but unassigned — must be zero (asserted)",
+        },
+        "denominator_note": ("the denominator is the COMPLETE eligible example "
+                             "population (every example with an exact-period target), "
+                             "not a QC-filtered subset"),
+        "protocols": protocols_out,
+    }
+
+
+def seasonal_missingness(cfg: Config, examples: pd.DataFrame,
+                         obs: pd.DataFrame) -> dict[str, Any]:
+    """Explicit denominators for every 'missingness' number we report.
+
+    Two distinct denominators are documented (GW2.5 A7):
+
+    * **structural seasonal missingness** — denominator = seasonal slots
+      inside each well's own observed span (the timeseries index rows);
+    * **prediction-availability missingness** — denominator = eligible
+      examples with an exact-period target (native baseline coverage).
+    """
+    grp = obs.groupby("canonical_well_id", observed=True)["period_index"]
+    first = grp.min().to_numpy(dtype=np.int64)
+    last = grp.max().to_numpy(dtype=np.int64)
+    spans = (last - first + 1)
+    n_expected = int(spans.sum())
+    n_observed = int(len(obs))
+
+    by_season = {}
+    for s in range(4):
+        kmin = np.maximum(0, (first - s + 3) // 4)
+        kmax = np.where(last >= s, (last - s) // 4, -1)
+        expected_s = np.maximum(0, kmax - kmin + 1).sum()
+        observed_s = int((obs["season_index"].to_numpy() == s).sum())
+        by_season[SEASONS[s]] = {
+            "n_expected_slots_within_well_spans": int(expected_s),
+            "n_observed": observed_s,
+            "n_missing": int(expected_s) - observed_s,
+            "missing_fraction": (float(expected_s - observed_s) / expected_s
+                                 if expected_s else float("nan")),
+        }
+
+    by_horizon = {}
+    for h in sorted(examples["horizon"].unique()):
+        sub = examples[examples["horizon"] == h]
+        by_horizon[f"h{int(h)}"] = {
+            "denominator_n_eligible_examples_with_exact_target": int(len(sub)),
+            "denominator_definition": "examples whose exact-period target exists "
+                                      "(no nearest-observation substitution)",
+            "note": "native baseline coverage uses this denominator; see "
+                    "development_metrics.json -> baselines.<name>.native.coverage",
+        }
+
+    return {
+        "structural_seasonal_missingness": {
+            "denominator": "seasonal slots inside each well's own observed span "
+                           "(= rows of the explicit timeseries index)",
+            "n_wells": int(len(first)),
+            "n_expected_slots": n_expected,
+            "n_observed": n_observed,
+            "n_missing": n_expected - n_observed,
+            "missing_fraction": (float(n_expected - n_observed) / n_expected
+                                 if n_expected else float("nan")),
+            "by_target_season": by_season,
+            "note": "missing seasons are preserved as missing (never back-filled, "
+                    "never interpolated); a well's span starts at its first and ends "
+                    "at its last observation, so short records have small denominators",
+        },
+        "prediction_availability_missingness": {
+            "denominator": "eligible examples with an exact-period target, per horizon",
+            "by_horizon": by_horizon,
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
 def run_splits(cfg: Config, examples: pd.DataFrame, obs: pd.DataFrame,
                wells: pd.DataFrame) -> dict[str, Any]:
     """Stage: coverage check -> partitions -> manifests -> validation -> summaries."""
     out = cfg.output_dir / "splits"
     out.mkdir(parents=True, exist_ok=True)
 
+    # GW2.5 A4: verify the previously frozen fingerprints BEFORE anything is
+    # overwritten, and refuse to replace a locked evaluation population.
+    previous_lock, frozen_membership, verification = verify_previous_manifest_lock(cfg, out)
+
     coverage = coverage_check(cfg, examples, obs)
     write_json(out / "coverage_check.json", coverage)
     log(f"coverage: {coverage['decision'][:80]}")
+
+    missingness = seasonal_missingness(cfg, examples, obs)
+    write_json(out / "missingness_denominators.json", missingness)
 
     parts = build_partitions(cfg, wells)
     write_json(out / "partitions.json", {
@@ -372,6 +784,22 @@ def run_splits(cfg: Config, examples: pd.DataFrame, obs: pd.DataFrame,
     strict = set(cfg.splits.strict_test_embargo_protocols)
     fold_cutoffs = {f"fold_{f['name']}": period_index(int(f["train_max_year"]), SEASONS[-1])
                     for f in cfg.splits.folds}
+
+    # GW2.5 A2: statistical QC rules fitted separately for every protocol and
+    # fold, on THAT scope's training observations only (spatial scopes never
+    # read their held-out wells; folds never read past their own cutoff).
+    from gw2.qc import fit_protocol_statistical_qc
+    qc_fits = fit_protocol_statistical_qc(cfg, obs, parts)
+    write_json(cfg.output_dir / "audit" / "qc_protocol_rules.json", {
+        "policy": "one statistical QC fit per protocol/fold scope; no shared "
+                  "thresholds across scopes; held-out wells never contribute",
+        "n_scopes": len(qc_fits),
+        "scopes": {name: fit["rules"] for name, fit in qc_fits.items()},
+        "perturbation_guarantee": "changing observations outside a scope's training "
+                                  "mask cannot change that scope's fitted thresholds "
+                                  "(tests/test_hardening.py)",
+    })
+
     manifests: dict[str, pd.DataFrame] = {}
     for protocol in cfg.splits.protocols:
         sel = select_protocol_examples(cfg, examples, obs, parts, protocol)
@@ -392,35 +820,158 @@ def run_splits(cfg: Config, examples: pd.DataFrame, obs: pd.DataFrame,
     validation = validate_manifests(cfg, manifests, strict, fold_cutoffs)
     write_json(out / "manifest_validation.json", validation)
 
-    # freeze manifests with fingerprints
-    lock: dict[str, Any] = {"manifests": {}, "config_fingerprint_inputs": {
-        "seed": cfg.splits.seed, "horizons": list(cfg.splits.horizons),
-        "train_max_year": cfg.splits.train_max_year,
-        "val_window": [cfg.splits.val_min_year, cfg.splits.val_max_year],
-        "test_window": [cfg.splits.test_min_year, cfg.splits.test_max_year],
-        "strict_test_embargo_protocols": sorted(strict),
-        "folds": list(cfg.splits.folds),
-    }}
+    # GW2.5 A7: every eligible example is accounted for, per protocol
+    reconciliation = reconcile_populations(cfg, examples, obs, manifests, parts)
+    recon_rows = pd.DataFrame(reconciliation.pop("rows"))
+    write_json(out / "population_reconciliation.json", reconciliation)
+    recon_rows.to_csv(out / "population_reconciliation.csv", index=False)
+    log(f"reconciliation: {reconciliation['n_examples_total']} eligible examples "
+        f"x {len(manifests)} protocols, all categories reconcile")
+
+    # --- freeze manifests with fingerprints (GW2.5 A4) ------------------
+    # 1. the previously frozen files were already hash-verified at stage start;
+    # 2. membership fingerprints (immutable columns only) must match the frozen
+    #    evaluation population — QC annotation changes alone are allowed but
+    #    must be recorded as a documented, versioned replacement;
+    # 3. an intentional membership change requires cfg.splits.allow_membership_
+    #    change and still preserves the previous lock + manifests.
+    new_membership = {name: membership_fingerprint(m)
+                      for name, m in manifests.items()}
+    mismatches = {name: {"frozen": frozen_membership[name],
+                         "current": new_membership.get(name)}
+                  for name in frozen_membership
+                  if new_membership.get(name) != frozen_membership[name]}
+    missing_after = sorted(set(frozen_membership) - set(new_membership))
+    membership_unchanged = not mismatches and not missing_after
+
+    # GW2.5 A4: durable comparison against the preserved ORIGINAL GW2 evidence
+    # (outputs/splits/v1 + manifest_lock_v1.json), independent of which lock
+    # version happens to be on disk.
+    preserved_original = verify_preserved_original(cfg, out, new_membership)
+    if (preserved_original.get("present")
+            and not preserved_original.get(
+                "evaluation_population_unchanged_since_original_gw2")
+            and not cfg.splits.allow_membership_change):
+        raise SplitError(
+            "Membership differs from the preserved ORIGINAL GW2 manifests "
+            f"({preserved_original['original_manifests_dir']}): "
+            + "; ".join(f"{k}: original={v['original_gw2'][:16]}... "
+                        f"current={(v['current'] or 'MISSING')[:16]}..."
+                        for k, v in preserved_original[
+                            "membership_mismatches_vs_original_gw2"].items())
+            + "\nSet splits.allow_membership_change=true ONLY for an intentional, "
+              "documented population revision.")
+    if not membership_unchanged and not cfg.splits.allow_membership_change:
+        raise SplitError(
+            "Refusing to replace a locked evaluation population. Membership "
+            "fingerprints differ from the frozen manifests:\n  - "
+            + "\n  - ".join(f"{k}: frozen={v['frozen'][:16]}... "
+                            f"current={(v['current'] or 'MISSING')[:16]}..."
+                            for k, v in mismatches.items())
+            + ("\n  - missing manifests: " + ", ".join(missing_after) if missing_after else "")
+            + "\nSet splits.allow_membership_change=true ONLY for an intentional, "
+              "documented population revision (the previous lock and manifest "
+              "files are preserved as a versioned replacement).")
+
+    # write to temporary files first so the frozen files can be preserved
+    # before they are ever replaced
+    tmp_paths: dict[str, Path] = {}
     for name, m in manifests.items():
+        tmp = out / f"manifest_{name}.csv.gz.new"
+        write_csv_gz(m, tmp)
+        tmp_paths[name] = tmp
+
+    old_lock_entries = (previous_lock or {}).get("manifests", {})
+    changed = [name for name, tmp in tmp_paths.items()
+               if name not in old_lock_entries
+               or sha256_file(tmp) != old_lock_entries[name].get("sha256")]
+
+    preserved_info: dict[str, Any] | None = None
+    if previous_lock is not None:
+        preserved_info = preserve_previous_lock(cfg, out, previous_lock,
+                                                preserve_files=bool(changed))
+
+    lock: dict[str, Any] = {
+        "lock_version": 2,
+        "membership_definition": "SHA-256 over the normalised immutable membership "
+                                 f"columns {MANIFEST_COLUMNS} sorted by example_id; "
+                                 "QC annotations (has_history, qc_clean_example) are "
+                                 "excluded — they are mutable labels, not population",
+        "config_fingerprint_inputs": {
+            "seed": cfg.splits.seed, "horizons": list(cfg.splits.horizons),
+            "train_max_year": cfg.splits.train_max_year,
+            "val_window": [cfg.splits.val_min_year, cfg.splits.val_max_year],
+            "test_window": [cfg.splits.test_min_year, cfg.splits.test_max_year],
+            "strict_test_embargo_protocols": sorted(strict),
+            "folds": list(cfg.splits.folds),
+        },
+        "manifests": {},
+    }
+    for name, m in manifests.items():
+        tmp = tmp_paths[name]
         path = out / f"manifest_{name}.csv.gz"
-        write_csv_gz(m, path)
+        new_sha = sha256_file(tmp)
+        tmp.replace(path)                       # atomic-ish replacement
+        old_sha = old_lock_entries.get(name, {}).get("sha256")
         try:
             shown = str(path.relative_to(cfg.root))
         except ValueError:          # output dir lives outside the repo (tests)
             shown = str(path)
         lock["manifests"][name] = {
             "path": shown,
-            "sha256": sha256_file(path),
+            "sha256": new_sha,
+            "membership_sha256": new_membership[name],
             "rows": int(len(m)),
+            "annotation_columns": ANNOTATION_COLUMNS,
             "frozen_before_model_development": True,
+            "previous_sha256": old_sha,
         }
+
+    if previous_lock is not None:
+        lock["previous_lock"] = {
+            "version": int(previous_lock.get("lock_version", 1)),
+            "preserved_at": preserved_info["previous_lock_preserved_at"],
+            "manifests_preserved_at": preserved_info["previous_manifests_preserved_at"],
+            "n_manifests_preserved": preserved_info["n_manifests_preserved"],
+            "sha256_by_manifest": {k: v.get("sha256")
+                                   for k, v in previous_lock.get("manifests", {}).items()},
+        }
+        lock["revision"] = {
+            "membership_unchanged": membership_unchanged,
+            "annotation_columns_changed": sorted(changed),
+            "reason": ("GW2.5 A2 QC scope separation: qc_clean_example is now built "
+                       "only from protocol-independent physical + origin-safe "
+                       "per-well flags (no shared statistical thresholds fitted on "
+                       "held-out wells). The example membership is unchanged."
+                       if changed else "byte-identical regeneration"),
+            "evaluation_population_replaced": not membership_unchanged,
+        }
+    lock["verification"] = {
+        **verification,
+        "current_membership_sha256": new_membership,
+        "frozen_membership_sha256": frozen_membership,
+        "membership_unchanged": membership_unchanged,
+        "membership_mismatches": mismatches,
+        "file_sha256_changed": sorted(changed),
+        "preserved_original": preserved_original,
+        "ok": bool(membership_unchanged
+                   and not verification.get("frozen_file_mismatches")
+                   and preserved_original.get(
+                       "evaluation_population_unchanged_since_original_gw2",
+                       True)),
+    }
     write_json(out / "manifest_lock.json", lock)
+    write_json(out / "manifest_verification.json", lock["verification"])
 
     summary, breakdown = summarize_manifests(manifests)
     summary.to_csv(out / "split_summary.csv", index=False)
     breakdown.to_csv(out / "split_breakdown.csv", index=False)
 
-    log(f"splits: {len(manifests)} manifests frozen; validation ok={validation['ok']}")
+    log(f"splits: {len(manifests)} manifests frozen; validation ok={validation['ok']}; "
+        f"membership_unchanged={membership_unchanged}; "
+        f"files_with_annotation_changes={len(changed)}")
     return {"coverage": coverage, "validation": validation,
             "summary": summary.to_dict("records"), "lock": lock,
-            "manifests": manifests, "partitions": parts}
+            "manifests": manifests, "partitions": parts,
+            "qc_fits": qc_fits, "reconciliation": reconciliation,
+            "missingness": missingness}

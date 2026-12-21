@@ -1,0 +1,32 @@
+{
+  "all_within_tolerance": true,
+  "by_horizon": {
+    "h1": {
+      "abs_difference": 1.3307720656330346e-05,
+      "audit_reference_mae": 1.9759,
+      "computed_full_coverage_mae": 1.9758866922793437,
+      "within_tolerance": true
+    },
+    "h2": {
+      "abs_difference": 1.2518704603614594e-05,
+      "audit_reference_mae": 2.2592,
+      "computed_full_coverage_mae": 2.2591874812953963,
+      "within_tolerance": true
+    },
+    "h4": {
+      "abs_difference": 4.559911829682406e-05,
+      "audit_reference_mae": 1.9621,
+      "computed_full_coverage_mae": 1.9620544008817031,
+      "within_tolerance": true
+    }
+  },
+  "note": "references are verification targets only; every metric below is computed from the corrected pipeline outputs, never copied",
+  "population": "temporal|val",
+  "provenance": "independent GW2 audit: full-coverage (persistence-fallback) seasonal_persistence MAE on the temporal validation split",
+  "reference": {
+    "h1": 1.9759,
+    "h2": 2.2592,
+    "h4": 1.9621
+  },
+  "tolerance_m": 0.0001
+}

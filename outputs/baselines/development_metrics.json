@@ -1,4 +1,104 @@
 {
+  "fallback_accounting": {
+    "fold_fold1|val": {
+      "h1": {
+        "seasonal_median": 2815,
+        "seasonal_persistence": 2815
+      },
+      "h2": {
+        "seasonal_median": 2186,
+        "seasonal_persistence": 2186
+      },
+      "h4": {
+        "seasonal_median": 0,
+        "seasonal_persistence": 0
+      }
+    },
+    "fold_fold2|val": {
+      "h1": {
+        "seasonal_median": 948,
+        "seasonal_persistence": 948
+      },
+      "h2": {
+        "seasonal_median": 577,
+        "seasonal_persistence": 577
+      },
+      "h4": {
+        "seasonal_median": 0,
+        "seasonal_persistence": 0
+      }
+    },
+    "fold_fold3|val": {
+      "h1": {
+        "seasonal_median": 351,
+        "seasonal_persistence": 351
+      },
+      "h2": {
+        "seasonal_median": 257,
+        "seasonal_persistence": 257
+      },
+      "h4": {
+        "seasonal_median": 0,
+        "seasonal_persistence": 0
+      }
+    },
+    "spatial_block|val": {
+      "h1": {
+        "seasonal_median": 323,
+        "seasonal_persistence": 323
+      },
+      "h2": {
+        "seasonal_median": 245,
+        "seasonal_persistence": 245
+      },
+      "h4": {
+        "seasonal_median": 0,
+        "seasonal_persistence": 0
+      }
+    },
+    "spatial|val": {
+      "h1": {
+        "seasonal_median": 305,
+        "seasonal_persistence": 305
+      },
+      "h2": {
+        "seasonal_median": 228,
+        "seasonal_persistence": 228
+      },
+      "h4": {
+        "seasonal_median": 0,
+        "seasonal_persistence": 0
+      }
+    },
+    "spatiotemporal|val": {
+      "h1": {
+        "seasonal_median": 305,
+        "seasonal_persistence": 305
+      },
+      "h2": {
+        "seasonal_median": 228,
+        "seasonal_persistence": 228
+      },
+      "h4": {
+        "seasonal_median": 0,
+        "seasonal_persistence": 0
+      }
+    },
+    "temporal|val": {
+      "h1": {
+        "seasonal_median": 351,
+        "seasonal_persistence": 351
+      },
+      "h2": {
+        "seasonal_median": 257,
+        "seasonal_persistence": 257
+      },
+      "h4": {
+        "seasonal_median": 0,
+        "seasonal_persistence": 0
+      }
+    }
+  },
   "final": false,
   "protocols": {
     "fold_fold1|val": {
@@ -178,43 +278,91 @@
               "common_support": {
                 "coverage": 0.9725649572149777,
                 "metrics_observation_weighted": {
-                  "mae": 5.191174826166772,
-                  "mean_signed_error": -2.1997220642917377,
-                  "median_ae": 2.9650001525878906,
+                  "mae": 5.213374347881052,
+                  "mean_signed_error": -2.328576644144453,
+                  "median_ae": 2.9700000286102295,
                   "n": 99791,
-                  "r2": 0.05467613144464367,
-                  "rmse": 10.680088335462434
+                  "r2": 0.050977721048590774,
+                  "rmse": 10.700959908104764
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 5.365371043341119,
-                  "mean_signed_error_well_weighted": -2.685113537430089,
-                  "median_ae_well_weighted": 5.2789514354697,
+                  "mae_well_weighted": 5.395065329446396,
+                  "mean_signed_error_well_weighted": -2.824028063076379,
+                  "median_ae_well_weighted": 5.30409613263841,
                   "n_wells": 13447,
-                  "r2_well_weighted": -1448.8986968613121,
-                  "rmse_well_weighted": 5.731253083314435
+                  "r2_well_weighted": -1422.6500310863682,
+                  "rmse_well_weighted": 5.763973075974279
                 },
                 "n_predicted": 99791
               },
               "native": {
                 "coverage": 1.0,
                 "metrics_observation_weighted": {
-                  "mae": 5.263687475109682,
-                  "mean_signed_error": -2.2872535207059057,
-                  "median_ae": 2.989999771118164,
+                  "mae": 5.291099102090977,
+                  "mean_signed_error": -2.425847480774037,
+                  "median_ae": 2.9900002479553223,
                   "n": 102606,
-                  "r2": 0.0521509110137931,
-                  "rmse": 10.883108639215648
+                  "r2": 0.047366423446529304,
+                  "rmse": 10.910541568642108
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 5.38908112760171,
-                  "mean_signed_error_well_weighted": -2.7129114164600647,
-                  "median_ae_well_weighted": 5.301636958034562,
+                  "mae_well_weighted": 5.4195757410700445,
+                  "mean_signed_error_well_weighted": -2.853733307854574,
+                  "median_ae_well_weighted": 5.327401987876181,
                   "n_wells": 13522,
-                  "r2_well_weighted": -1278.6770822597637,
-                  "rmse_well_weighted": 5.762984215446271
+                  "r2_well_weighted": -1279.0061791014427,
+                  "rmse_well_weighted": 5.7964732311777505
                 },
                 "n_predicted": 102606
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.0812562356163267,
+                "mean_signed_error": -0.29176849777122316,
+                "median_ae": 1.0199999809265137,
+                "n": 102606,
+                "r2": 0.8507614679082585,
+                "rmse": 4.318409775504783
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.1427277637882796,
+                "mean_signed_error_well_weighted": -0.39728451896144584,
+                "median_ae_well_weighted": 1.8360652921742966,
+                "n_wells": 13522,
+                "r2_well_weighted": -93.8482950045416,
+                "rmse_well_weighted": 2.6331885120935237
+              },
+              "n_fallback_used": 2815,
+              "n_predicted": 102606,
+              "native_n_predicted": 99791
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.021421158033594,
+                "mean_signed_error": -0.23239351482245915,
+                "median_ae": 0.9700000286102295,
+                "n": 102606,
+                "r2": 0.8566631044088981,
+                "rmse": 4.232162776593404
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.1000717303323335,
+                "mean_signed_error_well_weighted": -0.25987096463811643,
+                "median_ae_well_weighted": 1.7181679797555793,
+                "n_wells": 13522,
+                "r2_well_weighted": -507.26240103389824,
+                "rmse_well_weighted": 2.6781631529883514
+              },
+              "n_fallback_used": 2815,
+              "n_predicted": 102606,
+              "native_n_predicted": 99791
             }
           },
           "n_any_prediction": 102606,
@@ -395,43 +543,91 @@
               "common_support": {
                 "coverage": 0.9783996363708227,
                 "metrics_observation_weighted": {
-                  "mae": 5.738150680418327,
-                  "mean_signed_error": -2.328552869363023,
-                  "median_ae": 3.1000001430511475,
+                  "mae": 5.771633039232663,
+                  "mean_signed_error": -2.3982988850083524,
+                  "median_ae": 3.109999656677246,
                   "n": 99016,
-                  "r2": 0.07731664274400363,
-                  "rmse": 11.87135421836598
+                  "r2": 0.0786158218184041,
+                  "rmse": 11.862993577761733
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 6.2414962676655685,
-                  "mean_signed_error_well_weighted": -2.9820171697929023,
-                  "median_ae_well_weighted": 6.165903781534416,
+                  "mae_well_weighted": 6.283410230199923,
+                  "mean_signed_error_well_weighted": -3.0303467872191066,
+                  "median_ae_well_weighted": 6.204965718327962,
                   "n_wells": 14839,
-                  "r2_well_weighted": -2800.1533649084586,
-                  "rmse_well_weighted": 6.599959975248081
+                  "r2_well_weighted": -2557.3244699653233,
+                  "rmse_well_weighted": 6.644899888741956
                 },
                 "n_predicted": 99016
               },
               "native": {
                 "coverage": 1.0,
                 "metrics_observation_weighted": {
-                  "mae": 5.746522106904976,
-                  "mean_signed_error": -2.3496014752455308,
-                  "median_ae": 3.0999999046325684,
+                  "mae": 5.7816967008754965,
+                  "mean_signed_error": -2.4242561386516215,
+                  "median_ae": 3.1000003814697266,
                   "n": 101202,
-                  "r2": 0.07624780315267099,
-                  "rmse": 11.924445378289057
+                  "r2": 0.07707788139985983,
+                  "rmse": 11.919086556208423
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 6.2284341971212,
-                  "mean_signed_error_well_weighted": -2.957109576711282,
-                  "median_ae_well_weighted": 6.155083671405213,
+                  "mae_well_weighted": 6.2703326771063415,
+                  "mean_signed_error_well_weighted": -3.00628159424789,
+                  "median_ae_well_weighted": 6.1943670459138716,
                   "n_wells": 14924,
-                  "r2_well_weighted": -24583.688629121414,
-                  "rmse_well_weighted": 6.5906796014973015
+                  "r2_well_weighted": -23890.52253506387,
+                  "rmse_well_weighted": 6.635556561197065
                 },
                 "n_predicted": 101202
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.1242398028828657,
+                "mean_signed_error": -0.2820909663251278,
+                "median_ae": 1.0499999523162842,
+                "n": 101202,
+                "r2": 0.8664711786940994,
+                "rmse": 4.53364963265249
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.225063999516984,
+                "mean_signed_error_well_weighted": -0.37204842538802674,
+                "median_ae_well_weighted": 1.9129407392638527,
+                "n_wells": 14924,
+                "r2_well_weighted": -2913.881039876686,
+                "rmse_well_weighted": 2.7121000994793727
+              },
+              "n_fallback_used": 2186,
+              "n_predicted": 101202,
+              "native_n_predicted": 99016
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.043327041113831,
+                "mean_signed_error": -0.24326924169185235,
+                "median_ae": 1.0,
+                "n": 101202,
+                "r2": 0.8760894650313698,
+                "rmse": 4.367315454290288
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.134721044941284,
+                "mean_signed_error_well_weighted": -0.26968745059000454,
+                "median_ae_well_weighted": 1.736543816580025,
+                "n_wells": 14924,
+                "r2_well_weighted": -780.4362311778059,
+                "rmse_well_weighted": 2.7170755937414586
+              },
+              "n_fallback_used": 2186,
+              "n_predicted": 101202,
+              "native_n_predicted": 99016
             }
           },
           "n_any_prediction": 101202,
@@ -612,43 +808,91 @@
               "common_support": {
                 "coverage": 1.0,
                 "metrics_observation_weighted": {
-                  "mae": 5.562611601210151,
-                  "mean_signed_error": -2.528087004609717,
-                  "median_ae": 2.9300003051757812,
+                  "mae": 5.603177142635241,
+                  "mean_signed_error": -2.597981466210274,
+                  "median_ae": 2.950000047683716,
                   "n": 83245,
-                  "r2": 0.0719867565412371,
-                  "rmse": 11.631977280868712
+                  "r2": 0.0723319752774868,
+                  "rmse": 11.62981354557667
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 6.144263740910324,
-                  "mean_signed_error_well_weighted": -3.1601430539833366,
-                  "median_ae_well_weighted": 6.055627436929361,
+                  "mae_well_weighted": 6.188555338306431,
+                  "mean_signed_error_well_weighted": -3.2059831833489496,
+                  "median_ae_well_weighted": 6.093309035573148,
                   "n_wells": 14579,
-                  "r2_well_weighted": -7216.590651296103,
-                  "rmse_well_weighted": 6.474452160925737
+                  "r2_well_weighted": -6915.379029689924,
+                  "rmse_well_weighted": 6.521191794900171
                 },
                 "n_predicted": 83245
               },
               "native": {
                 "coverage": 1.0,
                 "metrics_observation_weighted": {
-                  "mae": 5.562611601210151,
-                  "mean_signed_error": -2.528087004609717,
-                  "median_ae": 2.9300003051757812,
+                  "mae": 5.603177142635241,
+                  "mean_signed_error": -2.597981466210274,
+                  "median_ae": 2.950000047683716,
                   "n": 83245,
-                  "r2": 0.0719867565412371,
-                  "rmse": 11.631977280868712
+                  "r2": 0.0723319752774868,
+                  "rmse": 11.62981354557667
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 6.144263740910324,
-                  "mean_signed_error_well_weighted": -3.1601430539833366,
-                  "median_ae_well_weighted": 6.055627436929361,
+                  "mae_well_weighted": 6.188555338306431,
+                  "mean_signed_error_well_weighted": -3.2059831833489496,
+                  "median_ae_well_weighted": 6.093309035573148,
                   "n_wells": 14579,
-                  "r2_well_weighted": -7216.590651296103,
-                  "rmse_well_weighted": 6.474452160925737
+                  "r2_well_weighted": -6915.379029689924,
+                  "rmse_well_weighted": 6.521191794900171
                 },
                 "n_predicted": 83245
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.0718835106904443,
+                "mean_signed_error": -0.3959875555799625,
+                "median_ae": 1.0,
+                "n": 83245,
+                "r2": 0.8594948662910034,
+                "rmse": 4.52608342433517
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.1794425210221093,
+                "mean_signed_error_well_weighted": -0.45396710897346365,
+                "median_ae_well_weighted": 1.885386104370408,
+                "n_wells": 14579,
+                "r2_well_weighted": -209.70204222533144,
+                "rmse_well_weighted": 2.628823995139603
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 83245,
+              "native_n_predicted": 83245
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 1.9622207408114758,
+                "mean_signed_error": -0.33255231540946156,
+                "median_ae": 0.9499998092651367,
+                "n": 83245,
+                "r2": 0.8738019838139808,
+                "rmse": 4.289460987020982
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.0310476673373894,
+                "mean_signed_error_well_weighted": -0.2976706600353003,
+                "median_ae_well_weighted": 1.677648279597311,
+                "n_wells": 14579,
+                "r2_well_weighted": -871.1313908984436,
+                "rmse_well_weighted": 2.56507513723384
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 83245,
+              "native_n_predicted": 83245
             }
           },
           "n_any_prediction": 83245,
@@ -659,14 +903,20 @@
       "n_eligible_examples": 287053,
       "n_wells": 15361,
       "population": "complete eligible evaluation population (identity-quarantined records excluded upstream)",
+      "qc_scope": {
+        "annotation": "qc_clean_example (physical + origin-safe per-well, origin AND target)",
+        "fit_fitted_on": "489087 training observations of scope 'fold_fold1'",
+        "n_statistical_rules": 13174,
+        "statistical_fit": "fold_fold1"
+      },
       "thresholds_used": {
         "deep_depth_fitted_on": "origin depths of TRAIN examples",
         "deep_depth_quantile": 0.95,
-        "deep_depth_threshold_m": 22.579999923706055,
+        "deep_depth_threshold_m": 21.0,
         "large_decline_fitted_on": "annual (horizon-4) signed change targets of TRAIN examples",
         "large_decline_quantile": 0.95,
         "large_decline_sign_convention": "change_target = future_depth - current_depth; positive = increasing depth = decline",
-        "large_decline_threshold_m": 4.210000038146973,
+        "large_decline_threshold_m": 3.8400001525878906,
         "sparse_history_basis": "documented criterion: fewer than one seasonal year (4 periods) of prior observations",
         "sparse_history_max_obs": 4
       }
@@ -848,43 +1098,91 @@
               "common_support": {
                 "coverage": 0.9921772496596113,
                 "metrics_observation_weighted": {
-                  "mae": 4.83411495492154,
-                  "mean_signed_error": -2.324772324847085,
-                  "median_ae": 2.789999842643738,
+                  "mae": 4.863949416217773,
+                  "mean_signed_error": -2.4587456597555772,
+                  "median_ae": 2.7699999809265137,
                   "n": 120237,
-                  "r2": 0.038583586338491016,
-                  "rmse": 9.63466234093664
+                  "r2": 0.028989312473410633,
+                  "rmse": 9.682616648497396
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 4.973185124290567,
-                  "mean_signed_error_well_weighted": -2.6070894532435127,
-                  "median_ae_well_weighted": 4.8796393568613,
+                  "mae_well_weighted": 5.004060849971049,
+                  "mean_signed_error_well_weighted": -2.7433640501956553,
+                  "median_ae_well_weighted": 4.907880206606605,
                   "n_wells": 17613,
-                  "r2_well_weighted": -1349.5883510704602,
-                  "rmse_well_weighted": 5.343123339087754
+                  "r2_well_weighted": -1357.2684403338576,
+                  "rmse_well_weighted": 5.375565080707653
                 },
                 "n_predicted": 120237
               },
               "native": {
                 "coverage": 1.0,
                 "metrics_observation_weighted": {
-                  "mae": 4.854087798377284,
-                  "mean_signed_error": -2.3457137441930827,
-                  "median_ae": 2.790000081062317,
+                  "mae": 4.884226562363444,
+                  "mean_signed_error": -2.4800123935671636,
+                  "median_ae": 2.7799997329711914,
                   "n": 121185,
-                  "r2": 0.03820634837224046,
-                  "rmse": 9.67977614350336
+                  "r2": 0.02859759504204118,
+                  "rmse": 9.728008646326549
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 4.983307253087785,
-                  "mean_signed_error_well_weighted": -2.615840751043152,
-                  "median_ae_well_weighted": 4.887562711633174,
+                  "mae_well_weighted": 5.014380682784966,
+                  "mean_signed_error_well_weighted": -2.7528223592507683,
+                  "median_ae_well_weighted": 4.916065880430936,
                   "n_wells": 17700,
-                  "r2_well_weighted": -2318.734874044504,
-                  "rmse_well_weighted": 5.3535587079651785
+                  "r2_well_weighted": -2316.367275385766,
+                  "rmse_well_weighted": 5.386207909667237
                 },
                 "n_predicted": 121185
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.1133934097187095,
+                "mean_signed_error": -0.7824243809216134,
+                "median_ae": 1.0499999523162842,
+                "n": 121185,
+                "r2": 0.8201389562231322,
+                "rmse": 4.1859391947853055
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.0939888480651168,
+                "mean_signed_error_well_weighted": -0.7875338784218984,
+                "median_ae_well_weighted": 1.8501521023150829,
+                "n_wells": 17700,
+                "r2_well_weighted": -226.3776011578498,
+                "rmse_well_weighted": 2.503205852423566
+              },
+              "n_fallback_used": 948,
+              "n_predicted": 121185,
+              "native_n_predicted": 120237
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.003845272543758,
+                "mean_signed_error": -0.04716833603514233,
+                "median_ae": 1.0,
+                "n": 121185,
+                "r2": 0.8370054550929348,
+                "rmse": 3.9848400678733844
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.0017979351227067,
+                "mean_signed_error_well_weighted": -0.0974231857191244,
+                "median_ae_well_weighted": 1.6749576051142276,
+                "n_wells": 17700,
+                "r2_well_weighted": -51.744536174471875,
+                "rmse_well_weighted": 2.5140994624280295
+              },
+              "n_fallback_used": 948,
+              "n_predicted": 121185,
+              "native_n_predicted": 120237
             }
           },
           "n_any_prediction": 121185,
@@ -1065,43 +1363,91 @@
               "common_support": {
                 "coverage": 0.9950540454822091,
                 "metrics_observation_weighted": {
-                  "mae": 5.357138663611541,
-                  "mean_signed_error": -2.488015893489702,
-                  "median_ae": 2.8899998664855957,
+                  "mae": 5.385368834635894,
+                  "mean_signed_error": -2.5914862784718946,
+                  "median_ae": 2.869999885559082,
                   "n": 116084,
-                  "r2": 0.06625250086157197,
-                  "rmse": 10.93007072166141
+                  "r2": 0.06183048749916831,
+                  "rmse": 10.955921302535872
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 5.698760741734867,
-                  "mean_signed_error_well_weighted": -2.8362077425464944,
-                  "median_ae_well_weighted": 5.630701895292743,
+                  "mae_well_weighted": 5.723576625037181,
+                  "mean_signed_error_well_weighted": -2.919471054967139,
+                  "median_ae_well_weighted": 5.653904480577294,
                   "n_wells": 18363,
-                  "r2_well_weighted": -1735.426728800385,
-                  "rmse_well_weighted": 6.089287839864075
+                  "r2_well_weighted": -1726.900487781172,
+                  "rmse_well_weighted": 6.115142448766539
                 },
                 "n_predicted": 116084
               },
               "native": {
                 "coverage": 1.0,
                 "metrics_observation_weighted": {
-                  "mae": 5.3669456342098325,
-                  "mean_signed_error": -2.4965858084020836,
-                  "median_ae": 2.890000343322754,
+                  "mae": 5.395207616851663,
+                  "mean_signed_error": -2.60006851613067,
+                  "median_ae": 2.870000123977661,
                   "n": 116661,
-                  "r2": 0.06585790567122596,
-                  "rmse": 10.953792192175959
+                  "r2": 0.06143011251513997,
+                  "rmse": 10.979721753049898
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 5.710224902169143,
-                  "mean_signed_error_well_weighted": -2.846159844842813,
-                  "median_ae_well_weighted": 5.641774528307261,
+                  "mae_well_weighted": 5.735008294091252,
+                  "mean_signed_error_well_weighted": -2.9294099512575813,
+                  "median_ae_well_weighted": 5.664883541125701,
                   "n_wells": 18393,
-                  "r2_well_weighted": -1723.1636024118484,
-                  "rmse_well_weighted": 6.101542589342283
+                  "r2_well_weighted": -1714.6486651961939,
+                  "rmse_well_weighted": 6.1273636958525
                 },
                 "n_predicted": 116661
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.293342836184674,
+                "mean_signed_error": -0.6110910412818381,
+                "median_ae": 1.0799999237060547,
+                "n": 116661,
+                "r2": 0.7902839206739811,
+                "rmse": 5.1900780761307965
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.3848075176867005,
+                "mean_signed_error_well_weighted": -0.5770223492716063,
+                "median_ae_well_weighted": 2.13252567631045,
+                "n_wells": 18393,
+                "r2_well_weighted": -81.76775634832184,
+                "rmse_well_weighted": 2.831074130654339
+              },
+              "n_fallback_used": 577,
+              "n_predicted": 116661,
+              "native_n_predicted": 116084
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.0917081048771387,
+                "mean_signed_error": 0.03560405941728212,
+                "median_ae": 1.0,
+                "n": 116661,
+                "r2": 0.8404964982286749,
+                "rmse": 4.52629793552889
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.167429851007749,
+                "mean_signed_error_well_weighted": 0.004459330524087193,
+                "median_ae_well_weighted": 1.7514067905966815,
+                "n_wells": 18393,
+                "r2_well_weighted": -73.19627917998001,
+                "rmse_well_weighted": 2.7568900549613566
+              },
+              "n_fallback_used": 577,
+              "n_predicted": 116661,
+              "native_n_predicted": 116084
             }
           },
           "n_any_prediction": 116661,
@@ -1282,43 +1628,91 @@
               "common_support": {
                 "coverage": 1.0,
                 "metrics_observation_weighted": {
-                  "mae": 5.276226769146256,
-                  "mean_signed_error": -2.5657167321227003,
-                  "median_ae": 2.859999895095825,
+                  "mae": 5.310949279100532,
+                  "mean_signed_error": -2.676636154831398,
+                  "median_ae": 2.8499999046325684,
                   "n": 96217,
-                  "r2": 0.06862218743249737,
-                  "rmse": 10.677401847720198
+                  "r2": 0.06261345186740774,
+                  "rmse": 10.711788827052995
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 5.675336000151877,
-                  "mean_signed_error_well_weighted": -2.9160476615885296,
-                  "median_ae_well_weighted": 5.612201813414022,
+                  "mae_well_weighted": 5.7099325262818805,
+                  "mean_signed_error_well_weighted": -3.016754775395684,
+                  "median_ae_well_weighted": 5.645868254353077,
                   "n_wells": 18532,
-                  "r2_well_weighted": -1243.8944156911114,
-                  "rmse_well_weighted": 6.0276751487290605
+                  "r2_well_weighted": -1233.0107679800115,
+                  "rmse_well_weighted": 6.062936172486171
                 },
                 "n_predicted": 96217
               },
               "native": {
                 "coverage": 1.0,
                 "metrics_observation_weighted": {
-                  "mae": 5.276226769146256,
-                  "mean_signed_error": -2.5657167321227003,
-                  "median_ae": 2.859999895095825,
+                  "mae": 5.310949279100532,
+                  "mean_signed_error": -2.676636154831398,
+                  "median_ae": 2.8499999046325684,
                   "n": 96217,
-                  "r2": 0.06862218743249737,
-                  "rmse": 10.677401847720198
+                  "r2": 0.06261345186740774,
+                  "rmse": 10.711788827052995
                 },
                 "metrics_well_weighted": {
-                  "mae_well_weighted": 5.675336000151877,
-                  "mean_signed_error_well_weighted": -2.9160476615885296,
-                  "median_ae_well_weighted": 5.612201813414022,
+                  "mae_well_weighted": 5.7099325262818805,
+                  "mean_signed_error_well_weighted": -3.016754775395684,
+                  "median_ae_well_weighted": 5.645868254353077,
                   "n_wells": 18532,
-                  "r2_well_weighted": -1243.8944156911114,
-                  "rmse_well_weighted": 6.0276751487290605
+                  "r2_well_weighted": -1233.0107679800115,
+                  "rmse_well_weighted": 6.062936172486171
                 },
                 "n_predicted": 96217
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.2242647142087066,
+                "mean_signed_error": -0.6103580169403542,
+                "median_ae": 1.0299999713897705,
+                "n": 96217,
+                "r2": 0.7862069520343076,
+                "rmse": 5.115633625483265
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.310367847015271,
+                "mean_signed_error_well_weighted": -0.5516742254570982,
+                "median_ae_well_weighted": 2.0976954335660407,
+                "n_wells": 18532,
+                "r2_well_weighted": -226.00686179769562,
+                "rmse_well_weighted": 2.696902851979473
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 96217,
+              "native_n_predicted": 96217
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 1.991355467267031,
+                "mean_signed_error": 0.034523017734551055,
+                "median_ae": 0.9599995613098145,
+                "n": 96217,
+                "r2": 0.8501727554041236,
+                "rmse": 4.282506593089548
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.0436805169117314,
+                "mean_signed_error_well_weighted": 0.053455909838832014,
+                "median_ae_well_weighted": 1.7549142070288897,
+                "n_wells": 18532,
+                "r2_well_weighted": -55.27643235062366,
+                "rmse_well_weighted": 2.5394541031745748
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 96217,
+              "native_n_predicted": 96217
             }
           },
           "n_any_prediction": 96217,
@@ -1329,14 +1723,20 @@
       "n_eligible_examples": 334063,
       "n_wells": 19534,
       "population": "complete eligible evaluation population (identity-quarantined records excluded upstream)",
+      "qc_scope": {
+        "annotation": "qc_clean_example (physical + origin-safe per-well, origin AND target)",
+        "fit_fitted_on": "673874 training observations of scope 'fold_fold2'",
+        "n_statistical_rules": 21349,
+        "statistical_fit": "fold_fold2"
+      },
       "thresholds_used": {
         "deep_depth_fitted_on": "origin depths of TRAIN examples",
         "deep_depth_quantile": 0.95,
-        "deep_depth_threshold_m": 22.579999923706055,
+        "deep_depth_threshold_m": 21.8799991607666,
         "large_decline_fitted_on": "annual (horizon-4) signed change targets of TRAIN examples",
         "large_decline_quantile": 0.95,
         "large_decline_sign_convention": "change_target = future_depth - current_depth; positive = increasing depth = decline",
-        "large_decline_threshold_m": 4.210000038146973,
+        "large_decline_threshold_m": 4.079999923706055,
         "sparse_history_basis": "documented criterion: fewer than one seasonal year (4 periods) of prior observations",
         "sparse_history_max_obs": 4
       }
@@ -1557,6 +1957,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.087079746547236,
+                "mean_signed_error": -0.08947858219473248,
+                "median_ae": 1.0399999618530273,
+                "n": 84159,
+                "r2": 0.8276088877589767,
+                "rmse": 4.204482351630841
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.1356157461181793,
+                "mean_signed_error_well_weighted": -0.17031590134225583,
+                "median_ae_well_weighted": 1.9527602886295417,
+                "n_wells": 17423,
+                "r2_well_weighted": -95.12722043925012,
+                "rmse_well_weighted": 2.4793802138026724
+              },
+              "n_fallback_used": 351,
+              "n_predicted": 84159,
+              "native_n_predicted": 83808
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 1.9758866922793437,
+                "mean_signed_error": 0.3042046947787833,
+                "median_ae": 0.9799995422363281,
+                "n": 84159,
+                "r2": 0.8404034563911988,
+                "rmse": 4.04545000897752
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.015454075776575,
+                "mean_signed_error_well_weighted": 0.2946112369256518,
+                "median_ae_well_weighted": 1.7318436984822272,
+                "n_wells": 17423,
+                "r2_well_weighted": -70.88220095551091,
+                "rmse_well_weighted": 2.47821998556709
+              },
+              "n_fallback_used": 351,
+              "n_predicted": 84159,
+              "native_n_predicted": 83808
+            }
+          },
           "n_any_prediction": 84159,
           "n_common_support": 83808,
           "n_eligible": 84159
@@ -1772,6 +2220,54 @@
                 },
                 "n_predicted": 74030
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.473859048109337,
+                "mean_signed_error": 0.3165961757844497,
+                "median_ae": 1.1449999809265137,
+                "n": 74030,
+                "r2": 0.7665969056538202,
+                "rmse": 5.922141545183904
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.4978160390831023,
+                "mean_signed_error_well_weighted": 0.2356918046803384,
+                "median_ae_well_weighted": 2.3148831981824642,
+                "n_wells": 18488,
+                "r2_well_weighted": -345.3819537388834,
+                "rmse_well_weighted": 2.8477219565953944
+              },
+              "n_fallback_used": 257,
+              "n_predicted": 74030,
+              "native_n_predicted": 73773
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.2591874812953963,
+                "mean_signed_error": 0.5957130336470264,
+                "median_ae": 1.0799999237060547,
+                "n": 74030,
+                "r2": 0.8323755641413378,
+                "rmse": 5.01873359666975
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.309104009689471,
+                "mean_signed_error_well_weighted": 0.5984338082499585,
+                "median_ae_well_weighted": 2.0416627563742704,
+                "n_wells": 18488,
+                "r2_well_weighted": -549.0794100497152,
+                "rmse_well_weighted": 2.7784687464148035
+              },
+              "n_fallback_used": 257,
+              "n_predicted": 74030,
+              "native_n_predicted": 73773
             }
           },
           "n_any_prediction": 74030,
@@ -1991,6 +2487,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.2039081085265124,
+                "mean_signed_error": 0.42851617839400646,
+                "median_ae": 0.9900002479553223,
+                "n": 70309,
+                "r2": 0.7875575506674393,
+                "rmse": 5.376259389436054
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.3374468637662176,
+                "mean_signed_error_well_weighted": 0.3004714885603676,
+                "median_ae_well_weighted": 2.207735273610434,
+                "n_wells": 18116,
+                "r2_well_weighted": -207.24074395871486,
+                "rmse_well_weighted": 2.619749427251544
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 70309,
+              "native_n_predicted": 70309
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 1.9620544008817031,
+                "mean_signed_error": 0.37733363913025825,
+                "median_ae": 0.8999999761581421,
+                "n": 70309,
+                "r2": 0.8417750128304252,
+                "rmse": 4.639776903123128
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.0560507161860433,
+                "mean_signed_error_well_weighted": 0.452325970657638,
+                "median_ae_well_weighted": 1.851250421705089,
+                "n_wells": 18116,
+                "r2_well_weighted": -134.09262379885936,
+                "rmse_well_weighted": 2.467727816761787
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 70309,
+              "native_n_predicted": 70309
+            }
+          },
           "n_any_prediction": 70309,
           "n_common_support": 70309,
           "n_eligible": 70309
@@ -1999,6 +2543,12 @@
       "n_eligible_examples": 228498,
       "n_wells": 19258,
       "population": "complete eligible evaluation population (identity-quarantined records excluded upstream)",
+      "qc_scope": {
+        "annotation": "qc_clean_example (physical + origin-safe per-well, origin AND target)",
+        "fit_fitted_on": "853309 training observations of scope 'fold_fold3'",
+        "n_statistical_rules": 24080,
+        "statistical_fit": "fold_fold3"
+      },
       "thresholds_used": {
         "deep_depth_fitted_on": "origin depths of TRAIN examples",
         "deep_depth_quantile": 0.95,
@@ -2227,6 +2777,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.2326810439851226,
+                "mean_signed_error": 0.18672598830222167,
+                "median_ae": 1.1199999451637268,
+                "n": 7277,
+                "r2": 0.8971830595232546,
+                "rmse": 4.455584306399192
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.3281753911507734,
+                "mean_signed_error_well_weighted": 0.24727702111009794,
+                "median_ae_well_weighted": 2.082944629615439,
+                "n_wells": 1400,
+                "r2_well_weighted": -23.296235314711105,
+                "rmse_well_weighted": 2.751883470486649
+              },
+              "n_fallback_used": 323,
+              "n_predicted": 7277,
+              "native_n_predicted": 6954
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.222371842789977,
+                "mean_signed_error": 0.321118587257628,
+                "median_ae": 1.1400001049041748,
+                "n": 7277,
+                "r2": 0.9017657258553528,
+                "rmse": 4.3551573210873356
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.3627689398257616,
+                "mean_signed_error_well_weighted": 0.41931019125862073,
+                "median_ae_well_weighted": 2.0179856941562946,
+                "n_wells": 1400,
+                "r2_well_weighted": -22.267864196248713,
+                "rmse_well_weighted": 2.902718301138323
+              },
+              "n_fallback_used": 323,
+              "n_predicted": 7277,
+              "native_n_predicted": 6954
+            }
+          },
           "n_any_prediction": 7277,
           "n_common_support": 6954,
           "n_eligible": 7277
@@ -2442,6 +3040,54 @@
                 },
                 "n_predicted": 8079
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 4.2416391156333475,
+                "mean_signed_error": 1.6410016805129057,
+                "median_ae": 1.5,
+                "n": 8079,
+                "r2": 0.6350324747627969,
+                "rmse": 10.989737022200247
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 4.053097336999781,
+                "mean_signed_error_well_weighted": 1.4823285386343146,
+                "median_ae_well_weighted": 3.7917652083169426,
+                "n_wells": 1856,
+                "r2_well_weighted": -136.08545431008767,
+                "rmse_well_weighted": 4.562948203178182
+              },
+              "n_fallback_used": 245,
+              "n_predicted": 8079,
+              "native_n_predicted": 7834
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.810691911350234,
+                "mean_signed_error": 0.7501670953530972,
+                "median_ae": 1.3000001907348633,
+                "n": 8079,
+                "r2": 0.856785469675057,
+                "rmse": 6.884203984081315
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.801627331501259,
+                "mean_signed_error_well_weighted": 0.7732170405330829,
+                "median_ae_well_weighted": 2.292524238840621,
+                "n_wells": 1856,
+                "r2_well_weighted": -177.58182277991466,
+                "rmse_well_weighted": 3.4855085923310947
+              },
+              "n_fallback_used": 245,
+              "n_predicted": 8079,
+              "native_n_predicted": 7834
             }
           },
           "n_any_prediction": 8079,
@@ -2661,6 +3307,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 3.8535972244220544,
+                "mean_signed_error": 1.3696898398126647,
+                "median_ae": 1.3300002813339233,
+                "n": 7528,
+                "r2": 0.6705183312583788,
+                "rmse": 10.117574072791244
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 3.9405759502696913,
+                "mean_signed_error_well_weighted": 1.4516168399197247,
+                "median_ae_well_weighted": 3.7812452174786015,
+                "n_wells": 1837,
+                "r2_well_weighted": -107.97758483593056,
+                "rmse_well_weighted": 4.357465829105714
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 7528,
+              "native_n_predicted": 7528
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.509950842907777,
+                "mean_signed_error": 0.3217043123241637,
+                "median_ae": 1.1199999451637268,
+                "n": 7528,
+                "r2": 0.8743797081919318,
+                "rmse": 6.247275567808626
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.5455216238465916,
+                "mean_signed_error_well_weighted": 0.35339656618829374,
+                "median_ae_well_weighted": 2.236736504012231,
+                "n_wells": 1837,
+                "r2_well_weighted": -286.66253031369064,
+                "rmse_well_weighted": 3.140549025957764
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 7528,
+              "native_n_predicted": 7528
+            }
+          },
           "n_any_prediction": 7528,
           "n_common_support": 7528,
           "n_eligible": 7528
@@ -2669,6 +3363,12 @@
       "n_eligible_examples": 22884,
       "n_wells": 1911,
       "population": "complete eligible evaluation population (identity-quarantined records excluded upstream)",
+      "qc_scope": {
+        "annotation": "qc_clean_example (physical + origin-safe per-well, origin AND target)",
+        "fit_fitted_on": "675530 training observations of scope 'spatial_block'",
+        "n_statistical_rules": 18846,
+        "statistical_fit": "spatial_block"
+      },
       "thresholds_used": {
         "deep_depth_fitted_on": "origin depths of TRAIN examples",
         "deep_depth_quantile": 0.95,
@@ -2897,6 +3597,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.1222191344135743,
+                "mean_signed_error": -0.08415115271915079,
+                "median_ae": 1.0399999618530273,
+                "n": 13006,
+                "r2": 0.8767787537249232,
+                "rmse": 4.29147312475067
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.128221857170709,
+                "mean_signed_error_well_weighted": -0.09581194442472125,
+                "median_ae_well_weighted": 1.926369425270849,
+                "n_wells": 2718,
+                "r2_well_weighted": -22.766439603354517,
+                "rmse_well_weighted": 2.4870153469047254
+              },
+              "n_fallback_used": 305,
+              "n_predicted": 13006,
+              "native_n_predicted": 12701
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.0651467690659926,
+                "mean_signed_error": 0.30446386412038134,
+                "median_ae": 0.9799995422363281,
+                "n": 13006,
+                "r2": 0.8747565419282799,
+                "rmse": 4.326543990309124
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.091755591966381,
+                "mean_signed_error_well_weighted": 0.33808914544706264,
+                "median_ae_well_weighted": 1.8169262140308802,
+                "n_wells": 2718,
+                "r2_well_weighted": -12.541607154716877,
+                "rmse_well_weighted": 2.5637087332272213
+              },
+              "n_fallback_used": 305,
+              "n_predicted": 13006,
+              "native_n_predicted": 12701
+            }
+          },
           "n_any_prediction": 13006,
           "n_common_support": 12701,
           "n_eligible": 13006
@@ -3112,6 +3860,54 @@
                 },
                 "n_predicted": 11472
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.4731706542469825,
+                "mean_signed_error": 0.1845889363197267,
+                "median_ae": 1.154999852180481,
+                "n": 11472,
+                "r2": 0.8340838153160017,
+                "rmse": 5.60681524411853
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.4544032987405946,
+                "mean_signed_error_well_weighted": 0.18010993034290754,
+                "median_ae_well_weighted": 2.2715570079676684,
+                "n_wells": 2863,
+                "r2_well_weighted": -293.1932290849926,
+                "rmse_well_weighted": 2.815900931551514
+              },
+              "n_fallback_used": 228,
+              "n_predicted": 11472,
+              "native_n_predicted": 11244
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.3351804226470625,
+                "mean_signed_error": 0.5558345534519202,
+                "median_ae": 1.0999999046325684,
+                "n": 11472,
+                "r2": 0.8712415318329301,
+                "rmse": 4.939235913173483
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.346372072767979,
+                "mean_signed_error_well_weighted": 0.5995399968310806,
+                "median_ae_well_weighted": 2.0994303324964085,
+                "n_wells": 2863,
+                "r2_well_weighted": -332.62738642578375,
+                "rmse_well_weighted": 2.8177144693421865
+              },
+              "n_fallback_used": 228,
+              "n_predicted": 11472,
+              "native_n_predicted": 11244
             }
           },
           "n_any_prediction": 11472,
@@ -3331,6 +4127,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.19300849884602,
+                "mean_signed_error": 0.29599459491066565,
+                "median_ae": 0.9900000095367432,
+                "n": 10937,
+                "r2": 0.832259261967303,
+                "rmse": 5.1362087358409765
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.316921412940507,
+                "mean_signed_error_well_weighted": 0.1892017942436529,
+                "median_ae_well_weighted": 2.1805584755914422,
+                "n_wells": 2795,
+                "r2_well_weighted": -140.01120101860542,
+                "rmse_well_weighted": 2.6081268119117733
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 10937,
+              "native_n_predicted": 10937
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.005727282132522,
+                "mean_signed_error": 0.3246455451846055,
+                "median_ae": 0.9000000953674316,
+                "n": 10937,
+                "r2": 0.8697653653154976,
+                "rmse": 4.525709133559713
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.1187226415012304,
+                "mean_signed_error_well_weighted": 0.3985138923172761,
+                "median_ae_well_weighted": 1.921755447006103,
+                "n_wells": 2795,
+                "r2_well_weighted": -75.6729581209708,
+                "rmse_well_weighted": 2.531797837748204
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 10937,
+              "native_n_predicted": 10937
+            }
+          },
           "n_any_prediction": 10937,
           "n_common_support": 10937,
           "n_eligible": 10937
@@ -3339,6 +4183,12 @@
       "n_eligible_examples": 35415,
       "n_wells": 2998,
       "population": "complete eligible evaluation population (identity-quarantined records excluded upstream)",
+      "qc_scope": {
+        "annotation": "qc_clean_example (physical + origin-safe per-well, origin AND target)",
+        "fit_fitted_on": "595537 training observations of scope 'spatial'",
+        "n_statistical_rules": 16798,
+        "statistical_fit": "spatial"
+      },
       "thresholds_used": {
         "deep_depth_fitted_on": "origin depths of TRAIN examples",
         "deep_depth_quantile": 0.95,
@@ -3567,6 +4417,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.1222191344135743,
+                "mean_signed_error": -0.08415115271915079,
+                "median_ae": 1.0399999618530273,
+                "n": 13006,
+                "r2": 0.8767787537249232,
+                "rmse": 4.29147312475067
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.128221857170709,
+                "mean_signed_error_well_weighted": -0.09581194442472125,
+                "median_ae_well_weighted": 1.926369425270849,
+                "n_wells": 2718,
+                "r2_well_weighted": -22.766439603354517,
+                "rmse_well_weighted": 2.4870153469047254
+              },
+              "n_fallback_used": 305,
+              "n_predicted": 13006,
+              "native_n_predicted": 12701
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.0651467690659926,
+                "mean_signed_error": 0.30446386412038134,
+                "median_ae": 0.9799995422363281,
+                "n": 13006,
+                "r2": 0.8747565419282799,
+                "rmse": 4.326543990309124
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.091755591966381,
+                "mean_signed_error_well_weighted": 0.33808914544706264,
+                "median_ae_well_weighted": 1.8169262140308802,
+                "n_wells": 2718,
+                "r2_well_weighted": -12.541607154716877,
+                "rmse_well_weighted": 2.5637087332272213
+              },
+              "n_fallback_used": 305,
+              "n_predicted": 13006,
+              "native_n_predicted": 12701
+            }
+          },
           "n_any_prediction": 13006,
           "n_common_support": 12701,
           "n_eligible": 13006
@@ -3782,6 +4680,54 @@
                 },
                 "n_predicted": 11472
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.4731706542469825,
+                "mean_signed_error": 0.1845889363197267,
+                "median_ae": 1.154999852180481,
+                "n": 11472,
+                "r2": 0.8340838153160017,
+                "rmse": 5.60681524411853
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.4544032987405946,
+                "mean_signed_error_well_weighted": 0.18010993034290754,
+                "median_ae_well_weighted": 2.2715570079676684,
+                "n_wells": 2863,
+                "r2_well_weighted": -293.1932290849926,
+                "rmse_well_weighted": 2.815900931551514
+              },
+              "n_fallback_used": 228,
+              "n_predicted": 11472,
+              "native_n_predicted": 11244
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.3351804226470625,
+                "mean_signed_error": 0.5558345534519202,
+                "median_ae": 1.0999999046325684,
+                "n": 11472,
+                "r2": 0.8712415318329301,
+                "rmse": 4.939235913173483
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.346372072767979,
+                "mean_signed_error_well_weighted": 0.5995399968310806,
+                "median_ae_well_weighted": 2.0994303324964085,
+                "n_wells": 2863,
+                "r2_well_weighted": -332.62738642578375,
+                "rmse_well_weighted": 2.8177144693421865
+              },
+              "n_fallback_used": 228,
+              "n_predicted": 11472,
+              "native_n_predicted": 11244
             }
           },
           "n_any_prediction": 11472,
@@ -4001,6 +4947,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.19300849884602,
+                "mean_signed_error": 0.29599459491066565,
+                "median_ae": 0.9900000095367432,
+                "n": 10937,
+                "r2": 0.832259261967303,
+                "rmse": 5.1362087358409765
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.316921412940507,
+                "mean_signed_error_well_weighted": 0.1892017942436529,
+                "median_ae_well_weighted": 2.1805584755914422,
+                "n_wells": 2795,
+                "r2_well_weighted": -140.01120101860542,
+                "rmse_well_weighted": 2.6081268119117733
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 10937,
+              "native_n_predicted": 10937
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.005727282132522,
+                "mean_signed_error": 0.3246455451846055,
+                "median_ae": 0.9000000953674316,
+                "n": 10937,
+                "r2": 0.8697653653154976,
+                "rmse": 4.525709133559713
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.1187226415012304,
+                "mean_signed_error_well_weighted": 0.3985138923172761,
+                "median_ae_well_weighted": 1.921755447006103,
+                "n_wells": 2795,
+                "r2_well_weighted": -75.6729581209708,
+                "rmse_well_weighted": 2.531797837748204
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 10937,
+              "native_n_predicted": 10937
+            }
+          },
           "n_any_prediction": 10937,
           "n_common_support": 10937,
           "n_eligible": 10937
@@ -4009,6 +5003,12 @@
       "n_eligible_examples": 35415,
       "n_wells": 2998,
       "population": "complete eligible evaluation population (identity-quarantined records excluded upstream)",
+      "qc_scope": {
+        "annotation": "qc_clean_example (physical + origin-safe per-well, origin AND target)",
+        "fit_fitted_on": "595537 training observations of scope 'spatiotemporal'",
+        "n_statistical_rules": 16798,
+        "statistical_fit": "spatiotemporal"
+      },
       "thresholds_used": {
         "deep_depth_fitted_on": "origin depths of TRAIN examples",
         "deep_depth_quantile": 0.95,
@@ -4237,6 +5237,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.087079746547236,
+                "mean_signed_error": -0.08947858219473248,
+                "median_ae": 1.0399999618530273,
+                "n": 84159,
+                "r2": 0.8276088877589767,
+                "rmse": 4.204482351630841
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.1356157461181793,
+                "mean_signed_error_well_weighted": -0.17031590134225583,
+                "median_ae_well_weighted": 1.9527602886295417,
+                "n_wells": 17423,
+                "r2_well_weighted": -95.12722043925012,
+                "rmse_well_weighted": 2.4793802138026724
+              },
+              "n_fallback_used": 351,
+              "n_predicted": 84159,
+              "native_n_predicted": 83808
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 1.9758866922793437,
+                "mean_signed_error": 0.3042046947787833,
+                "median_ae": 0.9799995422363281,
+                "n": 84159,
+                "r2": 0.8404034563911988,
+                "rmse": 4.04545000897752
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.015454075776575,
+                "mean_signed_error_well_weighted": 0.2946112369256518,
+                "median_ae_well_weighted": 1.7318436984822272,
+                "n_wells": 17423,
+                "r2_well_weighted": -70.88220095551091,
+                "rmse_well_weighted": 2.47821998556709
+              },
+              "n_fallback_used": 351,
+              "n_predicted": 84159,
+              "native_n_predicted": 83808
+            }
+          },
           "n_any_prediction": 84159,
           "n_common_support": 83808,
           "n_eligible": 84159
@@ -4452,6 +5500,54 @@
                 },
                 "n_predicted": 74030
               }
+            }
+          },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.473859048109337,
+                "mean_signed_error": 0.3165961757844497,
+                "median_ae": 1.1449999809265137,
+                "n": 74030,
+                "r2": 0.7665969056538202,
+                "rmse": 5.922141545183904
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.4978160390831023,
+                "mean_signed_error_well_weighted": 0.2356918046803384,
+                "median_ae_well_weighted": 2.3148831981824642,
+                "n_wells": 18488,
+                "r2_well_weighted": -345.3819537388834,
+                "rmse_well_weighted": 2.8477219565953944
+              },
+              "n_fallback_used": 257,
+              "n_predicted": 74030,
+              "native_n_predicted": 73773
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.2591874812953963,
+                "mean_signed_error": 0.5957130336470264,
+                "median_ae": 1.0799999237060547,
+                "n": 74030,
+                "r2": 0.8323755641413378,
+                "rmse": 5.01873359666975
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.309104009689471,
+                "mean_signed_error_well_weighted": 0.5984338082499585,
+                "median_ae_well_weighted": 2.0416627563742704,
+                "n_wells": 18488,
+                "r2_well_weighted": -549.0794100497152,
+                "rmse_well_weighted": 2.7784687464148035
+              },
+              "n_fallback_used": 257,
+              "n_predicted": 74030,
+              "native_n_predicted": 73773
             }
           },
           "n_any_prediction": 74030,
@@ -4671,6 +5767,54 @@
               }
             }
           },
+          "full_population_fallback": {
+            "seasonal_median": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 2.2039081085265124,
+                "mean_signed_error": 0.42851617839400646,
+                "median_ae": 0.9900002479553223,
+                "n": 70309,
+                "r2": 0.7875575506674393,
+                "rmse": 5.376259389436054
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.3374468637662176,
+                "mean_signed_error_well_weighted": 0.3004714885603676,
+                "median_ae_well_weighted": 2.207735273610434,
+                "n_wells": 18116,
+                "r2_well_weighted": -207.24074395871486,
+                "rmse_well_weighted": 2.619749427251544
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 70309,
+              "native_n_predicted": 70309
+            },
+            "seasonal_persistence": {
+              "coverage": 1.0,
+              "fallback_rule": "persistence (current depth at origin) where the native seasonal prediction is unavailable",
+              "metrics_observation_weighted": {
+                "mae": 1.9620544008817031,
+                "mean_signed_error": 0.37733363913025825,
+                "median_ae": 0.8999999761581421,
+                "n": 70309,
+                "r2": 0.8417750128304252,
+                "rmse": 4.639776903123128
+              },
+              "metrics_well_weighted": {
+                "mae_well_weighted": 2.0560507161860433,
+                "mean_signed_error_well_weighted": 0.452325970657638,
+                "median_ae_well_weighted": 1.851250421705089,
+                "n_wells": 18116,
+                "r2_well_weighted": -134.09262379885936,
+                "rmse_well_weighted": 2.467727816761787
+              },
+              "n_fallback_used": 0,
+              "n_predicted": 70309,
+              "native_n_predicted": 70309
+            }
+          },
           "n_any_prediction": 70309,
           "n_common_support": 70309,
           "n_eligible": 70309
@@ -4679,6 +5823,12 @@
       "n_eligible_examples": 228498,
       "n_wells": 19258,
       "population": "complete eligible evaluation population (identity-quarantined records excluded upstream)",
+      "qc_scope": {
+        "annotation": "qc_clean_example (physical + origin-safe per-well, origin AND target)",
+        "fit_fitted_on": "853309 training observations of scope 'temporal'",
+        "n_statistical_rules": 24080,
+        "statistical_fit": "temporal"
+      },
       "thresholds_used": {
         "deep_depth_fitted_on": "origin depths of TRAIN examples",
         "deep_depth_quantile": 0.95,

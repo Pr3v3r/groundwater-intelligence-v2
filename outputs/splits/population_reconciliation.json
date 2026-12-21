@@ -1,0 +1,277 @@
+{
+  "categories": {
+    "embargoed_t1_val_window": "validation-window target whose forecast origin is too early (training labels would reach it) \u2014 T1",
+    "embargoed_t2_test_window": "test-window target whose forecast origin is too early for this protocol's embargo \u2014 T2",
+    "excluded_other": "eligible but unassigned \u2014 must be zero (asserted)",
+    "excluded_outside_windows": "target year outside every window of this scope (folds only: later development/test years)",
+    "excluded_partition": "spatial scope: the example's leakage group / block is not assigned to the window's partition",
+    "excluded_well_not_eligible": "temporal/fold scope: the well has no observation at or before the scope's training cutoff",
+    "test": "example is a test example of this protocol (never evaluated in GW2/GW2.5)",
+    "train": "example is a training example of this protocol",
+    "validation": "example is a validation example of this protocol"
+  },
+  "denominator_note": "the denominator is the COMPLETE eligible example population (every example with an exact-period target), not a QC-filtered subset",
+  "n_examples_total": 2601850,
+  "protocols": {
+    "fold_fold1": {
+      "counts": {
+        "embargoed_t1_val_window": 53910,
+        "excluded_outside_windows": 998281,
+        "excluded_well_not_eligible": 76839,
+        "train": 1185767,
+        "validation": 287053
+      },
+      "counts_by_horizon": {
+        "h1": {
+          "embargoed_t1_val_window": 11655,
+          "excluded_outside_windows": 314224,
+          "excluded_well_not_eligible": 29959,
+          "train": 396638,
+          "validation": 102606
+        },
+        "h2": {
+          "embargoed_t1_val_window": 10721,
+          "excluded_outside_windows": 329953,
+          "excluded_well_not_eligible": 26176,
+          "train": 393558,
+          "validation": 101202
+        },
+        "h4": {
+          "embargoed_t1_val_window": 31534,
+          "excluded_outside_windows": 354104,
+          "excluded_well_not_eligible": 20704,
+          "train": 395571,
+          "validation": 83245
+        }
+      },
+      "n_examples_total": 2601850,
+      "n_excluded_or_embargoed": 1129030,
+      "n_in_manifest": 1472820,
+      "reconciles_to_total": true
+    },
+    "fold_fold2": {
+      "counts": {
+        "embargoed_t1_val_window": 74365,
+        "excluded_outside_windows": 572534,
+        "excluded_well_not_eligible": 17319,
+        "train": 1603569,
+        "validation": 334063
+      },
+      "counts_by_horizon": {
+        "h1": {
+          "embargoed_t1_val_window": 7690,
+          "excluded_outside_windows": 178466,
+          "excluded_well_not_eligible": 6883,
+          "train": 540858,
+          "validation": 121185
+        },
+        "h2": {
+          "embargoed_t1_val_window": 18564,
+          "excluded_outside_windows": 188704,
+          "excluded_well_not_eligible": 6024,
+          "train": 531657,
+          "validation": 116661
+        },
+        "h4": {
+          "embargoed_t1_val_window": 48111,
+          "excluded_outside_windows": 205364,
+          "excluded_well_not_eligible": 4412,
+          "train": 531054,
+          "validation": 96217
+        }
+      },
+      "n_examples_total": 2601850,
+      "n_excluded_or_embargoed": 664218,
+      "n_in_manifest": 1937632,
+      "reconciles_to_total": true
+    },
+    "fold_fold3": {
+      "counts": {
+        "embargoed_t1_val_window": 83166,
+        "excluded_outside_windows": 251055,
+        "excluded_well_not_eligible": 9815,
+        "train": 2029316,
+        "validation": 228498
+      },
+      "counts_by_horizon": {
+        "h1": {
+          "embargoed_t1_val_window": 9726,
+          "excluded_outside_windows": 80924,
+          "excluded_well_not_eligible": 3657,
+          "train": 676616,
+          "validation": 84159
+        },
+        "h2": {
+          "embargoed_t1_val_window": 22720,
+          "excluded_outside_windows": 88765,
+          "excluded_well_not_eligible": 3189,
+          "train": 672906,
+          "validation": 74030
+        },
+        "h4": {
+          "embargoed_t1_val_window": 50720,
+          "excluded_outside_windows": 81366,
+          "excluded_well_not_eligible": 2969,
+          "train": 679794,
+          "validation": 70309
+        }
+      },
+      "n_examples_total": 2601850,
+      "n_excluded_or_embargoed": 344036,
+      "n_in_manifest": 2257814,
+      "reconciles_to_total": true
+    },
+    "spatial": {
+      "counts": {
+        "embargoed_t1_val_window": 12402,
+        "excluded_partition": 1099174,
+        "test": 36929,
+        "train": 1417930,
+        "validation": 35415
+      },
+      "counts_by_horizon": {
+        "h1": {
+          "embargoed_t1_val_window": 1494,
+          "excluded_partition": 355447,
+          "test": 11981,
+          "train": 473154,
+          "validation": 13006
+        },
+        "h2": {
+          "embargoed_t1_val_window": 3363,
+          "excluded_partition": 363305,
+          "test": 12998,
+          "train": 470472,
+          "validation": 11472
+        },
+        "h4": {
+          "embargoed_t1_val_window": 7545,
+          "excluded_partition": 380422,
+          "test": 11950,
+          "train": 474304,
+          "validation": 10937
+        }
+      },
+      "n_examples_total": 2601850,
+      "n_excluded_or_embargoed": 1111576,
+      "n_in_manifest": 1490274,
+      "reconciles_to_total": true
+    },
+    "spatial_block": {
+      "counts": {
+        "embargoed_t1_val_window": 7406,
+        "excluded_partition": 932251,
+        "test": 27841,
+        "train": 1611468,
+        "validation": 22884
+      },
+      "counts_by_horizon": {
+        "h1": {
+          "embargoed_t1_val_window": 729,
+          "excluded_partition": 299327,
+          "test": 9374,
+          "train": 538375,
+          "validation": 7277
+        },
+        "h2": {
+          "embargoed_t1_val_window": 2094,
+          "excluded_partition": 308171,
+          "test": 9312,
+          "train": 533954,
+          "validation": 8079
+        },
+        "h4": {
+          "embargoed_t1_val_window": 4583,
+          "excluded_partition": 324753,
+          "test": 9155,
+          "train": 539139,
+          "validation": 7528
+        }
+      },
+      "n_examples_total": 2601850,
+      "n_excluded_or_embargoed": 939657,
+      "n_in_manifest": 1662193,
+      "reconciles_to_total": true
+    },
+    "spatiotemporal": {
+      "counts": {
+        "embargoed_t1_val_window": 12402,
+        "embargoed_t2_test_window": 12093,
+        "excluded_partition": 1099174,
+        "test": 24836,
+        "train": 1417930,
+        "validation": 35415
+      },
+      "counts_by_horizon": {
+        "h1": {
+          "embargoed_t1_val_window": 1494,
+          "embargoed_t2_test_window": 2090,
+          "excluded_partition": 355447,
+          "test": 9891,
+          "train": 473154,
+          "validation": 13006
+        },
+        "h2": {
+          "embargoed_t1_val_window": 3363,
+          "embargoed_t2_test_window": 3696,
+          "excluded_partition": 363305,
+          "test": 9302,
+          "train": 470472,
+          "validation": 11472
+        },
+        "h4": {
+          "embargoed_t1_val_window": 7545,
+          "embargoed_t2_test_window": 6307,
+          "excluded_partition": 380422,
+          "test": 5643,
+          "train": 474304,
+          "validation": 10937
+        }
+      },
+      "n_examples_total": 2601850,
+      "n_excluded_or_embargoed": 1123669,
+      "n_in_manifest": 1478181,
+      "reconciles_to_total": true
+    },
+    "temporal": {
+      "counts": {
+        "embargoed_t1_val_window": 83166,
+        "embargoed_t2_test_window": 77428,
+        "excluded_well_not_eligible": 27334,
+        "test": 156108,
+        "train": 2029316,
+        "validation": 228498
+      },
+      "counts_by_horizon": {
+        "h1": {
+          "embargoed_t1_val_window": 9726,
+          "embargoed_t2_test_window": 13241,
+          "excluded_well_not_eligible": 10674,
+          "test": 60666,
+          "train": 676616,
+          "validation": 84159
+        },
+        "h2": {
+          "embargoed_t1_val_window": 22720,
+          "embargoed_t2_test_window": 23604,
+          "excluded_well_not_eligible": 9305,
+          "test": 59045,
+          "train": 672906,
+          "validation": 74030
+        },
+        "h4": {
+          "embargoed_t1_val_window": 50720,
+          "embargoed_t2_test_window": 40583,
+          "excluded_well_not_eligible": 7355,
+          "test": 36397,
+          "train": 679794,
+          "validation": 70309
+        }
+      },
+      "n_examples_total": 2601850,
+      "n_excluded_or_embargoed": 187928,
+      "n_in_manifest": 2413922,
+      "reconciles_to_total": true
+    }
+  }
+}

@@ -31,14 +31,17 @@ def test_structural_validation_rejects_bad_coordinates(cfg, obs):
 
 
 def test_training_rules_invariant_to_future_perturbation(cfg, obs):
-    """GW2 addendum #2: QC thresholds are fitted on training periods only;
-    perturbing validation/test periods must not change them."""
-    from gw2.qc import fit_train_rules
+    """GW2 A2/GW2.5 A1: statistical QC rules are fitted on the scope's
+    training observations only; perturbing periods after that scope's cutoff
+    must not change the fit."""
+    from gw2.qc import fit_statistical_rules
     from tests.conftest import perturb_future
 
     cut = cfg.train_cutoff_period              # 75 = Nov-2018
-    fit1 = fit_train_rules(obs, cfg)["rules"]
-    fit2 = fit_train_rules(perturb_future(obs, cut), cfg)["rules"]
+    mask = (obs["period_index"].to_numpy() <= cut)
+    fit1 = fit_statistical_rules(obs, cfg, mask, "temporal")["rules"]
+    fit2 = fit_statistical_rules(perturb_future(obs, cut), cfg,
+                                 mask, "temporal")["rules"]
     for key in ("global_quantile_low", "global_quantile_high",
                 "n_train_observations", "n_wells_with_robust_rule"):
         assert fit1[key] == fit2[key], f"QC rule {key} changed with future data"

@@ -5,13 +5,15 @@ Runs the full Groundwater 2.0 pipeline stage by stage, recording wall-clock
 runtime and peak RSS per stage, plus environment versions.
 
 Stages (canonical order):
-    ingest -> identity -> transform -> qc -> features -> splits
-          -> preprocess -> predict -> evaluate
+    ingest -> identity -> transform -> qc -> features -> sensitivity
+          -> splits -> preprocess -> predict -> evaluate -> risk
 
 ``evaluate`` runs the DEVELOPMENT evaluation (validation splits + expanding
 folds).  The locked final test evaluation is a separate, explicitly gated
 stage: ``--stage evaluate-final`` (writes ``final_test_lock.json`` and
-refuses to run twice).
+refuses to run twice).  ``sensitivity`` (GW2.5 A5) is structural only and
+``risk`` (GW2.5 Part B) is development-only label work — neither inspects
+test outcomes.
 
 Examples
 --------
@@ -21,8 +23,8 @@ Examples
     # only re-run from an earlier stage (stages share in-memory state, so a
     # run must always start at ingest — the earliest requested stage):
     python scripts/run_gw2.py --stage ingest --stage identity --stage transform \
-        --stage qc --stage features --stage splits --stage preprocess \
-        --stage predict --stage evaluate
+        --stage qc --stage features --stage sensitivity --stage splits \
+        --stage preprocess --stage predict --stage evaluate --stage risk
 
     # single locked final test evaluation (after all decisions are frozen)
     python scripts/run_gw2.py --stage evaluate-final
@@ -46,8 +48,8 @@ from gw2.config import load_config                      # noqa: E402
 from gw2.utils import log, peak_rss_bytes, stage_timer, write_json  # noqa: E402
 
 PIPELINE_STAGES = [
-    "ingest", "identity", "transform", "qc", "features",
-    "splits", "preprocess", "predict", "evaluate",
+    "ingest", "identity", "transform", "qc", "features", "sensitivity",
+    "splits", "preprocess", "predict", "evaluate", "risk",
 ]
 ALL_STAGES = PIPELINE_STAGES + ["evaluate-final"]
 
@@ -150,6 +152,12 @@ def main(argv: list[str] | None = None) -> int:
                 state["examples"] = examples
                 state["features_meta"] = feat_meta
 
+            elif stage == "sensitivity":
+                from gw2.sensitivity import run_sensitivity
+                state["sensitivity"] = run_sensitivity(
+                    cfg, state["raw"], state["identity"], state["obs"],
+                    state["targets"])
+
             elif stage == "splits":
                 from gw2.splits import run_splits
                 split_result = run_splits(cfg, state["examples"], state["obs"],
@@ -157,6 +165,7 @@ def main(argv: list[str] | None = None) -> int:
                 state["manifests"] = split_result["manifests"]
                 state["partitions"] = split_result["partitions"]
                 state["split_validation"] = split_result["validation"]
+                state["qc_fits"] = split_result.get("qc_fits", {})
 
             elif stage == "preprocess":
                 from gw2.preprocess import run_preprocess
@@ -173,13 +182,18 @@ def main(argv: list[str] | None = None) -> int:
                 write_csv_gz(predictions, out / "all_predictions.csv.gz")
                 # persist baseline fallback accounting (evidence for the report)
                 write_json(out / "baseline_fallbacks.json",
-                           predictions.attrs.get("trend_fallbacks", {}))
+                           {"trend_fallbacks": predictions.attrs.get("trend_fallbacks", {}),
+                            "seasonal_fallback_counts": predictions.attrs.get(
+                                "seasonal_fallback_counts", {}),
+                            "regional_median_fits": predictions.attrs.get(
+                                "regional_median_fits", {})})
                 state["predictions"] = predictions
 
             elif stage == "evaluate":
                 from gw2.baselines import run_evaluation
                 report = run_evaluation(cfg, state["examples"], state["predictions"],
                                         state["manifests"], state["preprocess_artifacts"],
+                                        qc_fits=state.get("qc_fits"),
                                         final=False)
                 state["development_report"] = report
 
@@ -187,8 +201,14 @@ def main(argv: list[str] | None = None) -> int:
                 from gw2.baselines import run_evaluation
                 report = run_evaluation(cfg, state["examples"], state["predictions"],
                                         state["manifests"], state["preprocess_artifacts"],
+                                        qc_fits=state.get("qc_fits"),
                                         final=True)
                 state["final_report"] = report
+
+            elif stage == "risk":
+                from gw2.risk_labels import run_risk
+                state["risk"] = run_risk(cfg, state["obs"], state["examples"],
+                                         state["manifests"], state["predictions"])
 
             else:  # pragma: no cover - argparse guards this
                 raise RuntimeError(f"Unknown stage {stage}")

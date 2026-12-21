@@ -1,5 +1,15 @@
 # GW2 Baseline Validation Report (Task 8 + addendum #3/#4)
 
+> **GW2.5 note.** The native numbers below are unchanged by the GW2.5
+> hardening (verified: every native MAE is bit-identical except the
+> `train_regional_median` baseline on fold1/fold2, which now uses the
+> *fold's own* training cutoff — see `docs/GW2_5_REPORT.md §3`). Two things
+> did change: the `qc_clean_sensitivity` / `qc_flagged_remainder` subgroup
+> counts (scope-fitted statistical QC rules are now applied per protocol)
+> and the rename `cold_start_unmonitored` → `no_prior_history`. New
+> full-population fallback metrics and their audit-reference verification
+> are in `outputs/baselines/coverage_reference_check.json`.
+
 Source of truth: `outputs/baselines/development_metrics.json` (validation
 splits + expanding folds only — **the 2022–2024 test period was never
 evaluated in development**). Raw predictions:
@@ -100,11 +110,11 @@ physical criteria (sparse history < 4 prior observations). Recorded in
 | season May | 17,824 | 2.556 | 2.413 |
 | season Aug | 58,360 | 2.069 | 2.107 |
 | season Nov | 76,287 | 2.063 | 2.151 |
-| qc_clean_sensitivity | 212,117 | 1.860 | 1.968 |
-| qc_flagged_remainder | 15,773 | 4.754 | 5.190 |
+| qc_clean_sensitivity | 208,957 | 1.831 | 1.939 |
+| qc_flagged_remainder | 18,933 | 4.595 | 4.920 |
 
 - Large-decline examples are ~3× harder (MAE 5.78 vs 1.85) — the honest
-  difficulty profile any GW3 model must confront.
+  difficulty profile any learned model (GW3 onward) must confront.
 - Sparse history degrades all history-based baselines.
 - Flagged observations are much harder than QC-clean ones; both populations
   are reported, neither replaces the other.
@@ -115,10 +125,11 @@ physical criteria (sparse history < 4 prior observations). Recorded in
 ## Unseen-well distinction (addendum #5)
 
 `history_availability_at_origin` separates `with_history` from
-`cold_start_unmonitored` (spatial val, seasonal_persistence: 34,783
-with-history examples, MAE 2.107 vs 99 cold-start, MAE 3.612; persistence:
-35,115 / 2.446 vs 300 / 3.633). Cold-start is exactly the population a
-spatially-generalizing model must handle.
+`no_prior_history` (GW2.5 A6 rename of `cold_start_unmonitored`; spatial
+val, seasonal_persistence: 34,783
+with-history examples, MAE 2.107 vs 99 no-prior-history, MAE 3.612;
+persistence: 35,115 / 2.446 vs 300 / 3.633). The no-prior-history group is
+exactly the population a spatially-generalizing model must handle.
 
 ## Interpretation limits
 

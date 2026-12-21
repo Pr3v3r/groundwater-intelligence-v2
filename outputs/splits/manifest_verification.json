@@ -1,0 +1,74 @@
+{
+  "current_membership_sha256": {
+    "fold_fold1": "eada908cb90ff358efbc012e0f085c0ff13eea330fd8142b372322502b5acd82",
+    "fold_fold2": "1ba205bba149d974444ccdbad3952c104c901af887b006b3737f1fc3befe6735",
+    "fold_fold3": "6576c01bb4a2d86c4a37e690c24c5bf32e8f55fa36d3bbf59b6b6cc9f5a14748",
+    "spatial": "91028143ca7c1d7ba45a12f29eb966f71e2e99d14667f2137d64df6692a95fa3",
+    "spatial_block": "145f401c4eeae7236e9c7b1448685e8d7acf2f27fa31aed465247a4ee7039c49",
+    "spatiotemporal": "de3190271366c7f79d33257a71ab6a32d1e9d53ba11c86f3b6cda6d6328fba9d",
+    "temporal": "d009b57af09e92e6793632cdc0c227300178f32a9dade3380f91923168e8a9c3"
+  },
+  "file_sha256_changed": [
+    "fold_fold1",
+    "fold_fold2",
+    "fold_fold3",
+    "spatial",
+    "spatial_block",
+    "spatiotemporal",
+    "temporal"
+  ],
+  "frozen_file_mismatches": [],
+  "frozen_files_verified": 7,
+  "frozen_membership_sha256": {
+    "fold_fold1": "eada908cb90ff358efbc012e0f085c0ff13eea330fd8142b372322502b5acd82",
+    "fold_fold2": "1ba205bba149d974444ccdbad3952c104c901af887b006b3737f1fc3befe6735",
+    "fold_fold3": "6576c01bb4a2d86c4a37e690c24c5bf32e8f55fa36d3bbf59b6b6cc9f5a14748",
+    "spatial": "91028143ca7c1d7ba45a12f29eb966f71e2e99d14667f2137d64df6692a95fa3",
+    "spatial_block": "145f401c4eeae7236e9c7b1448685e8d7acf2f27fa31aed465247a4ee7039c49",
+    "spatiotemporal": "de3190271366c7f79d33257a71ab6a32d1e9d53ba11c86f3b6cda6d6328fba9d",
+    "temporal": "d009b57af09e92e6793632cdc0c227300178f32a9dade3380f91923168e8a9c3"
+  },
+  "membership_fingerprints": {
+    "fold_fold1": "eada908cb90ff358efbc012e0f085c0ff13eea330fd8142b372322502b5acd82",
+    "fold_fold2": "1ba205bba149d974444ccdbad3952c104c901af887b006b3737f1fc3befe6735",
+    "fold_fold3": "6576c01bb4a2d86c4a37e690c24c5bf32e8f55fa36d3bbf59b6b6cc9f5a14748",
+    "spatial": "91028143ca7c1d7ba45a12f29eb966f71e2e99d14667f2137d64df6692a95fa3",
+    "spatial_block": "145f401c4eeae7236e9c7b1448685e8d7acf2f27fa31aed465247a4ee7039c49",
+    "spatiotemporal": "de3190271366c7f79d33257a71ab6a32d1e9d53ba11c86f3b6cda6d6328fba9d",
+    "temporal": "d009b57af09e92e6793632cdc0c227300178f32a9dade3380f91923168e8a9c3"
+  },
+  "membership_fingerprints_established_from": [],
+  "membership_mismatches": {},
+  "membership_unchanged": true,
+  "ok": true,
+  "preserved_original": {
+    "all_preserved_bytes_match_original_lock": true,
+    "annotation_note": "qc_clean_example (and only it) may differ from the original GW2 manifests: it is a mutable QC annotation, excluded from the membership fingerprint",
+    "byte_check_by_manifest": {
+      "fold_fold1": true,
+      "fold_fold2": true,
+      "fold_fold3": true,
+      "spatial": true,
+      "spatial_block": true,
+      "spatiotemporal": true,
+      "temporal": true
+    },
+    "evaluation_population_unchanged_since_original_gw2": true,
+    "membership_matches_original_by_manifest": {
+      "fold_fold1": true,
+      "fold_fold2": true,
+      "fold_fold3": true,
+      "spatial": true,
+      "spatial_block": true,
+      "spatiotemporal": true,
+      "temporal": true
+    },
+    "membership_mismatches_vs_original_gw2": {},
+    "n_manifests_compared": 7,
+    "original_lock": "outputs/splits/manifest_lock_v1.json",
+    "original_manifests_dir": "outputs/splits/v1",
+    "present": true
+  },
+  "previous_lock_present": true,
+  "previous_lock_version": 2
+}

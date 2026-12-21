@@ -417,6 +417,90 @@ def resolve_identity(raw: pd.DataFrame, cfg: Config) -> IdentityResult:
                           quarantined=quar_out, audit=audit)
 
 
+def verify_source_row_accounting(raw: pd.DataFrame, result: IdentityResult) -> dict[str, Any]:
+    """GW2.5 A7 — explicit raw-row / canonical-identity reconciliation.
+
+    Proves that every raw source row has exactly one decision, that the
+    kept/quarantined/deduplicated partitions are disjoint and exhaustive,
+    and that the canonical well registry matches the kept rows exactly.
+    """
+    mapping = result.mapping
+    raw_rows = set(int(r) for r in raw["source_row"].tolist())
+    map_rows = mapping["source_row"].astype(int)
+    decisions = mapping["decision"].astype(str)
+
+    checks: dict[str, Any] = {}
+    errors: list[str] = []
+
+    checks["n_raw_rows"] = int(len(raw))
+    checks["n_mapping_rows"] = int(len(mapping))
+    checks["every_raw_row_exactly_once"] = bool(
+        len(mapping) == len(raw) and map_rows.nunique() == len(raw)
+        and set(map_rows) == raw_rows)
+    if not checks["every_raw_row_exactly_once"]:
+        errors.append("mapping does not cover every raw row exactly once")
+
+    counts = {d: int((decisions == d).sum())
+              for d in sorted(decisions.unique())}
+    checks["decision_counts"] = counts
+    checks["decisions_sum_to_raw_rows"] = bool(sum(counts.values()) == len(raw))
+    if not checks["decisions_sum_to_raw_rows"]:
+        errors.append("decision counts do not sum to the raw row count")
+
+    kept_rows = set(int(r) for r in mapping.loc[decisions == "kept", "source_row"])
+    quar_rows = set(int(r) for r in mapping.loc[
+        decisions == "quarantined_conflicting_measurement", "source_row"])
+    dup_rows = set(int(r) for r in mapping.loc[
+        decisions == "deduplicated_exact_duplicate", "source_row"])
+    checks["partitions_disjoint"] = bool(
+        not (kept_rows & quar_rows) and not (kept_rows & dup_rows)
+        and not (quar_rows & dup_rows))
+    if not checks["partitions_disjoint"]:
+        errors.append("kept/quarantined/deduplicated partitions overlap")
+    checks["partitions_exhaustive"] = bool(
+        kept_rows | quar_rows | dup_rows == raw_rows)
+    if not checks["partitions_exhaustive"]:
+        errors.append("kept/quarantined/deduplicated partitions do not cover all rows")
+
+    obs_rows = set(int(r) for r in result.observations_rows["source_row"].tolist())
+    checks["observation_rows_equal_kept_rows"] = bool(obs_rows == kept_rows)
+    if not checks["observation_rows_equal_kept_rows"]:
+        errors.append("observation source rows differ from the kept partition")
+
+    kept_wells = set(mapping.loc[decisions == "kept", "canonical_well_id"].astype(str))
+    registry_wells = set(result.wells["canonical_well_id"].astype(str))
+    checks["registry_matches_kept_wells"] = bool(registry_wells == kept_wells)
+    if not checks["registry_matches_kept_wells"]:
+        errors.append("canonical well registry does not match kept rows")
+    checks["n_canonical_wells"] = int(len(registry_wells))
+    checks["n_leakage_groups"] = int(result.wells["leakage_group"].nunique())
+    checks["every_well_has_leakage_group"] = bool(
+        result.wells["leakage_group"].astype(str).str.len().gt(0).all())
+
+    quar_wells = set(result.quarantined["canonical_well_id"].astype(str))
+    checks["n_wells_fully_quarantined"] = int(len(quar_wells - registry_wells))
+    checks["n_wells_partially_quarantined"] = int(len(quar_wells & registry_wells))
+
+    # seasonal cell accounting on the kept rows (pre-dedup)
+    season_cols = [c for c in result.observations_rows.columns
+                   if len(c) == 6 and c[:3] in ("Jan", "May", "Aug", "Nov")]
+    values = result.observations_rows[season_cols].to_numpy(dtype=np.float32)
+    checks["n_non_missing_cells_in_kept_rows"] = int(np.count_nonzero(~np.isnan(values)))
+
+    out = {
+        "ok": not errors,
+        "errors": errors,
+        "checks": checks,
+        "accounting_identity": (
+            f"{len(raw)} raw rows = {counts.get('kept', 0)} kept + "
+            f"{counts.get('deduplicated_exact_duplicate', 0)} exact duplicates + "
+            f"{counts.get('quarantined_conflicting_measurement', 0)} quarantined"),
+        "note": ("identity-level accounting; the transform stage adds "
+                 "observation-level cell accounting in transform_summary.json"),
+    }
+    return out
+
+
 def run_identity(cfg: Config, raw: pd.DataFrame | None = None) -> IdentityResult:
     """Stage: identity resolution. Writes identity artifacts and returns them."""
     if raw is None:
@@ -427,6 +511,11 @@ def run_identity(cfg: Config, raw: pd.DataFrame | None = None) -> IdentityResult
     out = cfg.output_dir / "identity"
     out.mkdir(parents=True, exist_ok=True)
     write_json(out / "identity_audit.json", result.audit)
+    accounting = verify_source_row_accounting(raw, result)
+    write_json(out / "source_row_accounting.json", accounting)
+    if not accounting["ok"]:
+        raise IdentityError("source-row accounting failed: "
+                            + "; ".join(accounting["errors"]))
     write_csv_gz(result.mapping, out / "identity_mapping.csv.gz")
     reg_cols = ["canonical_well_id", "leakage_group", "n_source_rows", "station_code",
                 "station_name", "agency", "state", "district", "tehsil", "latitude_num",
