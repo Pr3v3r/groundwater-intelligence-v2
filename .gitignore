@@ -42,3 +42,14 @@ venv/
 # --- Secrets / local env ---
 .env
 *.secret
+
+# Local/caches
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key

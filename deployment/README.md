@@ -1,0 +1,6 @@
+# GW5 deployment prototype
+Uses four GW4 LightGBM artifacts, change reconstruction, sigmoid calibration, historical residual intervals and TreeSHAP. No training or final evaluation.
+Run `pip install -r requirements.txt`, `uvicorn service:app`, then in another terminal `streamlit run dashboard.py`. Or `docker compose up --build`.
+API docs: http://localhost:8000/docs. POST /predict accepts seasonal observations (Jan/May/Aug/Nov), latitude, longitude and optional well depth. Latest observation is forecast origin. Depth is metres below ground. Missing history is retained. POST /monitor accepts batches of at least 100 calibrated probabilities; PSI is descriptive only. No user data persisted.
+Tests: `python -m pytest -q test_service.py` (8 passed in execution environment).
+Limitations: Docker build/compose start unverified in this environment due to a dependency-download failure during image build; container deployment not claimed successful. Dashboard was verified locally outside Docker. Full feature parity and saved validation prediction replay not verified; MLflow not integrated; no authentication, public hosting or production monitoring. Development artifacts only. Out-of-distribution inputs and post-2024 forecasts unvalidated. No official depletion classification.

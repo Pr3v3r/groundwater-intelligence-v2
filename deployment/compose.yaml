@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+  dashboard:
+    build: .
+    command: ["streamlit","run","dashboard.py","--server.address=0.0.0.0"]
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
